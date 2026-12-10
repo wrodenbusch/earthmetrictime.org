@@ -1,34 +1,81 @@
 <div class="wrap">
   <header class="page-head">
     <p class="eyebrow">Get it</p>
-    <h1>The definition, and the code so far</h1>
-    <p class="lede">Earth Metric Time is a first draft. The specification and its test suite exist; the libraries, apps and system tools are being built in the open. Some are tested, some have never been run, and none has been released.</p>
+    <h1>What exists, and how far it has been tested</h1>
+    <p class="lede">A clock for the command line, a browser extension, phone and watch apps, operating-system tools and libraries for {{lib-count}} languages now exist as source code. None has been published to an app store or a package registry: for now, everything is built from source.</p>
+    <p class="muted honest">{{get-counts}} “Tested” means its author ran its tests; the words beside each badge say where. “Untested” means it was written with care and has never run on the platform it is for. Every directory has a <code>STATUS.md</code> that says exactly what was and was not run.</p>
   </header>
+
+  <section aria-labelledby="now-h">
+    <h2 id="now-h">Use it now</h2>
+    <ul class="get-list">
+      <li>
+        <h3>On this website</h3><span class="status-wrap"><span class="status ready">Live</span></span>
+        <p>Nothing to install: <a href="/">the clock</a>, <a href="/convert/">the converter</a>, <a href="/your-day/">your day</a> and <a href="/calendar/">the calendar</a>. Once opened they work offline.</p>
+      </li>
+      <li>
+        <h3><a href="{{repo}}/tree/main/os/cli"><code>emt</code>, for the command line</a></h3>{{badge:os/cli}}
+        <p>What <code>date</code> is to the old calendar: prints the time, converts either way, and schedules jobs on the decimal clock. One C program for Linux, macOS and other POSIX systems; it needs a C compiler and <code>make</code>.</p>
+<pre><code>git clone {{repo}}.git
+cd metric-time/os/cli
+make                                  # builds build/emt
+make test                             # needs no privileges, never sets the clock
+sudo make install PREFIX=/usr/local   # emt, its manual page, shell completions</code></pre>
+        <p>{{status:os/cli}}</p>
+      </li>
+      <li>
+        <h3><a href="{{repo}}/tree/main/apps/browser-extension">Browser extension, for Chrome and Firefox</a></h3>{{badge:apps/browser-extension}}
+        <p>A toolbar clock with a converter, and an optional new-tab clock. It makes no network requests. It is not in any store, so it is built and loaded by hand; it needs Node.</p>
+<pre><code>git clone {{repo}}.git
+cd metric-time/libs/js &amp;&amp; npm ci &amp;&amp; npm run build
+cd ../../apps/browser-extension &amp;&amp; npm ci &amp;&amp; npm run build</code></pre>
+        <p>Then in Chrome open <code>chrome://extensions</code>, switch on Developer mode, choose “Load unpacked” and pick <code>dist/chrome</code>. In Firefox open <code>about:debugging#/runtime/this-firefox</code>, choose “Load Temporary Add-on” and pick <code>dist/firefox/manifest.json</code>; Firefox forgets a temporary add-on when it closes.</p>
+        <p>{{status:apps/browser-extension}}</p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="apps-h">
+    <h2 id="apps-h">Apps</h2>
+    <ul class="get-list">
+      <li>
+        <h3><a href="{{repo}}/tree/main/apps/android">Android: phone, widgets and Wear OS</a></h3>{{badge:apps/android}}
+        <p>A clock, converter, “my day” and reminders for the phone; home-screen widgets; a watch app, tile, complications and watch face. Not on Google Play. The build runs in Docker and produces debug packages to install yourself: <code>tools/dgradle assembleDebug</code> in <code>apps/android</code>.</p>
+        <div class="shots">
+          <figure><img src="/assets/apps/android-clock.png" width="540" height="1200" loading="lazy" alt="The Android app’s clock screen on an emulator: a dial reading .362, the stamp for year 2026 day 346, “Thursday, week 49, quarter 3”, and the local time 03:42 beneath."><figcaption>The phone clock, on an emulator.</figcaption></figure>
+          <figure><img src="/assets/apps/android-widgets.png" width="540" height="620" loading="lazy" alt="Two home-screen widgets on an Android emulator: a small dial reading .363, and a wide one showing the date as year 2026 day 346, Thursday, week 49, quarter 3."><figcaption>The two widgets on a home screen.</figcaption></figure>
+          <figure><img class="round" src="/assets/apps/wear-tile.png" width="360" height="360" loading="lazy" alt="A round Wear OS watch screen on an emulator showing .358, the date as year 2026 day 346, and “Thu, w49, q3”, inside a ring that is about a third filled."><figcaption>The Wear OS tile.</figcaption></figure>
+        </div>
+        <p>{{status:apps/android}}</p>
+      </li>
+      <li>
+        <h3><a href="{{repo}}/tree/main/apps/apple">iPhone, iPad, Apple Watch and Mac</a></h3>{{badge:apps/apple}}
+        <p>An app, widgets, watch complications and a Mac menu-bar clock, written in Swift. {{status:apps/apple}}</p>
+      </li>
+    </ul>
+    {{get-apps-other}}
+  </section>
+
+  <section aria-labelledby="os-h">
+    <h2 id="os-h">Operating systems</h2>
+    <p class="honest">Shell prompts, status-bar clocks, scheduling on the decimal clock, and filters that add stamps to logs. Installing any of it changes nothing about how the machine keeps time: it is a second way to read the same instants.</p>
+    {{get-os}}
+  </section>
+
+  <section aria-labelledby="libs-h">
+    <h2 id="libs-h">Libraries</h2>
+    <p class="honest">One per language. Each converts between Earth Metric Time and the date types its language already has, and each is required to pass the same conformance vectors. None is on a package registry yet; each directory’s README says how to use it from source.</p>
+    {{get-libs}}
+  </section>
 
   <section aria-labelledby="def-h">
     <h2 id="def-h">The definition</h2>
     <ul class="get-list">
-      <li><h3><a href="/spec/">Specification 1.0 (draft)</a></h3><span class="status ready">Draft</span><p>Two pages: the time scale, the calendar, the written forms, and the hazards of a stamp that looks like an e-mail address.</p></li>
-      <li><h3><a href="{{repo}}/blob/main/reference/emt_ref.py">Reference implementation</a></h3><span class="status ready">Draft</span><p>About two hundred lines of Python, integer arithmetic only. Where it and the prose disagree, it wins.</p></li>
-      <li><h3><a href="{{repo}}/tree/main/vectors">Conformance vectors</a></h3><span class="status ready">Draft</span><p>Several thousand instants from year −5000 to 20000, plus parsing and arithmetic cases. A library must pass all of them to conform.</p></li>
-      <li><h3><a href="/assets/emt.js">This site’s JavaScript module</a></h3><span class="status ready">Passes the vectors</span><p>One dependency-free file, the one running the clock on these pages. <code>import * as emt from './emt.js'</code>, then <code>emt.formatStamp(emt.fromUnixMs(Date.now()))</code>.</p></li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="code-h">
-    <h2 id="code-h">Being built</h2>
-    <p class="honest">Everything below lives in <a href="{{repo}}">the code repository</a>. Nothing has been published to a package registry or an app store: to use any of it today you build it from source. {{get-counts}}</p>
-    <p class="honest muted">“Tested” means its author ran its tests on at least one platform; the sentence beside it, taken from that directory’s <code>STATUS.md</code>, says which. “Untested” means it was written with care and has never been compiled or run.</p>
-
-    <h3 class="get-group">Libraries</h3>
-    {{get-libs}}
-    <h3 class="get-group">Apps</h3>
-    {{get-apps}}
-    <h3 class="get-group">Operating-system tools</h3>
-    {{get-os}}
-    <h3 class="get-group">Research</h3>
-    <ul class="get-list">
-      <li><h3><a href="{{repo}}/tree/main/research">Research</a></h3><span class="status ready">Written</span><p>The history, the <a href="/study/">population study</a> of when the date should change, and the adversarial review the design was tested against.</p></li>
+      <li><h3><a href="/spec/">Specification 1.0 (draft)</a></h3><span class="status-wrap"><span class="status ready">Draft</span></span><p>A few pages: the time scale, the calendar, the written forms, and the hazards of a stamp that looks like an e-mail address.</p></li>
+      <li><h3><a href="{{repo}}/blob/main/reference/emt_ref.py">Reference implementation</a></h3><span class="status-wrap"><span class="status ready">Draft</span></span><p>A few hundred lines of Python, integer arithmetic only. Where it and the prose disagree, it wins.</p></li>
+      <li><h3><a href="{{repo}}/tree/main/vectors">Conformance vectors</a></h3><span class="status-wrap"><span class="status ready">Draft</span></span><p>Several thousand instants from year −5000 to 20000, plus parsing and arithmetic cases. A library must pass all of them to conform.</p></li>
+      <li><h3><a href="/assets/emt.js">This site’s JavaScript module</a></h3><span class="status-wrap"><span class="status ready">Passes the vectors</span></span><p>One dependency-free file, the one running the clock on these pages.</p></li>
+      <li><h3><a href="{{repo}}/tree/main/research">Research</a></h3><span class="status-wrap"><span class="status ready">Written</span></span><p>The history, the <a href="/study/">population study</a> of when the date should change, and the adversarial review the design was tested against.</p></li>
     </ul>
   </section>
 

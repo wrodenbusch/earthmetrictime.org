@@ -15,7 +15,7 @@ const STAMP = /-?\d{4,}@\d{3}(?:\.\d{1,18})?/g;
 for (const p of pages) {
   const html = readFileSync(join(ROOT, p), 'utf8');
   // SPEC §4.1: no stamp is ever a link or an e-mail address.
-  check(!/mailto:/i.test(html), `${p}: contains a mailto: link`);
+  check(!/(?:href|src|action)\s*=\s*["']?\s*mailto:/i.test(html), `${p}: contains a mailto: link`);
   for (const m of html.matchAll(/(?:href|src|action)="([^"]*)"/g)) {
     const url = m[1];
     check(!/\/\/[^/]*@/.test(url), `${p}: "@" in the authority part of a URL: ${url}`);

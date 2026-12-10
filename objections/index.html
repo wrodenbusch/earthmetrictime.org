@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The objections, honestly — Earth Metric Time</title>
-<meta name="description" content="Five serious objections to Earth Metric Time, each stated at full strength and answered without spin, including what has to be conceded.">
+<meta name="description" content="Six serious objections to Earth Metric Time, each stated at full strength and answered without spin, including what has to be conceded.">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="The objections, honestly — Earth Metric Time">
-<meta property="og:description" content="Five serious objections to Earth Metric Time, each stated at full strength and answered without spin, including what has to be conceded.">
+<meta property="og:description" content="Six serious objections to Earth Metric Time, each stated at full strength and answered without spin, including what has to be conceded.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://earthmetrictime.com/objections/">
 <link rel="canonical" href="https://earthmetrictime.com/objections/">
@@ -40,7 +40,7 @@
 <main id="main">
 <article class="prose">
 <h1>The objections, honestly</h1>
-<p>A proposal to change how people tell time should be met with suspicion. Plenty of clever people have tried and failed. These are the five strongest objections we know of, put as strongly as we can put them, followed by the best honest answer. Where the objection is right, this page says so.</p>
+<p>A proposal to change how people tell time should be met with suspicion. Plenty of clever people have tried and failed. These are the six strongest objections we know of, put as strongly as we can put them, followed by the best honest answer. Where the objection is right, this page says so.</p>
 <h2 id="1-the-date-would-change-in-the-middle-of-my-day">1. &quot;The date would change in the middle of my day.&quot;</h2>
 <p><strong>The objection.</strong> With one date for the whole world, the date turns over at the same instant everywhere. For London that instant is midnight. For Tokyo it is nine in the morning. For Chicago it is six in the evening. A Sydney office would open on one date and close on the next. Friday night in New York would already be Saturday. &quot;See you on Tuesday&quot; would no longer be enough.</p>
 <p>This objection is very old. In 1884, when astronomers were being asked to give up their habit of starting the day at noon, a letter from a Professor Valentiner was read to the international conference in Washington:</p>
@@ -127,8 +127,31 @@
 <p><strong>The answer.</strong> There is no clever rebuttal. For someone who looks at a clock in order to know whether it is time for lunch, twelve-fifty and <code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code> are equally good, and the first has the advantage of being what everyone else says.</p>
 <p>The case for a decimal day rests on the moments when you <em>do</em> have to work something out: how long until, how long since, what date it will be, what a time means for the person you are talking to. Those moments are a small part of anyone&#39;s life. They are also where every mistake with time is made. And they are becoming more common: more people than ever work, play and keep in touch across many time zones, and more of the clocks around us are read by machines, which calculate with time and do nothing else.</p>
 <p><strong>What has to be conceded.</strong> That is an argument for Earth Metric Time as a tool for coordination and calculation. It is not an argument that it is easier for telling the time over breakfast. Whether a three-digit decimal is harder or easier to read at a glance than hours and minutes is not known: nobody has ever published a study of how people read a decimal clock, not even in the years since Swatch put one in the shops.</p>
+<h2 id="6-your-date-looks-like-an-e-mail-address">6. &quot;Your date looks like an e-mail address.&quot;</h2>
+<p><strong>The objection.</strong> A stamp is written <time class="stamp" datetime="2026-12-10T12:48:57.600Z"><code>2026@346.534</code></time>: some digits, an <code>@</code>, some more digits with a dot. That is the shape of an e-mail address, and the world is full of software that has been taught to spot e-mail addresses and do something helpful with them: turn them into links, check them, hide them from logs.</p>
+<p><strong>The answer.</strong> This one is not a matter of opinion. The people writing the project&#39;s libraries tested it, and each result below is pinned by a test in the repository.</p>
+<p>Several of the standard tools that programmers use to check whether a piece of text is an e-mail address say yes to a stamp:</p>
+<ul>
+<li>Java&#39;s Hibernate Validator (<code>@Email</code>)</li>
+<li>.NET&#39;s <code>EmailAddressAttribute</code> and <code>MailAddress</code></li>
+<li>Ruby&#39;s <code>URI::MailTo::EMAIL_REGEXP</code></li>
+<li>Perl&#39;s <code>Email::Valid</code>, with its default settings</li>
+<li>Python&#39;s <code>email.utils.parseaddr</code></li>
+<li>every web browser&#39;s own e-mail field, <code>&lt;input type=email&gt;</code></li>
+</ul>
+<p>Stricter ones say no: PHP&#39;s <code>filter_var</code>, Apache&#39;s commons-validator, pydantic, zod and validator.js all reject a stamp.</p>
+<p>The web framework Django shows how quietly this can go either way. Measured across six versions: before version 5.2, its e-mail validator accepts stamps, and its <code>urlize</code> filter, which turns addresses in text into links, turns every stamp into a link that opens your mail program. From 5.2 onward both leave stamps alone. Nothing about stamps changed; the framework&#39;s idea of an e-mail address did.</p>
+<p>There is a second collision, smaller and older. The standard <code>date</code> command on Unix systems already uses an <code>@</code> followed by a number to mean &quot;this many seconds since 1970&quot;. That is why the short form <code>@346.534</code>, which you may see on a clock face or in a sentence, is for display only and is never stored, sent or read by software.</p>
+<p>What the project does about it:</p>
+<ul>
+<li>Every library ships a check that answers one question: is this text an Earth Metric Time stamp? Software can ask it <em>before</em> asking whether something is an e-mail address.</li>
+<li>The specification forbids auto-linking a stamp, and requires stamps in documents to be shown in code formatting, as they are throughout this site.</li>
+<li>It requires machine logs to keep an ordinary ISO 8601 timestamp alongside the stamp, because some log-cleaning tools delete anything that looks like an address.</li>
+<li>It defines one fallback spelling, <code>2026emt346.534</code>, for the places where an <code>@</code> is not allowed at all.</li>
+</ul>
+<p><strong>What has to be conceded.</strong> This is a confirmed cost of choosing <code>@</code>, and the project&#39;s rules only bind the project&#39;s own software. Paste a stamp into somebody else&#39;s chat program, spreadsheet or web form and it may become a mail link, or be accepted as your e-mail address, and nothing we publish can prevent that. A different separator would have avoided it. The <code>@</code> was chosen anyway because it reads aloud as &quot;at&quot;, is on the first screen of every phone keyboard, and collides with no other way of writing a calendar date; that was a trade, and this is the price.</p>
 <h2 id="where-that-leaves-it">Where that leaves it</h2>
-<p>Stated plainly: Earth Metric Time is a clean, exact, unambiguous way to write an instant that everyone on Earth reads identically. It is better than what we have for arranging things across distances and for doing sums. It is no better for reading the hour off the wall, and it has genuine costs — to the Americas and Oceania in particular, at the New Year, and for as long as it lives beside the system it would like to replace.</p>
+<p>Stated plainly: Earth Metric Time is a clean, exact, unambiguous way to write an instant that everyone on Earth reads identically. It is better than what we have for arranging things across distances and for doing sums. It is no better for reading the hour off the wall, and it has genuine costs — to the Americas and Oceania in particular, at the New Year, in software that mistakes its dates for e-mail addresses, and for as long as it lives beside the system it would like to replace.</p>
 <p>That is enough to make it worth building, and worth being honest about.</p>
 <p><a href="/faq/">Questions and answers →</a></p>
 <hr>
@@ -144,6 +167,7 @@
 <li>Adoption of the Gregorian calendar: <a href="https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar">https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar</a></li>
 <li>The Twitter outage of 29 December 2014: <a href="https://www.theguardian.com/technology/2014/dec/29/twitter-2015-date-bug">https://www.theguardian.com/technology/2014/dec/29/twitter-2015-date-bug</a></li>
 <li>A retailer accounting for a 53-week year (Target, annual report for fiscal 2023): <a href="https://www.sec.gov/Archives/edgar/data/27419/000002741924000032/tgt-20240203.htm">https://www.sec.gov/Archives/edgar/data/27419/000002741924000032/tgt-20240203.htm</a></li>
+<li>E-mail validators and stamps: measurements by the project&#39;s library authors, each pinned by a test in the project repository (see /get/); the HTML standard&#39;s e-mail field pattern: <a href="https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address">https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address</a></li>
 <li>The 1795 reasons for suspending decimal time: <a href="https://archive.org/details/procsverbauxdu05fran">https://archive.org/details/procsverbauxdu05fran</a></li>
 </ul>
 

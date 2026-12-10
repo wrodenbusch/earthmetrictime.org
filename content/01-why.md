@@ -57,7 +57,7 @@ That is the claim, and it is a large one. It deserves three honest caveats strai
 
 **It has real costs.** With one worldwide date, the date changes at breakfast time in Asia and in the early evening in the Americas. [The objections page](/objections/) puts that and four other problems at full strength.
 
-**It does not have to replace anything to be useful.** Earth Metric Time is an exact conversion of the international time standard, UTC. Every instant has one EMT reading and every EMT reading has one instant, with no tables to look up. You can use it today, on this site, next to the clock you already have.
+**It does not have to replace anything to be useful.** Earth Metric Time is an exact conversion of the international time standard, UTC. Every instant has one EMT reading and every EMT reading has one instant, with no tables to look up. You can use it today, next to the clock you already have: on this site, or with the apps, command-line tool, browser extension and programming libraries whose source is in the public repository. None of them is in an app store yet; they are code you can build. [What exists and what state it is in](/get/).
 
 ## What is different this time
 

@@ -2,12 +2,12 @@
 title: The objections, honestly
 slug: objections
 order: 4
-summary: Five serious objections to Earth Metric Time, each stated at full strength and answered without spin, including what has to be conceded.
+summary: Six serious objections to Earth Metric Time, each stated at full strength and answered without spin, including what has to be conceded.
 ---
 
 # The objections, honestly
 
-A proposal to change how people tell time should be met with suspicion. Plenty of clever people have tried and failed. These are the five strongest objections we know of, put as strongly as we can put them, followed by the best honest answer. Where the objection is right, this page says so.
+A proposal to change how people tell time should be met with suspicion. Plenty of clever people have tried and failed. These are the six strongest objections we know of, put as strongly as we can put them, followed by the best honest answer. Where the objection is right, this page says so.
 
 ## 1. "The date would change in the middle of my day."
 
@@ -117,9 +117,39 @@ The case for a decimal day rests on the moments when you *do* have to work somet
 
 **What has to be conceded.** That is an argument for Earth Metric Time as a tool for coordination and calculation. It is not an argument that it is easier for telling the time over breakfast. Whether a three-digit decimal is harder or easier to read at a glance than hours and minutes is not known: nobody has ever published a study of how people read a decimal clock, not even in the years since Swatch put one in the shops.
 
+## 6. "Your date looks like an e-mail address."
+
+**The objection.** A stamp is written `2026@346.534`: some digits, an `@`, some more digits with a dot. That is the shape of an e-mail address, and the world is full of software that has been taught to spot e-mail addresses and do something helpful with them: turn them into links, check them, hide them from logs.
+
+**The answer.** This one is not a matter of opinion. The people writing the project's libraries tested it, and each result below is pinned by a test in the repository.
+
+Several of the standard tools that programmers use to check whether a piece of text is an e-mail address say yes to a stamp:
+
+- Java's Hibernate Validator (`@Email`)
+- .NET's `EmailAddressAttribute` and `MailAddress`
+- Ruby's `URI::MailTo::EMAIL_REGEXP`
+- Perl's `Email::Valid`, with its default settings
+- Python's `email.utils.parseaddr`
+- every web browser's own e-mail field, `<input type=email>`
+
+Stricter ones say no: PHP's `filter_var`, Apache's commons-validator, pydantic, zod and validator.js all reject a stamp.
+
+The web framework Django shows how quietly this can go either way. Measured across six versions: before version 5.2, its e-mail validator accepts stamps, and its `urlize` filter, which turns addresses in text into links, turns every stamp into a link that opens your mail program. From 5.2 onward both leave stamps alone. Nothing about stamps changed; the framework's idea of an e-mail address did.
+
+There is a second collision, smaller and older. The standard `date` command on Unix systems already uses an `@` followed by a number to mean "this many seconds since 1970". That is why the short form `@346.534`, which you may see on a clock face or in a sentence, is for display only and is never stored, sent or read by software.
+
+What the project does about it:
+
+- Every library ships a check that answers one question: is this text an Earth Metric Time stamp? Software can ask it *before* asking whether something is an e-mail address.
+- The specification forbids auto-linking a stamp, and requires stamps in documents to be shown in code formatting, as they are throughout this site.
+- It requires machine logs to keep an ordinary ISO 8601 timestamp alongside the stamp, because some log-cleaning tools delete anything that looks like an address.
+- It defines one fallback spelling, `2026emt346.534`, for the places where an `@` is not allowed at all.
+
+**What has to be conceded.** This is a confirmed cost of choosing `@`, and the project's rules only bind the project's own software. Paste a stamp into somebody else's chat program, spreadsheet or web form and it may become a mail link, or be accepted as your e-mail address, and nothing we publish can prevent that. A different separator would have avoided it. The `@` was chosen anyway because it reads aloud as "at", is on the first screen of every phone keyboard, and collides with no other way of writing a calendar date; that was a trade, and this is the price.
+
 ## Where that leaves it
 
-Stated plainly: Earth Metric Time is a clean, exact, unambiguous way to write an instant that everyone on Earth reads identically. It is better than what we have for arranging things across distances and for doing sums. It is no better for reading the hour off the wall, and it has genuine costs — to the Americas and Oceania in particular, at the New Year, and for as long as it lives beside the system it would like to replace.
+Stated plainly: Earth Metric Time is a clean, exact, unambiguous way to write an instant that everyone on Earth reads identically. It is better than what we have for arranging things across distances and for doing sums. It is no better for reading the hour off the wall, and it has genuine costs — to the Americas and Oceania in particular, at the New Year, in software that mistakes its dates for e-mail addresses, and for as long as it lives beside the system it would like to replace.
 
 That is enough to make it worth building, and worth being honest about.
 
@@ -139,4 +169,5 @@ Sources
 - Adoption of the Gregorian calendar: https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar
 - The Twitter outage of 29 December 2014: https://www.theguardian.com/technology/2014/dec/29/twitter-2015-date-bug
 - A retailer accounting for a 53-week year (Target, annual report for fiscal 2023): https://www.sec.gov/Archives/edgar/data/27419/000002741924000032/tgt-20240203.htm
+- E-mail validators and stamps: measurements by the project's library authors, each pinned by a test in the project repository (see /get/); the HTML standard's e-mail field pattern: https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address
 - The 1795 reasons for suspending decimal time: https://archive.org/details/procsverbauxdu05fran

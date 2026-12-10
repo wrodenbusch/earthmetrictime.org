@@ -73,13 +73,16 @@ For most of the world, no; for some, yes. It changes at midnight to 3 am in Euro
 You need to know their hours — roughly when their day starts on the shared clock. That is the same knowledge a time zone gives you, in a different form. What you no longer need is to convert the time itself: `.600` is `.600` for both of you.
 
 **Is this an official standard?**
-No. It is a proposal, with a published specification and tools still being built. It is built entirely from official standards — the international UTC day, the ISO 8601 week-year, the astronomers' Modified Julian Date — but nobody has approved the combination.
+No. It is a proposal, with a published specification and working tools (see [Get it](/get/)). It is built entirely from official standards — the international UTC day, the ISO 8601 week-year, the astronomers' Modified Julian Date — but nobody has approved the combination.
 
 **Do I have to give up my ordinary clock?**
 No, and you could not if you wanted to: the rest of the world runs on it. Earth Metric Time is an exact conversion of UTC, so the two always agree. Use it alongside.
 
 **Can I change the clock on my phone to this?**
-Not the built-in one. Phone and computer makers do not let other software replace the system clock. What is possible is a widget, a watch face or a menu-bar clock showing it next to the usual time; those are being built and are not yet released.
+Not the built-in one. Phone and computer makers do not let other software replace the system clock. What is possible is a clock beside the usual one, and those now exist as source code you can build yourself: an Android app with home-screen widgets, a Wear OS app and watch face, a browser extension for Chrome and Firefox, and a command-line tool for Linux and macOS. iPhone, Apple Watch and Mac apps are written but have not yet been run on a real device. Nothing has been published to an app store or a package registry. [Get it](/get/) says exactly what has been tested.
+
+**I write software. Is there a library?**
+There are libraries for twenty-one programming languages, and for SQL databases, all passing the same shared test suite. They are in the public repository and have not yet been published to any package registry. See [Get it](/get/).
 
 ## For the technically minded
 
@@ -93,7 +96,7 @@ From 20 May 2027 UTC will no longer have them; the world's metrology conference 
 It used to be. From 2006 until 2024 the official handbook of the SI said that prefixes were not to be used with the units of time; the 2006 edition said they "are never used with the units of time: minute, min; hour, h; day, d". The current text, revised in 2026, no longer contains that sentence. It lists the day as a unit equal to 86,400 seconds and is silent on prefixes. So the milliday is neither forbidden nor blessed.
 
 **Why does the stamp use `@`?**
-It reads naturally ("2026 at 346"), it is on every keyboard, and no existing date format uses it, so an Earth Metric Time stamp cannot be mistaken for any other kind of date. It has one notable drawback: `2026@346.534` has the shape of an e-mail address, and some software will try to treat it as one. The specification sets out how to guard against that.
+It reads naturally ("2026 at 346"), it is on every keyboard, and no other way of writing a calendar date uses it, so a stamp cannot be mistaken for a date in some other system. It has a real drawback, which we have measured: `2026@346.534` has the shape of an e-mail address, and a good deal of common software accepts it as one. The [objections page](/objections/) gives the details and what the project does about it.
 
 **Isn't `.534` the same as Swatch Internet Time `@534`?**
 Nearly. A Swatch "beat" is also a thousandth of a day, but Swatch counted from midnight in Switzerland, not from midnight UTC. `.534` here is `@575` in Swatch's system. For that reason `@534` is never used to write a time in Earth Metric Time.

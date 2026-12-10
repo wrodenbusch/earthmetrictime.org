@@ -13,11 +13,19 @@ Then commit the result.
 
     node build.mjs --sync   # refresh from the code repository at ../metric-time, then build
 
-`--sync` copies `SPEC.md` to `src/spec.md`, the study charts to `assets/charts/` (follow with
-`python3 tools/shrink-charts.py` if they changed), and rebuilds `src/get.json` — the list behind the
-"get it" page — from every `STATUS.md` under `libs/`, `apps/` and `os/`. An entry is "untested" when
-its `STATUS.md` is headed UNTESTED, otherwise "tested", with that file's first paragraph as its
-description. To word an entry by hand, edit `src/get.json` and add `"pinned": true`.
+`--sync` copies `SPEC.md` to `src/spec.md` and the study charts to `assets/charts/`, and rebuilds
+`src/get.json` — the list behind the "get it" page — from every `STATUS.md` under `libs/`, `apps/`
+and `os/`. Follow it with `python3 tools/shrink-charts.py` when charts or the Android screenshots
+changed (it also refreshes `assets/apps/`), then `node build.mjs` again.
+
+In `src/get.json`, `items` is generated and overwritten on every sync: a name, "untested" when the
+`STATUS.md` is headed UNTESTED and otherwise "tested", the first paragraph of that file that says
+what was run, a qualifier drawn from it ("on Linux only"), and for libraries the types in the
+README's adapter table. `overrides` is hand-written, keyed by path, never touched by the sync, and
+wins field by field: curated `adapts` text and sharper `qualifier`s live there. Display names for
+new directories go in the `NAMES` table in `tools/refresh-get.mjs`. The install steps and
+screenshots for the command-line tool, the browser extension and the apps are written in
+`src/pages/get.html`, taken from those directories' READMEs.
 
 ## Layout
 

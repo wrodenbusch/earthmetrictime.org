@@ -276,30 +276,57 @@ ${body}
 // ---------- the "get it" lists, from src/get.json (see tools/refresh-get.mjs) ----------
 
 const GET = existsSync(join(ROOT, 'src/get.json')) ? JSON.parse(read('src/get.json')) : { items: [] };
+const getItems = (GET.items || []).map((i) => ({ ...i, ...((GET.overrides || {})[i.path] || {}) }));
 const inlineMd = makeMarked();
-function getList(group, emptyName, emptyText) {
-  const items = GET.items.filter((i) => i.group === group);
-  if (!items.length) {
-    return `<ul class="get-list"><li><h3><a href="${REPO}/tree/main/${group}">${emptyName}</a></h3><span class="status">In progress</span><p>${emptyText} Nothing has landed in <code>${group}/</code> yet.</p></li></ul>`;
-  }
-  return `<ul class="get-list">` + items.map((i) =>
-    `<li><h3><a href="${REPO}/tree/main/${esc(i.path)}">${esc(i.name)}</a></h3>` +
-    `<span class="status${i.status === 'tested' ? ' ready' : ''}">${i.status === 'tested' ? 'Tested' : 'Untested'}</span>` +
-    `<p>${decorateStamps(inlineMd.parseInline(i.line))} <a href="${REPO}/blob/main/${esc(i.path)}/STATUS.md">Full status</a>.</p></li>`).join('') + `</ul>`;
+const mdInline = (text) => decorateStamps(inlineMd.parseInline(text || ''));
+const treeUrl = (path) => `${REPO}/tree/main/${esc(path)}`;
+const statusUrl = (path) => `${REPO}/blob/main/${esc(path)}/STATUS.md`;
+
+/** The badge, with the limit its STATUS.md puts on it beside it. */
+function badge(i) {
+  if (!i) return `<span class="status">Not landed yet</span>`;
+  const word = i.status === 'tested' ? 'Tested' : 'Untested';
+  return `<span class="status-wrap"><span class="status${i.status === 'tested' ? ' ready' : ''}">${word}</span>` +
+    (i.qualifier ? `<span class="qual">${esc(i.qualifier)}</span>` : '') + `</span>`;
 }
+const getItem = (path) => getItems.find((i) => i.path === path);
+function statusLine(path) {
+  const i = getItem(path);
+  return i ? `${mdInline(i.line)} <a href="${statusUrl(path)}">Full status</a>.` : 'This part has not landed in the repository yet.';
+}
+function getList(items, emptyText) {
+  if (!items.length) return `<p class="muted">${emptyText}</p>`;
+  return `<ul class="get-list">` + items.map((i) =>
+    `<li><h3><a href="${treeUrl(i.path)}">${mdInline(i.name)}</a></h3>${badge(i)}<p>${statusLine(i.path)}</p></li>`).join('') + `</ul>`;
+}
+function libTable() {
+  const libs = getItems.filter((i) => i.group === 'libs').sort((a, b) => a.name.localeCompare(b.name));
+  if (!libs.length) return `<p class="muted">No library has landed in <code>libs/</code> yet.</p>`;
+  return `<div class="table-scroll" tabindex="0" role="group" aria-label="Libraries"><table class="libs"><thead><tr><th scope="col">Language</th><th scope="col">Converts to and from</th><th scope="col">State</th></tr></thead><tbody>` +
+    libs.map((i) => `<tr><th scope="row"><a href="${treeUrl(i.path)}">${esc(i.name)}</a></th><td>${esc(i.adapts || '—')}</td><td>${badge(i)} <a class="more" href="${statusUrl(i.path)}" aria-label="Full status of the ${esc(i.name)} library">status</a></td></tr>`).join('') +
+    `</tbody></table></div>`;
+}
+const SPECIAL = new Set(['os/cli', 'apps/browser-extension', 'apps/android', 'apps/apple']);
 const getCounts = (() => {
-  const n = GET.items.length, t = GET.items.filter((i) => i.status === 'tested').length;
+  const n = getItems.length, t = getItems.filter((i) => i.status === 'tested').length;
   if (!n) return 'Nothing has landed yet.';
-  return `${n} ${n === 1 ? 'part has' : 'parts have'} landed so far: ${t} tested by ${t === 1 ? 'its author' : 'their authors'} on at least one platform, ${n - t} written but never run.` +
+  return `${n} parts have landed so far: ${t} tested by their authors, ${n - t} written but never run on the platform they are for.` +
     (GET.commit ? ` This list was taken from commit <code>${esc(GET.commit)}</code> of the code repository.` : '');
 })();
+const libCount = getItems.filter((i) => i.group === 'libs').length;
+const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+  'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five'];
+const libCountWords = NUMBER_WORDS[libCount] || String(libCount);
 
 const out = new Map(); // path -> contents
 const fill = (html) => html
-  .replaceAll('{{get-libs}}', () => getList('libs', 'Libraries', 'One per language, each converting to and from the platform’s own date types.'))
-  .replaceAll('{{get-apps}}', () => getList('apps', 'Apps', 'Phone, watch and widget clocks.'))
-  .replaceAll('{{get-os}}', () => getList('os', 'Operating-system tools', 'Command-line tools and hooks for showing EMT beside the ordinary time.'))
+  .replace(/\{\{badge:([\w/-]+)\}\}/g, (_, path) => badge(getItem(path)))
+  .replace(/\{\{status:([\w/-]+)\}\}/g, (_, path) => statusLine(path))
+  .replaceAll('{{get-libs}}', libTable)
+  .replaceAll('{{get-apps-other}}', () => { const r = getItems.filter((i) => i.group === 'apps' && !SPECIAL.has(i.path)); return r.length ? getList(r, '') : ''; })
+  .replaceAll('{{get-os}}', () => getList(getItems.filter((i) => i.group === 'os' && !SPECIAL.has(i.path)), 'Nothing has landed in <code>os/</code> yet.'))
   .replaceAll('{{get-counts}}', getCounts)
+  .replaceAll('{{lib-count}}', libCountWords)
   .replaceAll('{{objections}}', OBJECTIONS_HREF).replaceAll('{{read-list}}', readList).replaceAll('{{repo}}', REPO);
 
 for (const t of TOOLS) {
