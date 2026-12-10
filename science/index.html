@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The science of time — Earth Metric Time</title>
+<meta name="description" content="What a second is, why the Earth is a slowing clock, why clocks in orbit run fast, and how the world’s time scales fit together — with things to touch.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="The science of time — Earth Metric Time">
+<meta property="og:description" content="What a second is, why the Earth is a slowing clock, why clocks in orbit run fast, and how the world’s time scales fit together — with things to touch.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/science/">
+<link rel="canonical" href="https://earthmetrictime.com/science/">
+<meta property="og:site_name" content="Earth Metric Time">
+<meta property="og:image" content="https://earthmetrictime.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dial showing .534: the Sun as a clock hand over the Earth seen from above the North Pole, beside the stamp for year 2026, day 346.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<script type="module" src="/assets/science/index.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/science/" aria-current="page">Science</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<link rel="stylesheet" href="/assets/science/science.css">
+<div class="wrap">
+  <header class="sci-head">
+    <p class="eyebrow">Science</p>
+    <h1>The science of time</h1>
+    <p class="lede">A clock is anything that repeats, plus something that counts the repeats. Everything else — the second, the day, the leap second, the 38 microseconds a GPS satellite gains every day — follows from asking how steady the repeating thing is.</p>
+  </header>
+  <figure class="sci-hero">
+    <picture>
+      <source type="image/webp" srcset="/assets/science/hero-800.webp 800w, /assets/science/hero-1600.webp 1600w" sizes="(min-width: 75rem) 69rem, 100vw">
+      <img src="/assets/science/hero-1600.webp" width="1600" height="900" alt="Cut-paper illustration: the Earth seen from above the North Pole, hanging on a gold thread inside the empty ring of a dial, lit from one side by a lamp, with the Moon nearby." fetchpriority="high">
+    </picture>
+  </figure>
+</div>
+
+<div class="sci">
+  <section aria-labelledby="count-h">
+    <h2 id="count-h">Counting while you read</h2>
+    <p>Since 1967 the second has been defined by an atom. A caesium-133 atom can absorb microwaves of one exact frequency, and the second is the time that wave takes to oscillate <strong>9&nbsp;192&nbsp;631&nbsp;770</strong> times. That number is not measured any more; it is fixed by definition, and clocks are judged by how faithfully they count it.</p>
+    <div class="toy" id="counter" aria-labelledby="counter-h">
+      <h3 id="counter-h">Since you opened this page</h3>
+      <p class="label" id="cs-label">Caesium oscillations</p>
+      <p class="big-number" id="cs-count" aria-describedby="cs-label">0</p>
+      <p class="label" id="sr-label">Oscillations of the light in a strontium optical clock</p>
+      <p class="big-number" id="sr-count" aria-describedby="sr-label">0</p>
+      <dl class="readouts">
+        <div><dt>Seconds</dt><dd id="s-count">0</dd></div>
+        <div><dt>Millidays</dt><dd id="md-count">0</dd></div>
+      </dl>
+      <p class="say">A milliday — one digit of the Earth Metric Time clock — is 86.4 seconds, so exactly <strong>794&nbsp;243&nbsp;384&nbsp;928</strong> caesium oscillations. A whole day is 1000 times that.</p>
+      <p class="row"><button class="btn small" type="button" id="cs-reset">Start again</button></p>
+      <p class="nojs">With JavaScript these numbers count up live. In a minute, the caesium wave oscillates 551&nbsp;557&nbsp;906&nbsp;200 times.</p>
+    </div>
+    <p class="simplify"><strong>Rounded, honestly.</strong> Your browser’s clock ticks in milliseconds and is set from the internet, not from an atom, so the counts above are the definition applied to your screen’s clock — not a measurement. The strontium figure uses the frequency the international committee recommends for that clock, about 429 trillion oscillations a second.</p>
+  </section>
+
+  <section aria-labelledby="chapters-h">
+    <h2 id="chapters-h">Four chapters</h2>
+    <ol class="chapters">
+      <li><a href="/science/second/">
+        <img src="/assets/science/fountain-800.webp" width="800" height="450" alt="" loading="lazy">
+        <span class="n">1</span><span class="t">What a second is</span>
+        <span class="s">Slow a caesium atom down until you can count it, toss atoms in a fountain, and see clock errors fall from a quarter of an hour a day to less than a billionth of a billionth.</span></a></li>
+      <li><a href="/science/earth/">
+        <img src="/assets/science/tides-800.webp" width="800" height="450" alt="" loading="lazy">
+        <span class="n">2</span><span class="t">The Earth is a clock</span>
+        <span class="s">Why a day is not one rotation, why sundials run fast and slow through the year, why noon moves with longitude, and how the Moon is braking the planet.</span></a></li>
+      <li><a href="/science/relativity/">
+        <img src="/assets/science/satellites-800.webp" width="800" height="450" alt="" loading="lazy">
+        <span class="n">3</span><span class="t">Clocks that disagree</span>
+        <span class="s">Moving clocks run slow; clocks higher up run fast. Put a satellite in any orbit and see how far its clock drifts each day.</span></a></li>
+      <li><a href="/science/scales/">
+        <img src="/assets/science/scales-800.webp" width="800" height="450" alt="" loading="lazy">
+        <span class="n">4</span><span class="t">The world’s time scales</span>
+        <span class="s">Atomic time, UTC, GPS time, Unix time and Earth Metric Time, live and side by side — and what each did with the last leap second.</span></a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="emt-h">
+    <h2 id="emt-h">Where Earth Metric Time stands</h2>
+    <p>Earth Metric Time adds no physics of its own. It takes the day exactly as the world’s civil time scale now defines it — 86&nbsp;400 SI seconds, counted by atomic clocks and distributed as UTC — and writes the fraction of it that has passed as a decimal. So everything on these pages is about the clock underneath: where its seconds come from, why its days drift from the Earth’s rotation, and why, from 20 May 2027, they will stop being nudged back into step.</p>
+  </section>
+
+  <section aria-labelledby="arrow-h">
+    <h2 id="arrow-h">Coda: why time has a direction</h2>
+    <figure class="sci-hero">
+      <picture>
+        <source type="image/webp" srcset="/assets/science/arrow-800.webp 800w, /assets/science/arrow-1600.webp 1600w" sizes="(min-width: 46rem) 40rem, 100vw">
+        <img src="/assets/science/arrow-1600.webp" width="1600" height="900" alt="Cut-paper illustration: a steaming teacup and an hourglass on a table, a gold thread running behind them from left to right." loading="lazy">
+      </picture>
+    </figure>
+    <p>Clocks measure how much time passes. They do not explain why it passes in one direction. The basic laws of motion work just as well run backwards: a film of two billiard balls colliding looks fine in reverse. A film of tea cooling, or of sand running through an hourglass, does not.</p>
+    <p>The difference is entropy, roughly the number of ways a system’s parts can be arranged without changing how it looks. The second law of thermodynamics says that in an isolated system entropy almost never falls, and the overwhelming likelihood of moving from rarer arrangements to commoner ones is what we see as the arrow of time. Why the arrow points the way it does is usually traced back to the universe having started in a state of remarkably low entropy — an assumption cosmology still has to explain, not a result it has derived.</p>
+    <p>Clocks themselves sit on this arrow. Every clock must waste a little energy to keep ticking, and an experiment with a tiny vibrating membrane found that the more regular its ticks, the more entropy it produced per tick — accuracy is paid for in disorder.</p>
+    <p class="simplify"><strong>A simplification.</strong> This is the briefest sketch of a deep question. The microscopic laws are not perfectly reversible either — some decays of subatomic particles distinguish past from future — but that tiny asymmetry is not thought to be the source of the everyday arrow.</p>
+  </section>
+
+  <section class="sources" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ol>
+      <li>BIPM, <a href="https://www.bipm.org/en/publications/si-brochure">The International System of Units (SI Brochure), 9th edition</a>, §2.3.1: the definition of the second; Table 8: the day, 86&nbsp;400&nbsp;s.</li>
+      <li>BIPM, <a href="https://www.bipm.org/en/publications/mises-en-pratique/standard-frequencies">Recommended values of standard frequencies</a>: the strontium-87 optical transition, 429&nbsp;228&nbsp;004&nbsp;229&nbsp;873.0&nbsp;Hz.</li>
+      <li>BIPM / CGPM, <a href="https://www.bipm.org/en/cgpm-2026/resolution-5">Resolution 5 of the 28th CGPM (2026)</a>: continuous UTC from 20 May 2027.</li>
+      <li>A. N. Pearson et al., <a href="https://arxiv.org/abs/2006.08670">Measuring the thermodynamic cost of timekeeping</a>, Physical Review X 11, 021029 (2021).</li>
+      <li>The <a href="/spec/">Earth Metric Time specification</a>, §1: every day is exactly 86&nbsp;400 SI seconds.</li>
+    </ol>
+  </section>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/science/">Science</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/study/">When should the world's date change?</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>

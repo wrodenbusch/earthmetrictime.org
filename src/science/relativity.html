@@ -1,0 +1,127 @@
+<link rel="stylesheet" href="/assets/science/science.css">
+<div class="wrap">
+  <header class="sci-head">
+    <p class="eyebrow"><a href="/science/">Science</a> · <span class="sci-chapter-no">3</span></p>
+    <h1>Clocks that disagree</h1>
+    <p class="lede">Two perfect clocks, started together, will not stay together if one moves or if one sits higher than the other. This is not a fault in the clocks. It is how time works — and the satellite navigation in your phone would fail within minutes if engineers ignored it.</p>
+  </header>
+  <figure class="sci-hero">
+    <picture>
+      <source type="image/webp" srcset="/assets/science/satellites-800.webp 800w, /assets/science/satellites-1600.webp 1600w" sizes="(min-width: 75rem) 69rem, 100vw">
+      <img src="/assets/science/satellites-1600.webp" width="1600" height="900" alt="Cut-paper illustration: satellites on engraved orbits around the Earth, one joined by a gold thread to a small traveller with a lantern standing on the globe." fetchpriority="high">
+    </picture>
+  </figure>
+</div>
+
+<div class="sci">
+  <section aria-labelledby="move-h">
+    <h2 id="move-h">Moving clocks run slow</h2>
+    <p>In 1905 Einstein took two facts seriously: the laws of physics are the same for everyone moving steadily, and light travels at the same speed — 299&nbsp;792&nbsp;458 metres a second — for everyone who measures it. Together they force a strange conclusion. Imagine the simplest possible clock: a flash of light bouncing between two mirrors, one tick per round trip. Watch such a clock fly past, and its light has to travel a longer, slanted path. Light cannot go faster to make up for it. So, as you see it, the moving clock ticks more slowly.</p>
+    <div class="toy" aria-labelledby="lc-h">
+      <h3 id="lc-h">Two light clocks</h3>
+      <svg id="lightclock" role="img" aria-label="Two light clocks: one standing still, one moving to the right. In each, a dot of light bounces between two mirrors; the moving one traces a zigzag."></svg>
+      <div class="controls">
+        <div class="control">
+          <label for="beta">Speed of the moving clock</label>
+          <input type="range" id="beta" min="0" max="990" step="5" value="600" aria-describedby="lc-say">
+        </div>
+      </div>
+      <dl class="readouts">
+        <div><dt>Speed</dt><dd id="lc-v">–</dd></div>
+        <div><dt>Slowing factor (γ)</dt><dd id="lc-g" class="hot">–</dd></div>
+        <div><dt>Ticks, clock at rest</dt><dd id="lc-rest">0</dd></div>
+        <div><dt>Ticks, moving clock</dt><dd id="lc-mov">0</dd></div>
+      </dl>
+      <p class="say" id="lc-say" aria-live="polite"></p>
+      <p class="nojs">With JavaScript, the two clocks tick on screen. At 60% of the speed of light the moving clock ticks 4 times for every 5 of the one at rest; at 99%, once for every 7.</p>
+    </div>
+    <p>The slowing factor, written γ, is 1&nbsp;/&nbsp;√(1&nbsp;−&nbsp;<i>v</i>²/<i>c</i>²). At everyday speeds it is absurdly close to 1: an airliner’s clock, at 900 km an hour, loses about 30 nanoseconds for every full day in the air, by this effect alone. But near light speed it is large, and it is seen every day in particle physics: unstable particles made in cosmic-ray collisions high in the atmosphere live long enough to reach the ground only because their clocks, seen from the ground, run slow.</p>
+  </section>
+
+  <section aria-labelledby="grav-h">
+    <h2 id="grav-h">Higher clocks run fast</h2>
+    <p>Einstein’s second theory, general relativity (1915), adds gravity: a clock deeper in a gravitational field runs slower than one higher up. Near the Earth’s surface the difference is about 1.1 parts in 10<sup>16</sup> for every metre of height. That is far too small for any wristwatch — but not for an optical clock. In 2010 physicists at NIST compared two aluminium-ion clocks with one raised by 33 centimetres and saw the higher one run faster; in 2022 a group at JILA saw the effect across a single millimetre-tall cloud of strontium atoms.</p>
+    <div class="toy" aria-labelledby="h-h">
+      <h3 id="h-h">Lift a clock</h3>
+      <div class="controls">
+        <div class="control">
+          <label for="height">Height above the other clock</label>
+          <input type="range" id="height" min="-300" max="400" step="1" value="0">
+        </div>
+      </div>
+      <div class="places" role="group" aria-label="Heights">
+        <button class="btn small" type="button" data-height="0.001">1 mm (JILA, 2022)</button>
+        <button class="btn small" type="button" data-height="0.33">33 cm (NIST, 2010)</button>
+        <button class="btn small" type="button" data-height="1650">Boulder, Colorado</button>
+        <button class="btn small" type="button" data-height="8849">Everest</button>
+      </div>
+      <dl class="readouts" aria-live="polite">
+        <div><dt>Height</dt><dd id="h-val">–</dd></div>
+        <div><dt>Runs faster by</dt><dd id="h-frac">–</dd></div>
+        <div><dt>Gained per day</dt><dd id="h-day" class="hot">–</dd></div>
+        <div><dt>Gained in 80 years</dt><dd id="h-life">–</dd></div>
+      </dl>
+      <p class="say">So someone living at the altitude of Boulder, Colorado ages faster than someone at sea level — by roughly half a thousandth of a second over a lifetime of 80 years.</p>
+      <p class="nojs">The rule near the ground: a clock one metre higher gains about 9.4 picoseconds a day. On top of Everest a clock gains about 83 nanoseconds a day over one at sea level.</p>
+    </div>
+    <p class="simplify"><strong>Simplified.</strong> The toy uses the near-surface rule (gravity times height divided by the speed of light squared), which is accurate for heights that are small next to the Earth’s radius. For satellites, below, the full formula is used.</p>
+  </section>
+
+  <section aria-labelledby="gps-h">
+    <h2 id="gps-h">Every GPS satellite is corrected</h2>
+    <p>A GPS receiver works out where it is by timing signals from several satellites, each carrying atomic clocks. Light covers about 30 centimetres in a nanosecond, so a clock error of one billionth of a second is a ranging error of a foot. The satellites orbit about 20&nbsp;200&nbsp;km up, at about 3.9&nbsp;km a second. Both effects apply, and they pull in opposite directions: height makes their clocks run fast, speed makes them run slow.</p>
+    <div class="toy toy-wide" aria-labelledby="o-h">
+      <h3 id="o-h">Put a clock in orbit</h3>
+      <svg id="orbit-fig" role="img" aria-label="Graph of how much a clock in a circular orbit gains or loses per day against one on the ground, by altitude. Dashed: gain from height. Dotted: loss from speed. Solid: the total, negative for low orbits like the space station’s and positive above about 3200 km, about plus 38.6 microseconds for GPS."></svg>
+      <div class="controls">
+        <div class="control">
+          <label for="alt">Altitude of a circular orbit</label>
+          <input type="range" id="alt" min="2300" max="4700" step="1" value="4305">
+        </div>
+      </div>
+      <div class="places" role="group" aria-label="Orbits">
+        <button class="btn small" type="button" data-alt="420">Space station</button>
+        <button class="btn small" type="button" data-alt="3180">The crossover</button>
+        <button class="btn small" type="button" data-alt="20184">GPS</button>
+        <button class="btn small" type="button" data-alt="35786">Geostationary</button>
+      </div>
+      <dl class="readouts" aria-live="polite">
+        <div><dt>Altitude</dt><dd id="o-alt">–</dd></div>
+        <div><dt>Orbital speed</dt><dd id="o-speed">–</dd></div>
+        <div><dt>Once round in</dt><dd id="o-period">–</dd></div>
+        <div><dt>Height: faster by</dt><dd id="o-grav">–</dd></div>
+        <div><dt>Speed: slower by</dt><dd id="o-vel">–</dd></div>
+        <div><dt>Net, against the ground</dt><dd id="o-net" class="hot">–</dd></div>
+        <div><dt>Light travels, in that time</dt><dd id="o-km">–</dd></div>
+      </dl>
+      <p class="nojs">For GPS, height makes a satellite clock gain about 45.8 microseconds a day and speed makes it lose about 7.2, for a net gain of about 38.6 microseconds a day. Below about 3200 km the speed effect wins and an orbiting clock runs slow: on the space station, by about 24 microseconds a day.</p>
+    </div>
+    <p>For GPS the net is about <strong>+38.6 microseconds a day</strong>. Light travels 11.6 kilometres in that time. The fix is built in: each satellite clock is set, before launch, to run slow by 4.465 parts in 10<sup>10</sup> — its 10.23&nbsp;MHz reference oscillates at 10.229&nbsp;999&nbsp;995&nbsp;43&nbsp;MHz on the ground — so that in orbit it keeps pace with clocks on the Earth. Smaller corrections for the slightly elliptical orbit are made by the receiver.</p>
+    <p class="simplify"><strong>What would really happen without it.</strong> The often-quoted “GPS would drift by 10 km a day” is a simplification. A receiver solves for its own clock error as well as its position, so an error shared equally by every satellite would mostly be absorbed into that. But the satellites’ clocks would also drift against GPS time itself, which the ground stations would then have to correct by uploading ever-larger adjustments; left alone, positions would degrade quickly. The orbit figures above use the standard formula for a clock in a circular orbit compared with one on the rotating Earth’s sea-level surface.</p>
+    <h3>Tested with airliners</h3>
+    <p>In 1971 Joseph Hafele and Richard Keating flew four caesium clocks around the world on scheduled flights, once eastward and once westward, and compared them with clocks left at the US Naval Observatory. Flying east, with the Earth’s rotation, the clocks lost 59 nanoseconds; flying west, they gained 273 — both in line with the predictions of the two theories combined, within the uncertainties of the day.</p>
+  </section>
+
+  <section aria-labelledby="emt-h">
+    <h2 id="emt-h">So whose time is “the” time?</h2>
+    <p>Relativity says there is no single universal clock: every clock keeps its own <em>proper time</em>. What the world shares instead is an agreement. International Atomic Time is defined as the time that would be kept by ideal clocks on the rotating Earth at sea level; laboratories correct every clock in the ensemble for its height before averaging. A clock in Boulder, 1.6&nbsp;km up, is corrected by about 15 nanoseconds a day. Earth Metric Time inherits that agreement through UTC — its milliday is a milliday of sea-level time on the Earth.</p>
+  </section>
+
+  <nav class="sci-pager" aria-label="Chapters">
+    <a href="/science/earth/"><small>Before: chapter 2</small>The Earth is a clock</a>
+    <a class="next" href="/science/scales/"><small>Next: chapter 4</small>The world’s time scales</a>
+  </nav>
+
+  <section class="sources" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ol>
+      <li>N. Ashby, “Relativity in the Global Positioning System”, <a href="https://doi.org/10.12942/lrr-2003-1">Living Reviews in Relativity 6, 1 (2003)</a>: the 45.7 and 7.1 µs a day, the 4.465 × 10<sup>−10</sup> offset and the 10.229&nbsp;999&nbsp;995&nbsp;43&nbsp;MHz factory frequency.</li>
+      <li>US Space Force / GPS.gov, <a href="https://www.gps.gov/technical/icwg/IS-GPS-200N.pdf">IS-GPS-200</a> (the GPS interface specification): the relativistic frequency offset and the receiver’s eccentricity correction.</li>
+      <li>C. W. Chou, D. B. Hume, T. Rosenband and D. J. Wineland, “Optical clocks and relativity”, <a href="https://doi.org/10.1126/science.1192720">Science 329, 1630 (2010)</a>.</li>
+      <li>T. Bothwell et al., “Resolving the gravitational redshift across a millimetre-scale atomic sample”, <a href="https://doi.org/10.1038/s41586-021-04349-7">Nature 602, 420 (2022)</a>.</li>
+      <li>J. C. Hafele and R. E. Keating, “Around-the-world atomic clocks: observed relativistic time gains”, <a href="https://doi.org/10.1126/science.177.4044.168">Science 177, 168 (1972)</a>.</li>
+      <li>IAU 2000 Resolution B1.9 and the <a href="https://iers-conventions.obspm.fr/">IERS Conventions (2010)</a>: L<sub>G</sub> = 6.969&nbsp;290&nbsp;134 × 10<sup>−10</sup>, the rate of a sea-level clock used in the orbit toy; Earth’s GM = 3.986&nbsp;004&nbsp;418 × 10<sup>14</sup>&nbsp;m³/s².</li>
+      <li>BIPM, <a href="https://www.bipm.org/en/time-ref/tai">International Atomic Time (TAI)</a>.</li>
+    </ol>
+  </section>
+</div>

@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 import * as emt from './assets/emt.js';
 import { refreshGet } from './tools/refresh-get.mjs';
+import { SCIENCE } from './src/science/pages.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://earthmetrictime.com';
@@ -45,6 +46,8 @@ const TOOLS = [
     title: 'Calendar', desc: 'The Earth Metric Time year: four quarters of thirteen weeks, with a leap week in long years.' },
   { slug: 'read', nav: 'Read', file: 'read.html',
     title: 'Read', desc: 'The case for Earth Metric Time, its history, the objections to it, and true stories about the oddities of time.' },
+  { slug: 'science', nav: 'Science', file: '../science/index.html', script: 'science/index.js',
+    title: 'The science of time', desc: 'What a second is, why the Earth is a slowing clock, why clocks in orbit run fast, and how the world’s time scales fit together — with things to touch.' },
   { slug: 'get', nav: 'Get it', file: 'get.html',
     title: 'Get it', desc: 'The Earth Metric Time specification, reference implementation and test vectors, and the libraries, apps and system tools in progress.' },
 ];
@@ -332,6 +335,8 @@ const fill = (html) => html
 for (const t of TOOLS) {
   out.set(t.slug ? `${t.slug}/index.html` : 'index.html', layout({ ...t, navSlug: t.slug, body: fill(read(`src/pages/${t.file}`)) }));
 }
+// The science-of-time chapters (src/science/pages.mjs): pages under /science/, with Science lit in the nav.
+for (const s of SCIENCE) out.set(`${s.slug}/index.html`, layout({ ...s, navSlug: 'science', body: fill(read(s.file)) }));
 out.set('404.html', layout({ slug: '404', title: 'Not found', desc: 'No page at this address.', body: fill(read('src/pages/404.html')) }));
 
 docs.forEach((d, i) => {

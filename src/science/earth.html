@@ -1,0 +1,181 @@
+<link rel="stylesheet" href="/assets/science/science.css">
+<div class="wrap">
+  <header class="sci-head">
+    <p class="eyebrow"><a href="/science/">Science</a> · <span class="sci-chapter-no">2</span></p>
+    <h1>The Earth is a clock</h1>
+    <p class="lede">For all of history before 1967, the spinning Earth was the clock and every other clock was set by it. It is a good clock. It is not a perfect one — and the ways it falls short explain the sundial, the time zone and the leap second.</p>
+  </header>
+  <figure class="sci-hero">
+    <picture>
+      <source type="image/webp" srcset="/assets/science/tides-800.webp 800w, /assets/science/tides-1600.webp 1600w" sizes="(min-width: 75rem) 69rem, 100vw">
+      <img src="/assets/science/tides-1600.webp" width="1600" height="900" alt="Cut-paper illustration: the Earth with its ocean drawn out like tissue paper towards the Moon, which tugs on it with a gold thread." fetchpriority="high">
+    </picture>
+    <figcaption class="muted">An impression of the Moon’s pull on the ocean. The real tide raises two bulges, one facing the Moon and one on the far side; the picture shows only one.</figcaption>
+  </figure>
+</div>
+
+<div class="sci">
+  <section aria-labelledby="day-h">
+    <h2 id="day-h">A day is not one turn</h2>
+    <p>Measured against the distant stars, the Earth turns once every 23&nbsp;hours, 56&nbsp;minutes and 4.09&nbsp;seconds: the <em>sidereal</em> day. But while it turns, it also travels about one degree along its orbit, so it must turn about one degree further before the Sun is overhead again. That makes the <em>solar</em> day — the one clocks keep — about four minutes longer: 24 hours on average.</p>
+    <div class="toy" aria-labelledby="sid-h">
+      <h3 id="sid-h">Turn the Earth</h3>
+      <svg id="sidereal" role="img" aria-label="Diagram seen from above the North Pole: the Sun in the middle, the Earth on its orbit with a stick pointing out from one place on it. Dashed lines show the direction of the Sun and of a distant star."></svg>
+      <p class="say muted"><span class="key-sun"></span>&nbsp;the Sun, with a dashed line towards it; the grey dashed line points at a distant star, which stays in the same direction however far the Earth moves. The red stick is one meridian: it points at the Sun at noon. <strong>Not to scale:</strong> here the Earth moves along its orbit 15 times faster than in life, so the gap is big enough to see.</p>
+      <div class="controls">
+        <div class="control">
+          <label for="sid-t">Time since noon</label>
+          <input type="range" id="sid-t" min="0" max="24500" step="1" value="0" aria-describedby="sid-say">
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" type="button" id="sid-play" aria-pressed="false">Play</button>
+        <button class="btn small" type="button" id="sid-star">One turn against the stars</button>
+        <button class="btn small" type="button" id="sid-sun">Noon again</button>
+      </div>
+      <dl class="readouts">
+        <div><dt>Time since noon</dt><dd id="sid-clock">0 h 00 min 00 s</dd></div>
+        <div><dt>Turned, against the stars</dt><dd id="sid-turn">0.0°</dd></div>
+      </dl>
+      <p class="say" id="sid-say" aria-live="polite"></p>
+      <p class="nojs">With JavaScript you can turn the Earth and watch it complete a full turn against the stars before the Sun is overhead again.</p>
+    </div>
+    <p>Over a year the difference adds up to exactly one day: the Earth turns about 366.24 times against the stars in the 365.24 days it takes to go round the Sun. Astronomers point telescopes by sidereal time; everyone else lives by the Sun.</p>
+  </section>
+
+  <section aria-labelledby="eot-h">
+    <h2 id="eot-h">Why sundials run fast and slow</h2>
+    <p>Even the solar day is not steady. Two things make the Sun’s daily return arrive a little early or late through the year: the Earth’s orbit is an ellipse, so it moves faster along it in January than in July; and the Earth’s axis is tilted, so the Sun’s apparent path is tilted against the equator. Clocks keep the <em>average</em>. A sundial shows the real Sun, so it runs up to about 16½ minutes ahead of the clock in early November and about 14 minutes behind in mid-February. The difference is called the equation of time.</p>
+    <p>Photograph the Sun at the same clock time every day for a year and it traces a figure of eight in the sky, the <em>analemma</em>: up and down with the seasons, left and right with the equation of time.</p>
+    <div class="toy toy-wide" aria-labelledby="ana-h">
+      <h3 id="ana-h">Scrub through the year</h3>
+      <div class="ana-grid">
+        <figure class="ana-fig">
+          <svg id="analemma" role="img" aria-label="The analemma: the Sun’s position at the same clock time each day, a tall figure of eight. Left and right is the equation of time; up and down is the Sun’s height north or south of the equator."></svg>
+          <figcaption>The analemma. Right of centre: the Sun reaches the meridian before clock noon.</figcaption>
+        </figure>
+        <figure class="ana-fig">
+          <svg id="eot" role="img" aria-label="The equation of time through the year in minutes: highest, about plus 16 minutes, in early November; lowest, about minus 14, in mid-February."></svg>
+          <figcaption>The equation of time, in minutes, January to December: how far a sundial runs ahead of the clock.</figcaption>
+        </figure>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="eot-day">Day of the year</label>
+          <input type="range" id="eot-day" min="1" max="365" step="1" value="1">
+        </div>
+        <div class="control"><button class="btn small" type="button" id="eot-today">Today</button></div>
+      </div>
+      <dl class="readouts" aria-live="polite">
+        <div><dt>Date</dt><dd id="eot-date">–</dd></div>
+        <div><dt>Sundial vs clock</dt><dd id="eot-val" class="hot">–</dd></div>
+        <div><dt>Sun overhead at latitude</dt><dd id="eot-dec">–</dd></div>
+      </dl>
+      <p class="nojs">With JavaScript you can move through the year and watch the Sun travel round the figure of eight. In early November a sundial is about 16½ minutes ahead of the clock; in mid-February about 14 minutes behind; the two agree four times a year, around mid-April, mid-June, the start of September and late December.</p>
+    </div>
+    <p class="simplify"><strong>Approximate.</strong> These curves use a standard short formula, good to within about half a minute; the exact figures shift slightly from year to year.</p>
+  </section>
+
+  <section aria-labelledby="noon-h">
+    <h2 id="noon-h">Why noon moves with longitude</h2>
+    <p>The Sun crosses each meridian in turn, moving west 15° of longitude every hour — one degree every four minutes. So solar noon comes at a different instant at every longitude, and a time zone is an agreement to ignore that across a band of the Earth, nominally 15° wide but often far wider. Spain, at the longitude of Britain, keeps the clock of Central Europe; all of China, five nominal zones wide, keeps Beijing’s.</p>
+    <div class="toy" aria-labelledby="noon-toy-h">
+      <h3 id="noon-toy-h">Find the Sun’s noon</h3>
+      <svg id="lon-strip" role="img" aria-label="A line of longitude from 180 degrees west to 180 degrees east, with a marker at the chosen longitude."></svg>
+      <div class="controls">
+        <div class="control">
+          <label for="lon">Longitude</label>
+          <input type="range" id="lon" min="-1800" max="1800" step="5" value="0">
+        </div>
+      </div>
+      <div class="places" role="group" aria-label="Places">
+        <button class="btn small" type="button" data-lon="0" data-zone="Europe/London" aria-pressed="false">Greenwich</button>
+        <button class="btn small" type="button" data-lon="-3.70" data-zone="Europe/Madrid" aria-pressed="false">Madrid</button>
+        <button class="btn small" type="button" data-lon="-87.63" data-zone="America/Chicago" aria-pressed="false">Chicago</button>
+        <button class="btn small" type="button" data-lon="75.99" data-zone="Asia/Shanghai" aria-pressed="false">Kashgar</button>
+        <button class="btn small" type="button" data-lon="139.69" data-zone="Asia/Tokyo" aria-pressed="false">Tokyo</button>
+      </div>
+      <dl class="readouts" aria-live="polite">
+        <div><dt>Longitude</dt><dd id="lon-val">0°</dd></div>
+        <div><dt>Solar noon</dt><dd id="lon-utc">–</dd></div>
+        <div><dt>In Earth Metric Time</dt><dd id="lon-emt" class="hot">–</dd></div>
+        <div><dt>What the local clocks say</dt><dd id="lon-local">—</dd></div>
+      </dl>
+      <p class="say">For the date chosen in the year above. Pick a place to see what its own clocks read when the Sun is highest.</p>
+      <p class="nojs">Solar noon in UTC is 12:00 minus four minutes for every degree east of Greenwich (plus four for every degree west), corrected by the equation of time. In Chicago it falls near 17:50 UTC; in Tokyo near 02:41 UTC.</p>
+    </div>
+    <p>This is the one place Earth Metric Time leans on the Sun. Because its day is a fraction of the UTC day, your solar noon is simply a number — about <code>500emt</code> at Greenwich, earlier to the east and later to the west, about <code>743emt</code> in Chicago — and it is close to the same number every day of the year, give or take the equation of time. The clock on the <a href="/">home page</a> tells you yours.</p>
+  </section>
+
+  <section aria-labelledby="slow-h">
+    <h2 id="slow-h">A clock that is running down</h2>
+    <p>The Moon raises tides in the oceans, and the Earth spins faster than the Moon goes round, so friction drags the tidal bulges slightly ahead of the line to the Moon. The Moon’s pull on those bulges brakes the Earth’s spin, and their pull on the Moon lifts it into a wider orbit. Laser pulses bounced off reflectors left on the Moon by the Apollo astronauts show it moving away by about 3.8 centimetres a year.</p>
+    <p>The braking is tiny but relentless. Tidal friction alone would lengthen the day by about 2.3 milliseconds every century; the Earth slowly rebounding from the weight of the last ice age speeds it up a little, and the net lengthening observed over the last 2700 years is about 1.8 milliseconds per century. Over geological time it is enormous: growth bands in ancient tidal sediments put the day at about 22 hours some 620 million years ago, and the rhythm of ancient climate cycles recorded in rock suggests about 18¾ hours some 1.4 billion years ago.</p>
+    <h3>Eclipses in the wrong place</h3>
+    <p>The best evidence comes from history. Babylonian, Chinese, Arab and European records of solar eclipses say <em>where</em> each was seen. Calculated back with uniform clocks, the Moon’s shadow falls in the wrong place, because the Earth used to turn a little faster each day, and the small differences add up over hundreds of thousands of days.</p>
+    <div class="toy" aria-labelledby="dt-h">
+      <h3 id="dt-h">How far the Earth has fallen behind</h3>
+      <svg id="dt-fig" role="img" aria-label="Graph: the accumulated difference between the Earth’s rotation and uniform clocks, a curve rising from zero around 1820 to about six hours in 700 BC."></svg>
+      <div class="controls">
+        <div class="control">
+          <label for="dt-year">Year</label>
+          <input type="range" id="dt-year" min="-800" max="2026" step="1" value="-135">
+        </div>
+      </div>
+      <dl class="readouts" aria-live="polite">
+        <div><dt>Year</dt><dd id="dt-yr">–</dd></div>
+        <div><dt>Rotation ahead of uniform time</dt><dd id="dt-hours" class="hot">–</dd></div>
+        <div><dt>Eclipse track shifted</dt><dd id="dt-deg">–</dd></div>
+        <div><dt>At Babylon’s latitude</dt><dd id="dt-km">–</dd></div>
+      </dl>
+      <p class="say">The curve assumes the day has lengthened at a steady 1.78 milliseconds per century. Reality wobbles around it: the core and the oceans add ripples lasting decades.</p>
+      <p class="nojs">With a day lengthening by 1.78 milliseconds per century, the Earth’s rotation in 700 BC was nearly six hours ahead of uniform time — enough to shift an eclipse track by about 85 degrees of longitude.</p>
+    </div>
+    <p class="simplify"><strong>Simplified.</strong> The rate of 1.78 ms per century, and the eclipse method, are from Stephenson, Morrison and Hohenkerk (2016). The curve here is the simplest parabola that rate implies, counted from about 1820, when the average solar day was close to 86&nbsp;400 SI seconds; their published curve adds the measured fluctuations.</p>
+  </section>
+
+  <section aria-labelledby="leap-h">
+    <h2 id="leap-h">The leap second, and its end</h2>
+    <p>The SI second was matched to the length of the day as it averaged in the 1800s. The day is now a millisecond or two longer than 86&nbsp;400 of those seconds, and the excess accumulates. To keep civil time within 0.9 seconds of the Earth’s rotation, UTC from 1972 inserted a <em>leap second</em> — a 61-second minute, ending 23:59:60 — whenever the gap grew too large. There have been 27, all added, none removed; the last was at the end of 2016.</p>
+    <div class="toy toy-wide" aria-labelledby="leap-cap">
+      <svg id="leap-fig" role="img" aria-label="Staircase graph of the difference between atomic time and UTC: 10 seconds in 1972, rising in 27 one-second steps to 37 seconds in 2017, then flat; a marker at 20 May 2027 when steps end."></svg>
+      <p class="say" id="leap-cap">How far UTC has fallen behind International Atomic Time (TAI), in seconds. Each step is a leap second.</p>
+      <p class="nojs">The staircase is drawn by JavaScript from the table below.</p>
+    </div>
+    <details>
+      <summary>All 27 leap seconds</summary>
+      <div class="table-scroll" tabindex="0" role="group" aria-label="Leap seconds">
+        <table class="data" id="leap-table">
+          <thead><tr><th scope="col">From</th><th scope="col">TAI − UTC (s)</th></tr></thead>
+          <tbody>
+            <tr><td>1972-01-01</td><td class="num">10</td></tr><tr><td>1972-07-01</td><td class="num">11</td></tr><tr><td>1973-01-01</td><td class="num">12</td></tr><tr><td>1974-01-01</td><td class="num">13</td></tr><tr><td>1975-01-01</td><td class="num">14</td></tr><tr><td>1976-01-01</td><td class="num">15</td></tr><tr><td>1977-01-01</td><td class="num">16</td></tr><tr><td>1978-01-01</td><td class="num">17</td></tr><tr><td>1979-01-01</td><td class="num">18</td></tr><tr><td>1980-01-01</td><td class="num">19</td></tr><tr><td>1981-07-01</td><td class="num">20</td></tr><tr><td>1982-07-01</td><td class="num">21</td></tr><tr><td>1983-07-01</td><td class="num">22</td></tr><tr><td>1985-07-01</td><td class="num">23</td></tr><tr><td>1988-01-01</td><td class="num">24</td></tr><tr><td>1990-01-01</td><td class="num">25</td></tr><tr><td>1991-01-01</td><td class="num">26</td></tr><tr><td>1992-07-01</td><td class="num">27</td></tr><tr><td>1993-07-01</td><td class="num">28</td></tr><tr><td>1994-07-01</td><td class="num">29</td></tr><tr><td>1996-01-01</td><td class="num">30</td></tr><tr><td>1997-07-01</td><td class="num">31</td></tr><tr><td>1999-01-01</td><td class="num">32</td></tr><tr><td>2006-01-01</td><td class="num">33</td></tr><tr><td>2009-01-01</td><td class="num">34</td></tr><tr><td>2012-07-01</td><td class="num">35</td></tr><tr><td>2015-07-01</td><td class="num">36</td></tr><tr><td>2017-01-01</td><td class="num">37</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">The first row is the offset UTC started with in 1972, not a leap second; the 27 leap seconds are the steps after it.</p>
+    </details>
+    <p>Then the Earth surprised everyone. Since about 2020 it has been turning slightly <em>faster</em>, for reasons involving its liquid core that are not fully understood, and for the first time a negative leap second — a minute of 59 seconds — began to look possible. One study found that melting polar ice, which moves water towards the equator and slows the spin, has postponed that moment by a few years. The world’s metrology conference noted an estimate of about a 30&nbsp;percent chance of a first negative leap second by 2035, with preparation costs compared to the millennium bug.</p>
+    <p>In 2022 the conference decided to widen the allowed gap between UTC and the Earth’s rotation, and in 2026 it set the date and the size: <strong>from 20 May 2027 UTC is continuous</strong>, with no more leap seconds, and the gap may grow to an hour, which keeps UTC continuous for several centuries. Among its reasons: civil clocks in many countries already differ from the Sun by more than an hour, because of time zones and summer time.</p>
+    <p>That decision is why Earth Metric Time can define every day as exactly 86&nbsp;400 seconds without exception. From 2027, so does UTC.</p>
+  </section>
+
+  <nav class="sci-pager" aria-label="Chapters">
+    <a href="/science/second/"><small>Before: chapter 1</small>What a second is</a>
+    <a class="next" href="/science/relativity/"><small>Next: chapter 3</small>Clocks that disagree</a>
+  </nav>
+
+  <section class="sources" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ol>
+      <li>IERS, <a href="https://hpiers.obspm.fr/eop-pc/models/constants.html">Useful constants</a>: mean sidereal day 86&nbsp;164.0905&nbsp;s.</li>
+      <li>NOAA Global Monitoring Laboratory, <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">General solar position calculations</a>: the equation-of-time and declination formulas behind the analemma.</li>
+      <li>F. R. Stephenson, L. V. Morrison and C. Y. Hohenkerk, “Measurement of the Earth’s rotation: 720 BC to AD 2015”, <a href="https://doi.org/10.1098/rspa.2016.0404">Proceedings of the Royal Society A 472, 20160404 (2016)</a>.</li>
+      <li>J. G. Williams and D. H. Boggs, “Secular tidal changes in lunar orbit and Earth rotation”, <a href="https://doi.org/10.1007/s10569-016-9702-3">Celestial Mechanics and Dynamical Astronomy 126, 89 (2016)</a>.</li>
+      <li>G. E. Williams, “Geological constraints on the Precambrian history of Earth’s rotation and the Moon’s orbit”, <a href="https://doi.org/10.1029/1999RG900016">Reviews of Geophysics 38, 37 (2000)</a>.</li>
+      <li>S. R. Meyers and A. Malinverno, “Proterozoic Milankovitch cycles and the history of the solar system”, <a href="https://doi.org/10.1073/pnas.1717689115">PNAS 115, 6363 (2018)</a>.</li>
+      <li>IERS, <a href="https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat">Leap second table</a> and <a href="https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat">Bulletin C</a>: TAI − UTC = 37&nbsp;s since 1 January 2017.</li>
+      <li>D. C. Agnew, “A global timekeeping problem postponed by global warming”, <a href="https://doi.org/10.1038/s41586-024-07170-0">Nature 628, 333 (2024)</a>.</li>
+      <li>BIPM / CGPM, <a href="https://www.bipm.org/en/cgpm-2022/resolution-4">Resolution 4 (2022)</a> and <a href="https://www.bipm.org/en/cgpm-2026/resolution-5">Resolution 5 (2026)</a>: continuous UTC from 20 May 2027, with |UT1 − UTC| allowed to reach 3600&nbsp;s.</li>
+    </ol>
+  </section>
+</div>
