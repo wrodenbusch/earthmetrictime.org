@@ -1,0 +1,50 @@
+/* Who gets dark mornings: the clock-against-Sun map and the eight year charts. */
+.zn-map { background: var(--paper-2); border-radius: 4px; }
+.zn-map .zn-stripe { fill: var(--ink); opacity: 0.045; }
+.zn-map .zn-grid { stroke: var(--hair); stroke-width: 0.6; }
+.zn-map .zn-zero { stroke: var(--gold); stroke-width: 1.4; }
+.zn-map .zn-axis { font-family: var(--mono); font-size: 9.5px; fill: var(--muted); }
+.zn-map .zn-note { font-family: var(--serif); font-style: italic; font-size: 9px; }
+.zn-dot .zn-stem { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 2; }
+.zn-dot .zn-pt { fill: var(--sun); stroke: var(--paper); stroke-width: 1.2; }
+.zn-dot.moved .zn-pt { fill: var(--accent); }
+.zn-dot .zn-name { font-family: var(--serif); font-size: 11px; fill: var(--ink); paint-order: stroke; stroke: var(--paper-2); stroke-width: 3px; stroke-linejoin: round; }
+.zn-map.zn-locked .zn-dot { cursor: default; opacity: 0.55; }
+
+.zn-cities-h { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 300; margin: 1rem 0 0.4rem; }
+.zn-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; max-width: 52rem; }
+.zn-ki { white-space: nowrap; margin-right: 0.8rem; }
+.zn-k { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; vertical-align: -0.1em; }
+.zn-k-day { background: var(--sun); }
+.zn-k-dm { background: var(--accent); }
+.zn-k-de { background: #4a5aa8; }
+
+.zn-cities { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 2rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+.zn-city { border-top: 1px solid var(--line); padding-top: 0.8rem; min-width: 0; }
+.zn-city h3 { font-size: 1.35rem; font-weight: 400; }
+.zn-city-head { margin-bottom: 0.3rem; }
+.zn-clock { margin: 0.15rem 0 0.4rem; min-height: 2.6em; }
+.zn-ctl { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: center; }
+.zn-ctl .lab-row { margin: 0.2rem 0; }
+.zn-ctl select { width: auto; min-height: 2.2rem; font-size: 0.95rem; padding: 0.2rem 0; }
+.zn-delta { font-family: var(--mono); font-size: 0.92rem; min-width: 5.5em; text-align: center; }
+.zn-year { display: block; width: 100%; height: auto; margin: 0.6rem 0 0.4rem; }
+.zn-year .zn-night { fill: var(--sky-night); }
+.zn-year .zn-day { fill: var(--sun); }
+.zn-year .zn-dm { fill: var(--accent); }
+.zn-year .zn-de { fill: #4a5aa8; }
+.zn-year .zn-grid { stroke: var(--paper); stroke-width: 0.5; opacity: 0.35; }
+.zn-year .zn-thr { stroke: var(--paper); stroke-width: 0.8; stroke-dasharray: 3 2; opacity: 0.9; }
+.zn-year .zn-today { stroke: var(--ink); stroke-width: 1.2; }
+.zn-year .zn-axis { font-family: var(--mono); font-size: 10px; fill: var(--muted); }
+.zn-read { margin-bottom: 0; }
+.zn-read > div { grid-template-columns: minmax(0, 1fr) auto; }
+.zn-read dd { text-align: right; }
+.zn-city:not(:has(svg)) .zn-sum { color: var(--muted); }
+.zn-sum { font-size: 1rem; color: var(--ink); }
+#zn-stories .lab-row { margin-bottom: 0.6rem; }
+@media (max-width: 30rem) {
+  .zn-read > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .zn-panel-fields, #stage .lab-fields { grid-template-columns: minmax(0, 1fr); }
+  .zn-ki { white-space: normal; }
+}
