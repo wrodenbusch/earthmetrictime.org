@@ -173,7 +173,7 @@ const CS = 9192631770;
         ? 'On the central peak: nearly every atom has flipped. The clock’s electronics keep the microwaves here, and count their oscillations.'
         : Math.abs(det) > 0.9 && p > 0.9
           ? 'A side peak looks almost as good — the clock tells them apart by the slowly fading envelope, which this sketch leaves out.'
-          : 'Off the peak, fewer atoms flip. The clock nudges the frequency back towards the top.';
+          : 'Off the peak, fewer atoms flip. A real clock works on the steep sides of the central peak, where a tiny frequency error makes the biggest change in the count, and balances the two sides.';
     }
     slider.addEventListener('input', upd);
     upd();

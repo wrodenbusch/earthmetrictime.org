@@ -42,7 +42,7 @@ const hms = (ms) => { // ms since the Unix epoch, read as a calendar clock with 
   const fig = $('offsets');
   if (fig) {
     fig.closest('.toy').dataset.ready = '';
-    const pts = [['UT1', -0.14, 'below'], ['UTC', 0, 'above'], ['GPS', 18, 'above'], ['TAI', 37, 'below'], ['TT', 69.184, 'above']];
+    const pts = [['UT1', -0.1, 'below'], ['UTC', 0, 'above'], ['GPS', 18, 'above'], ['TAI', 37, 'below'], ['TT', 69.184, 'above']];
     const draw = () => {
       fig.replaceChildren();
       const W = Math.max(300, Math.round(fig.getBoundingClientRect().width || 600)), H = 150, L = 20, R = 24;
