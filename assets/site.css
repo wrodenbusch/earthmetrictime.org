@@ -228,6 +228,19 @@ section h2 + .lede { max-width: 38rem; margin-bottom: 2rem; }
 .read-list a:hover { color: inherit; }
 .read-list a:hover .t { color: var(--accent); }
 .honest { max-width: var(--measure); }
+.time-teaser { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem 2.5rem; align-items: center; text-decoration: none; }
+.time-teaser img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 4px; background: #1b2440; box-shadow: 0 22px 44px -26px rgba(242, 169, 59, 0.55); }
+.time-teaser-text { display: block; }
+.time-teaser .eyebrow { display: block; }
+.time-teaser .h2 { display: block; font-size: clamp(1.8rem, 3.8vw, 2.5rem); font-weight: 300; line-height: 1.12; letter-spacing: -0.012em; margin-bottom: 0.8rem; }
+.time-teaser .lede { display: block; font-size: 1.15rem; color: var(--muted); margin-bottom: 0.9rem; }
+.time-teaser .go { color: var(--ink); }
+.time-teaser .go::after { content: " \2192"; color: var(--accent); }
+.time-teaser:hover { color: inherit; }
+.time-teaser:hover .h2, .time-teaser:hover .go { color: var(--accent); }
+.time-teaser.small { margin: 0 0 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+.time-teaser.small .h2 { font-size: 1.6rem; }
+@media (min-width: 52rem) { .time-teaser { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .time-teaser.small { grid-template-columns: 18rem minmax(0, 1fr); } }
 
 /* ---------- controls ---------- */
 button, input, select { font: inherit; color: inherit; }

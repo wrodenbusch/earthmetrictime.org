@@ -98,15 +98,57 @@ await p.locator('#next').click();
 ok('2027 is a short year: no leap week', await p.locator('#leap').isHidden() && (await p.locator('#cal-year').innerText()) === '2027');
 await p.close();
 
+// Timeline: every toy answers the keyboard, and the page reads without JavaScript.
+p = await open('/time/');
+ok('timeline: sixteen scenes, each with a picture', await p.locator('.scene').count() === 16 && await p.locator('.scene .plate img[alt]').count() === 16);
+await p.locator('#clk-time').focus();
+const emt0 = await p.locator('[data-clock="emt"] .v').innerText();
+await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight');
+ok('timeline: the ten-clocks slider moves with the arrow keys', emt0 !== await p.locator('[data-clock="emt"] .v').innerText() && /sun time/.test(await p.locator('#clk-time').getAttribute('aria-valuetext')), emt0);
+await p.locator('[data-season="summer"]').press('Enter');
+const summer = await p.locator('[data-clock="seasonal"] .n').innerText();
+await p.locator('[data-season="winter"]').press('Enter');
+ok('timeline: seasons change the length of the old hours', summer !== await p.locator('[data-clock="seasonal"] .n').innerText() && await p.locator('[data-season="winter"]').getAttribute('aria-pressed') === 'true', summer);
+await p.locator('#clk-place').selectOption('beijing');
+ok('timeline: Beijing’s legal clock is shown', /^\d{1,2}:\d{2}$/.test(await p.locator('[data-clock="zone"] .v').innerText()));
+await p.locator('#noon-time').focus();
+const noon0 = await p.locator('#noon-time-out').innerText();
+await p.keyboard.press('ArrowLeft');
+ok('timeline: the noon dial turns with the arrow keys', noon0 !== await p.locator('#noon-time-out').innerText());
+await p.locator('[data-mode="zone"]').press('Enter');
+ok('timeline: time zones show how far each clock is from the Sun', /clock (ahead of|behind) the sun/.test(await p.locator('tr[data-lon="85.317"] .g').innerText()));
+await p.locator('[data-mode="emt"]').press('Space');
+const ones = await p.locator('.towns .v').allInnerTexts();
+ok('timeline: one clock reads the same in every town', ones.length === 10 && new Set(ones).size === 1 && /^\.\d{3}$/.test(ones[0]), ones.join(' '));
+await p.locator('[data-jump="last"]').press('Enter');
+ok('timeline: 31 December 2026 in six calendars', (await p.locator('[data-cal="gregorian"] .say').innerText()) === 'Thursday 31 December 2026' && /Year Day/.test(await p.locator('[data-cal="fixed"] .say').innerText()) && /leap week/.test(await p.locator('[data-cal="emt"] .say').innerText()) && await p.locator('[data-cal="emt"] .say code').innerText() === '2026@367');
+await p.locator('#cal-day').focus();
+await p.keyboard.press('ArrowLeft');
+ok('timeline: the calendar slider moves with the arrow keys', (await p.locator('[data-cal="gregorian"] .say').innerText()) === 'Wednesday 30 December 2026');
+ok('timeline: Samoa’s Friday is in the week until you sleep', await p.locator('#samoa.before').count() === 1);
+await p.locator('#samoa-sleep').press('Enter');
+ok('timeline: …and gone after', await p.locator('#samoa.before').count() === 0);
+await p.locator('#ring').scrollIntoViewIfNeeded();
+await p.waitForTimeout(1000);
+ok('timeline: the closing clock ticks', /^\.\d{3}$/.test(await p.locator('#tl-now [aria-hidden]').innerText()));
+await p.close();
+{
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  const q = await plain.newPage();
+  await q.goto(BASE + '/time/', { waitUntil: 'load' });
+  ok('timeline without JavaScript: example readings, no dead controls', (await q.locator('[data-clock="emt"] .v').innerText()) === '.590' && await q.locator('#clk-time').isHidden() && await q.locator('#noon-disc').isHidden() && (await q.locator('[data-cal="julian"] .say').innerText()).includes('November') && await q.locator('#samoa-sleep').isHidden());
+  await plain.close();
+}
+
 // Nothing anywhere is a mailto: link, even after scripts have run.
-for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/get/', '/read/', '/objections/', '/how-it-works/', '/spec/']) {
+for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/get/', '/read/', '/objections/', '/how-it-works/', '/spec/']) {
   p = await open(path);
   ok(`${path} has no mailto links and one h1`, await p.locator('a[href^="mailto:"]').count() === 0 && await p.locator('h1').count() === 1);
   await p.close();
 }
 
 // No page scrolls sideways on a phone.
-const ALL_PAGES = ['/', '/convert/', '/your-day/', '/calendar/', '/read/', '/get/', '/spec/', '/study/', '/why/', '/how-it-works/',
+const ALL_PAGES = ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/read/', '/get/', '/spec/', '/study/', '/why/', '/how-it-works/',
   '/history/', '/objections/', '/faq/', '/oddities/', '/404.html'];
 for (const width of [360, 390]) {
   const phone = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'America/Chicago', locale: 'en-US' });
@@ -142,6 +184,8 @@ const calm = await browser.newContext({ reducedMotion: 'reduce' });
 p = await calm.newPage();
 await p.goto(BASE + '/', { waitUntil: 'networkidle' });
 ok('reduced motion: no transition on the hand', await p.evaluate(() => getComputedStyle(document.querySelector('.dial .hand')).transitionDuration) === '0s');
+await p.goto(BASE + '/time/', { waitUntil: 'networkidle' });
+ok('reduced motion: Samoa’s Friday does not fly away', await p.evaluate(() => getComputedStyle(document.querySelector('.week-strip li')).transitionDuration) === '0s');
 await calm.close();
 
 // Offline: once loaded, the clock still opens and ticks with the network gone.
