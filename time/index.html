@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four thousand years of now — Earth Metric Time</title>
+<meta name="description" content="An illustrated, interactive history of how the world tells time: star clocks, base sixty, the week, calendar reform, decimal time, railway time, time zones, leap seconds and one clock for the Earth.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Four thousand years of now — Earth Metric Time">
+<meta property="og:description" content="An illustrated, interactive history of how the world tells time: star clocks, base sixty, the week, calendar reform, decimal time, railway time, time zones, leap seconds and one clock for the Earth.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/time/">
+<link rel="canonical" href="https://earthmetrictime.com/time/">
+<meta property="og:site_name" content="Earth Metric Time">
+<meta property="og:image" content="https://earthmetrictime.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dial showing .534: the Sun as a clock hand over the Earth seen from above the North Pole, beside the stamp for year 2026, day 346.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<link rel="modulepreload" href="/assets/time-calc.js">
+<link rel="modulepreload" href="/assets/earth.js">
+<script type="module" src="/assets/time.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/time/" aria-current="page">Timeline</a><a href="/read/">Read</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<div class="tl">
+  <header class="tl-head wrap">
+    <p class="eyebrow">A history of time</p>
+    <h1>Four thousand years of now</h1>
+    <p class="lede">Every way the world tells the time was somebody’s decision: a priest watching stars rise, a railway timetable editor, a committee in Paris, a watch company in Switzerland. Follow the gold thread from the first star clocks to the day in 2027 when the world’s clock stops waiting for the Earth.</p>
+    <figure class="plate hero-plate">
+      <img src="/assets/time/thread-1200.webp" srcset="/assets/time/thread-640.webp 640w, /assets/time/thread-1200.webp 1200w" sizes="(min-width: 76rem) 72rem, 100vw" width="1200" height="675" alt="Cut-paper night panorama: a gold thread winds across a starry sky through tiny scenes — a shadow clock, a stepped tower, a sailing ship, a steam train, a lit window — and ends in an empty gold ring." fetchpriority="high">
+    </figure>
+  </header>
+
+  <section class="toy-band" aria-labelledby="clocks-h">
+    <div class="wrap">
+      <div class="toy" id="clocks">
+        <div class="toy-intro">
+          <h2 id="clocks-h">One moment, ten clocks</h2>
+          <p>The same instant, read the ways people have read it. Choose a place and a season, then move through the day: watch the old hours stretch and shrink with the light while the newer clocks march evenly on.</p>
+        </div>
+        <div class="toy-controls">
+          <div class="field">
+            <label for="clk-place">Place</label>
+            <select id="clk-place">
+              <option value="rome" selected>Rome</option>
+              <option value="luxor">Luxor (old Thebes)</option>
+              <option value="istanbul">Istanbul</option>
+              <option value="paris">Paris</option>
+              <option value="addis">Addis Ababa</option>
+              <option value="beijing">Beijing</option>
+              <option value="chicago">Chicago</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="label" id="clk-season-l">Season</span>
+            <div class="seg-group" role="group" aria-labelledby="clk-season-l">
+              <button type="button" class="btn small" data-season="today" aria-pressed="true">Today</button>
+              <button type="button" class="btn small" data-season="winter" aria-pressed="false">Midwinter</button>
+              <button type="button" class="btn small" data-season="equinox" aria-pressed="false">Equinox</button>
+              <button type="button" class="btn small" data-season="summer" aria-pressed="false">Midsummer</button>
+            </div>
+          </div>
+          <div class="field day-field">
+            <label for="clk-time">Moment</label>
+            <div class="daybar" id="clk-bar" aria-hidden="true"><span class="sun-dot" id="clk-sun"></span></div>
+            <input type="range" id="clk-time" min="0" max="1439" step="5" value="900">
+            <p class="hint"><output id="clk-time-out" for="clk-time">15:00 sun time in Rome</output> · <span id="clk-daylen">12 h 0 min of daylight</span> <button type="button" class="linkish" id="clk-now">Now</button></p>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="group" aria-label="The moment on ten clocks">
+          <table class="clocks">
+            <caption class="vh">The chosen moment on ten clocks. Without JavaScript the example is Rome at 3 in the afternoon, sun time, at the March equinox.</caption>
+            <thead><tr><th scope="col">Clock</th><th scope="col">Reads</th><th scope="col">How it counts</th></tr></thead>
+            <tbody>
+              <tr data-clock="seasonal"><th scope="row">Seasonal hours <small>Egypt, and daily life until the mechanical clock</small></th><td class="v">10th hour of the day</td><td class="n">each daytime hour is 60 minutes long today</td></tr>
+              <tr data-clock="ke"><th scope="row">Ke <small>China, until 1628</small></th><td class="v">ke 62</td><td class="n">of a hundred, counted from midnight</td></tr>
+              <tr data-clock="italian"><th scope="row">Italian hours <small>until 1755</small></th><td class="v">21h 00m</td><td class="n">since sunset; the twenty-fourth hour ends at dusk</td></tr>
+              <tr data-clock="turca"><th scope="row">Alla turca <small>Ottoman, until 1926</small></th><td class="v">9:00</td><td class="n">the clock is set to twelve at every sunset</td></tr>
+              <tr data-clock="decimal"><th scope="row">Decimal time <small>France, 1793–95</small></th><td class="v">6h 25</td><td class="n">ten hours of a hundred minutes, from midnight</td></tr>
+              <tr data-clock="zone"><th scope="row">Local clock <small>time zones, from 1883</small></th><td class="v">15:10</td><td class="n">the legal clock there now</td></tr>
+              <tr data-clock="dawn"><th scope="row">Hours from dawn <small>Ethiopia, Swahili coast</small></th><td class="v">9:10</td><td class="n">the same clock, counted from 6 a.m.</td></tr>
+              <tr data-clock="utc"><th scope="row">Greenwich <small>UTC, the world’s reference</small></th><td class="v">14:10</td><td class="n">the reference clock at Greenwich</td></tr>
+              <tr data-clock="beat"><th scope="row">Internet beats <small>Swatch, 1998</small></th><td class="v"><code>@631</code></td><td class="n">thousandths of the day, from midnight at Biel</td></tr>
+              <tr data-clock="emt" class="ours"><th scope="row">Earth Metric Time <small>proposed</small></th><td class="v"><code>.590</code></td><td class="n">thousandths of the day, from midnight at Greenwich</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="toy-note">Sun times ignore the small seasonal wobble of the Sun (up to about a quarter of an hour), so sunrise and sunset are approximate. The hours from dawn are shown for the place you chose so they can be compared; in practice they are kept in East Africa.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tl-body wrap">
+    <nav class="tl-nav" aria-label="Eras">
+      <ol class="tl-rail">
+        <li><a href="#stars"><span class="y">c. 2150 BC</span>Twelve and twelve</a></li>
+        <li><a href="#crescent"><span class="y">Babylon</span>Sixty, and the evening</a></li>
+        <li><a href="#week"><span class="y">by 500 BC</span>Seven days</a></li>
+        <li><a href="#leaves"><span class="y">45 BC – 1582</span>Ten days lifted out</a></li>
+        <li><a href="#water"><span class="y">until 1628</span>A hundredth of a day</a></li>
+        <li><a href="#tower"><span class="y">until 1755</span>Hours from sunset</a></li>
+        <li><a href="#sea"><span class="y">1707</span>Time is longitude</a></li>
+        <li><a href="#decimal"><span class="y">1793</span>A day of ten hours</a></li>
+        <li><a href="#railway"><span class="y">1840 – 1883</span>Two minute hands</a></li>
+        <li><a href="#meridian"><span class="y">1884</span>A universal day</a></li>
+        <li><a href="#evening"><span class="y">1895 – 1916</span>Moving the clock</a></li>
+        <li><a href="#machine"><span class="y">1925 – 2016</span>The second that would not fit</a></li>
+        <li><a href="#reformer"><span class="y">1929 – 1956</span>A day in no week</a></li>
+        <li><a href="#beat"><span class="y">1998</span>A thousand beats</a></li>
+        <li><a href="#island"><span class="y">1844 – 2011</span>The day Samoa deleted</a></li>
+        <li><a href="#ring"><span class="y">2027</span>One clock for the Earth</a></li>
+      </ol>
+    </nav>
+
+    <div class="tl-scenes">
+      <div class="tl-thread" aria-hidden="true"><span class="tl-thread-fill"></span></div>
+
+      <section class="scene" id="stars" aria-labelledby="stars-h">
+        <p class="when">c. 2150 BC · Egypt</p>
+        <h2 id="stars-h">Twelve and twelve</h2>
+        <figure class="plate"><img src="/assets/time/stars-1200.webp" srcset="/assets/time/stars-640.webp 640w, /assets/time/stars-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: a robed watcher on a temple roof follows small groups of stars rising over a river at night, while a stone shadow clock on the far bank catches the dawn."></figure>
+        <p>The twenty-four-hour day began as two twelves. By about 2150 BC Egyptians divided the night by the risings of thirty-six “decan” stars, drawn as star clocks on coffin lids, and the daylight, by sundial, into twelve as well. These were <em>seasonal</em> hours: a twelfth of whatever light or dark there was, long on a summer afternoon and short in winter. The water clocks at Karnak carried a separate scale for each month to cope.</p>
+        <p>Equal hours were an astronomers’ device, probably first applied to the whole day and night by Hipparchus. Ordinary life ran on the stretching, shrinking kind until the mechanical clock. And the same civilisation already counted in tens: each decan marked ten days, and 36 × 10 + 5 = 365.</p>
+      </section>
+
+      <section class="scene" id="crescent" aria-labelledby="crescent-h">
+        <p class="when">Babylon · and AD 1000</p>
+        <h2 id="crescent-h">Sixty, and the evening</h2>
+        <figure class="plate"><img src="/assets/time/crescent-1200.webp" srcset="/assets/time/crescent-640.webp 640w, /assets/time/crescent-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: two figures on a mud-brick rooftop point at a thin new crescent moon low over the western horizon after sunset, one holding a clay tablet."></figure>
+        <p>Base sixty is Babylonian arithmetic, carried into Greek astronomy for fractions of a degree. Babylon’s months began when the new crescent was first seen low in the west at sunset, and its days were counted from sunset with it — as the Jewish and Islamic days still are.</p>
+        <p>Sixty reached the hour much later. The first known division of the hour into minutes, seconds, thirds and fourths is al-Biruni’s, about AD 1000; the names are Latin, <i>pars minuta prima</i>, the “first small part”, and <i>pars minuta secunda</i>. For centuries no instrument could show them: clocks with seconds appear only in the later sixteenth century. Each layer was slipped in beneath the one above, and none replaced what was there.</p>
+        <details class="slip">
+          <summary><span class="tag">From the record</span> Where does the day begin?</summary>
+          <p>Pliny the Elder listed the answers of his time, about AD 77: the Babylonians count from sunrise to sunrise, the Athenians from sunset to sunset, the Umbrians from midday to midday, the common people everywhere from dawn to dark, and the Roman priests, the Egyptians and Hipparchus from midnight to midnight. He was wrong about Babylon — the cuneiform record says sunset — which makes him a witness to what a Roman believed. Every choice had the same motive: put the change of date where the people keeping it were not in the middle of something.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="week" aria-labelledby="week-h">
+        <p class="when">By the 6th century BC · to AD 321</p>
+        <h2 id="week-h">Seven days that never broke</h2>
+        <figure class="plate"><img src="/assets/time/week-1200.webp" srcset="/assets/time/week-640.webp 640w, /assets/time/week-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: seven cloths pegged on a gold line across a village, from daylight on the left to night on the right, under a sun, a moon and five planets."></figure>
+        <p>A seven-day cycle running free of the moon is first securely attested in Judaism, in the sixth century BC at the latest. The planetary week spread through the Roman Empire in the first century AD, and Constantine made Sunday a public day of rest in AD 321.</p>
+        <p>There is no record of the cycle ever having been broken. When the calendar was reformed in 1582, ten dates vanished and the weekdays ran straight on. Two states have attacked the week since — revolutionary France and the Soviet Union — and the week won both times within twelve years.</p>
+        <details class="slip">
+          <summary><span class="tag">True story</span> Iceland counted in weeks for eight hundred years</summary>
+          <p>From the tenth to the eighteenth century Iceland’s civil calendar had a year of exactly 52 weeks, 364 days, kept in step with the seasons by adding an extra week in midsummer every few years: <i>sumarauki</i>, “summer increase”. People gave dates as a week number and a weekday. It is the nearest lived precedent for the calendar Earth Metric Time proposes, and it gave way, in the end, to the calendar of church and state.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="leaves" aria-labelledby="leaves-h">
+        <p class="when">45 BC · 1582 · 1923</p>
+        <h2 id="leaves-h">Ten days lifted out</h2>
+        <figure class="plate"><img src="/assets/time/leaves-1200.webp" srcset="/assets/time/leaves-640.webp 640w, /assets/time/leaves-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: a nun with a single candle in a lit convent window, while ten blank calendar leaves peel away above the roof and fly off as paper birds."></figure>
+        <p>The months are fossils of Rome’s old calendar of moon and sun. Julius Caesar’s reform took effect on 1 January 45 BC and lasted more than 1,600 years. In 1582 the papal bull <i>Inter gravissimas</i> removed ten days from October to put the spring equinox back where the date of Easter needed it.</p>
+        <figure class="month" aria-labelledby="oct-cap">
+          <table class="mini-month">
+            <caption id="oct-cap">October 1582, in the Catholic states</caption>
+            <thead><tr><th scope="col" abbr="Monday">Mo</th><th scope="col" abbr="Tuesday">Tu</th><th scope="col" abbr="Wednesday">We</th><th scope="col" abbr="Thursday">Th</th><th scope="col" abbr="Friday">Fr</th><th scope="col" abbr="Saturday">Sa</th><th scope="col" abbr="Sunday">Su</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>2</td><td>3</td><td class="eve">4</td><td class="morn">15</td><td>16</td><td>17</td></tr>
+              <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+              <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Thursday the 4th was followed by Friday the 15th. The dates jumped; the week did not. Teresa of Ávila died that night, and nobody knows whether before or after midnight.</figcaption>
+        </figure>
+        <p>The bull bound only Catholic states. Prussia followed in 1612, Britain in 1752, Japan in 1873, Russia in 1918 and Greece in 1923: 341 years for a change that altered nothing about how a date is written or spoken.</p>
+        <details class="slip">
+          <summary><span class="tag">True story</span> Thirty days hath February</summary>
+          <p>Sweden decided to reach the Gregorian calendar gently, by skipping leap days. It skipped one in 1700, then a war intervened, and the country spent twelve years on a calendar shared with nobody — a day off the old one and ten off the new. To get back it added 30 February 1712.</p>
+        </details>
+        <details class="slip">
+          <summary><span class="tag legend">Legend</span> “Give us our eleven days!”</summary>
+          <p>The story that English mobs rioted in 1752 for the days the new calendar took is very likely a myth, resting on a satirical journal and a painting. The real complaints were about money — a Bristol verse of that September grumbles that the landlord calls for rent before it is due — and Parliament had seen it coming: the Act forbade anyone to collect rent or wages early. The UK tax year still ends on 5 April because of it.</p>
+        </details>
+        <details class="slip">
+          <summary><span class="tag">True story</span> The invasion that landed before it sailed</summary>
+          <p>William of Orange left the Netherlands on 11 November 1688 and landed at Brixham on 5 November: Dutch dates were Gregorian, English ones Julian.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="water" aria-labelledby="water-h">
+        <p class="when">The legendary era · to 1628 · China</p>
+        <h2 id="water-h">A hundredth of a day</h2>
+        <figure class="plate"><img src="/assets/time/water-1200.webp" srcset="/assets/time/water-640.webp 640w, /assets/time/water-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: in a lantern-lit courtyard a scholar reads a notched float rising in the lowest of four bronze vessels stepped one above another, water trickling down between them."></figure>
+        <p>In China the day, midnight to midnight, was divided into a hundred equal parts called <i>ke</i> from the legendary era. One ke was 14.4 minutes: exactly a hundredth of a day, the same step Earth Metric Time calls <code>.01</code>. It ran beside twelve double-hours for some two thousand years, and the mismatch — eight and a third ke to each double-hour — was a known nuisance.</p>
+        <p>In 1628, under the Jesuits’ astronomy, the day was given 96 ke instead, a quarter of an hour each, which is what the word still means in modern Chinese. The decimal unit did not lose an argument. It was redefined to fit the hours.</p>
+      </section>
+
+      <section class="scene" id="tower" aria-labelledby="tower-h">
+        <p class="when">The first clock dials · to 1755 · and 1968</p>
+        <h2 id="tower-h">Hours from sunset</h2>
+        <figure class="plate"><img src="/assets/time/tower-1200.webp" srcset="/assets/time/tower-640.webp 640w, /assets/time/tower-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: a hill town at sunset with a one-handed twenty-four-part clock on a stone tower; below, people finish the day’s work and head home."></figure>
+        <p>The first mechanical clocks with dials showed twenty-four hours; the twice-twelve dial won later. In Italy the twenty-four were counted from sunset, or half an hour after it, so that anyone could tell how long remained to finish the day’s work before dark. Italian hours were officially abolished in 1755 and lingered into the nineteenth century.</p>
+        <p>The Ottoman clock was set to twelve at every sunset until 1926; Saudi “Arabic time” did the same until 1968. Japan gave up seasonal hours in 1873. Each society moved onto the convention its trading partners already used, and midnight — which nobody can see — won with the mechanical clock and then with the railway.</p>
+        <details class="slip">
+          <summary><span class="tag">True story</span> Where one o’clock is seven in the morning</summary>
+          <p>In Ethiopia and along the Swahili coast the day’s hours are counted from dawn: the first hour is what a visitor calls 7 a.m. A Swahili speaker says “eight o’clock” in English and <i>saa mbili</i>, “hour two”, in Swahili, for the same moment. People live with a relabelled clock indefinitely — provided they say which one they mean.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="sea" aria-labelledby="sea-h">
+        <p class="when">1707 · at sea</p>
+        <h2 id="sea-h">Knowing the time is knowing where you are</h2>
+        <figure class="plate"><img src="/assets/time/sea-1200.webp" srcset="/assets/time/sea-640.webp 640w, /assets/time/sea-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: a three-masted ship rides a straight engraved meridian across a stormy sea, while in the foreground a carpenter’s hands open a brass sea clock."></figure>
+        <p>Knowing the time at home, out at sea, is knowing your longitude. After a fleet was wrecked on the Scilly Isles in 1707, Parliament offered up to £20,000 for a way to find longitude at sea. John Harrison, a Yorkshire carpenter, spent thirty years building clocks that would keep time on a rolling ship.</p>
+        <p>It is the idea underneath every universal clock that followed: one time, set in one place, carried everywhere.</p>
+      </section>
+
+      <section class="scene" id="decimal" aria-labelledby="decimal-h">
+        <p class="when">1793 – 1795 · and 1805 · France</p>
+        <h2 id="decimal-h">A day of ten hours</h2>
+        <figure class="plate"><img src="/assets/time/decimal-1200.webp" srcset="/assets/time/decimal-640.webp 640w, /assets/time/decimal-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: a scholar in a powdered wig at a candlelit desk holds up a one-handed paper watch with ten divisions; a ten-hour clock with ribbon hands hangs behind him."></figure>
+        <p>On 24 November 1793 the French Republic decreed that the day, midnight to midnight, would have ten hours, each of a hundred minutes of a hundred seconds. The decimal minute was 86.4 seconds — exactly a thousandth of a day, the milliday. The mathematician Lagrange proposed dropping the word “hour” altogether for <i>déci-jour</i> and <i>centi-jour</i>, read from a watch with a single hand.</p>
+        <p>Clocks and watches with both dials were made; Toulouse’s town hall showed decimal hours for five years; Saint-Just carried a decimal watch. Decimal time was compulsory for about six and a half months. On 7 April 1795, in the same law that founded the metric system, it was “suspended indefinitely” — and never repealed. The committee’s reason is the best sentence in this whole history: people constantly <em>count</em> the hours, and very few ever <em>calculate</em> with them.</p>
+        <p>The Republican calendar — twelve months of thirty days, each in three ten-day <i>décades</i>, and five or six days at the year’s end — lasted until 1805. Its leap years depended on the true equinox, so that without being something of an astronomer nobody could say how long a year would be, and it isolated France from all its neighbours.</p>
+        <details class="slip">
+          <summary><span class="tag">True story</span> “Three hours, seven décimes, modern time”</summary>
+          <p>A clerk recording a sale wrote the time the new way — and then wrote nine in the morning as well, to be safe. For most people decimal time was an unnoticed novelty, and clerks who used it wrote the old hour alongside.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="railway" aria-labelledby="railway-h">
+        <p class="when">1840 – 1883 · the railways</p>
+        <h2 id="railway-h">Two minute hands</h2>
+        <figure class="plate"><img src="/assets/time/railway-1200.webp" srcset="/assets/time/railway-640.webp 640w, /assets/time/railway-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: a steam train under a station canopy; a station clock with two minute hands hangs above travellers, and a small woman in a long coat holds up a glowing pocket watch."></figure>
+        <p>Before the railways every town kept its own noon, when the Sun stood due south: Leeds was six minutes behind London. Britain’s railways ran on Greenwich time from the 1840s, and the law caught up only in 1880. In between, public clocks carried two minute hands; the Bristol Corn Exchange clock still does, one for Bristol and one for London.</p>
+        <p>In North America the railways reset every station clock to one of a handful of standard times on a telegraph signal on Sunday 18 November 1883. The man who arranged it, William F. Allen, was a railway timetable editor, and no law required it: Congress legislated thirty-five years later.</p>
+
+        <div class="toy" id="noon" data-mode="sun">
+          <div class="toy-intro">
+            <h3>Drag the Sun round the Earth</h3>
+            <p>The Earth is seen from above the North Pole, as on this site’s clock. Where the Sun points, it is noon. Turn it, then switch between the three ways of setting a town’s clock.</p>
+          </div>
+          <div class="noon-grid">
+            <div class="noon-dial">
+              <svg id="noon-disc" class="disc" role="img" aria-label="The Earth seen from above the North Pole with the Sun as a hand; drag it, or use the slider below."></svg>
+              <label for="noon-time" class="vh">Time of day at Greenwich</label>
+              <input type="range" id="noon-time" min="0" max="1439" step="1" value="720">
+              <p class="hint"><output id="noon-time-out" for="noon-time">12:00 at Greenwich</output></p>
+            </div>
+            <div>
+              <div class="seg-group" role="group" aria-label="How each town sets its clock">
+                <button type="button" class="btn small" data-mode="sun" aria-pressed="true" data-say="Each town keeps its own noon.">Its own noon</button>
+                <button type="button" class="btn small" data-mode="zone" aria-pressed="false" data-say="Time zones: whole regions share an hour.">Time zones</button>
+                <button type="button" class="btn small" data-mode="emt" aria-pressed="false" data-say="One clock: every town reads the same number.">One clock</button>
+              </div>
+              <div class="table-scroll" tabindex="0" role="group" aria-label="Clock time in each town">
+                <table class="towns">
+                  <thead><tr><th scope="col">Town</th><th scope="col">Sun time</th><th scope="col">Clock</th></tr></thead>
+                  <tbody>
+                    <tr data-lon="-1.55" data-zone="0"><th scope="row">Leeds</th><td class="off">−0:06:12</td><td><span class="v">–</span><span class="g">London time since the 1840s</span></td></tr>
+                    <tr data-lon="-2.59" data-zone="0" data-dot="no"><th scope="row">Bristol</th><td class="off">−0:10:22</td><td><span class="v">–</span><span class="g">its clock still shows both</span></td></tr>
+                    <tr data-lon="4.884" data-zone="60"><th scope="row">Amsterdam</th><td class="off">+0:19:32</td><td><span class="v">–</span><span class="g">its own mean time until 1940</span></td></tr>
+                    <tr data-lon="-3.7" data-zone="60" data-dot="no"><th scope="row">Madrid</th><td class="off">−0:14:48</td><td><span class="v">–</span><span class="g">on Berlin’s hour since 1940</span></td></tr>
+                    <tr data-lon="-10.783" data-zone="0"><th scope="row">Monrovia</th><td class="off">−0:43:08</td><td><span class="v">–</span><span class="g">its own mean time until 1972</span></td></tr>
+                    <tr data-lon="-83.046" data-zone="-300"><th scope="row">Detroit</th><td class="off">−5:32:11</td><td><span class="v">–</span><span class="g">its own local time, before the zones</span></td></tr>
+                    <tr data-lon="85.317" data-zone="345"><th scope="row">Kathmandu</th><td class="off">+5:41:16</td><td><span class="v">–</span><span class="g">the last standard offset, 1986</span></td></tr>
+                    <tr data-lon="75.99" data-zone="480"><th scope="row">Kashgar</th><td class="off">+5:03:58</td><td><span class="v">–</span><span class="g">on Beijing’s clock, officially</span></td></tr>
+                    <tr data-lon="139.69" data-zone="540"><th scope="row">Tokyo</th><td class="off">+9:18:46</td><td><span class="v">–</span><span class="g">seasonal hours until 1873</span></td></tr>
+                    <tr data-lon="-171.76" data-zone="780"><th scope="row">Apia, Samoa</th><td class="off">−11:27:02</td><td><span class="v">–</span><span class="g">west of the date line since 2011</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <p class="toy-note">“Sun time” is each town’s mean solar time measured from Greenwich, worked out from its longitude: it is the clock every town kept before the railways. Zone clocks are standard time, without summer time.</p>
+        </div>
+
+        <details class="slip">
+          <summary><span class="tag">True story</span> The woman who sold the time</summary>
+          <p>Every week Ruth Belville carried a pocket chronometer made in 1794 to the Greenwich Observatory, set it, and walked round London letting subscribers check their clocks against it, for about £4 a year against £15 for the telegraph service. Her father had started the round; she kept it up until 1940, when she was in her eighties. When a director of a rival time company attacked her in a speech in 1908, she said all he had done was give her free advertising.</p>
+        </details>
+        <details class="slip">
+          <summary><span class="tag told">Often told</span> Seven time changes in thirty-five miles</summary>
+          <p>Before the United States made daylight saving uniform in 1966, every town chose for itself. The story told in the debate is that a bus from Steubenville, Ohio, to Moundsville, West Virginia, passed through seven changes of time in thirty-five miles. The hearing record itself has not been checked.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="meridian" aria-labelledby="meridian-h">
+        <p class="when">October 1884 · Washington</p>
+        <h2 id="meridian-h">A universal day, and a hope</h2>
+        <figure class="plate"><img src="/assets/time/meridian-1200.webp" srcset="/assets/time/meridian-640.webp 640w, /assets/time/meridian-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper, seen from above: delegates around an oval table like an orrery, a paper globe at its centre with a gold meridian; one man stands with an open pocket watch, a bearded man beside a theodolite."></figure>
+        <p>At the International Meridian Conference the delegates chose Greenwich as the prime meridian, 22 votes to 1, with France and Brazil abstaining. They adopted a universal day, beginning at Greenwich midnight and counted from zero to twenty-four hours, for any purpose where it might be found convenient — on condition that it should not interfere with local or standard time where people wanted those. And, as a consolation to France, they voted a hope that the study of decimal time would be resumed.</p>
+        <p>They did not create time zones. Those spread by national choice afterwards: France took Greenwich time only in 1911, and Nepal was last, in 1986.</p>
+        <p>Sandford Fleming, a Canadian railway engineer, had come with a bigger plan: one twenty-four-hour “Cosmic Time” for the whole Earth, its hours lettered rather than numbered so nobody would mistake them for local hours. He granted that the Sun in every local sky would always govern daily life. William Allen, who had put a continent on standard time the year before, answered for the room:</p>
+        <blockquote><p>“The public … will refuse to adopt a standard which would materially alter their accustomed habits of thought and of language in every-day life. That this position is absurd may be argued, and, perhaps, admitted, but it is a fact.”</p></blockquote>
+        <p>The world took Fleming’s fallback — the zones — and left his single clock to telegraphy, transport and science, where it survives as UTC.</p>
+        <details class="slip">
+          <summary><span class="tag told">Often told</span> Fleming’s missed train</summary>
+          <p>The usual story is that in 1876 Fleming missed a train in Ireland because the timetable said p.m. where it meant a.m., and resolved to reform the world’s time. His proposal is in his own papers; the missed train is not, and has not been found in a primary source.</p>
+        </details>
+        <details class="slip">
+          <summary><span class="tag">True story</span> The anarchist and the Observatory</summary>
+          <p>On 15 February 1894 Martial Bourdin, a French anarchist, was carrying a bomb across Greenwich Park toward the Royal Observatory when it went off in his hand. He died; the Observatory was untouched. Nobody knows why he chose it. Joseph Conrad made it the centre of <i>The Secret Agent</i>.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="evening" aria-labelledby="evening-h">
+        <p class="when">1895 · 1907 · 1916</p>
+        <h2 id="evening-h">Moving the clock instead of the day</h2>
+        <figure class="plate"><img src="/assets/time/evening-1200.webp" srcset="/assets/time/evening-640.webp 640w, /assets/time/evening-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: on a hillside above a harbour town in long evening light, a man with a butterfly net among paper moths pushes forward the hand of a clock standing in the grass."></figure>
+        <p>George Hudson, a post office shift worker in Wellington and an amateur entomologist, wanted more evening light for collecting insects; in 1895 he proposed a seasonal shift of two hours. In 1907 William Willett, a builder in Kent, published <i>The Waste of Daylight</i>: move the clocks twenty minutes on each of four Sundays in April, and back in September. Parliament refused, year after year. Germany and Austria-Hungary adopted the idea on 30 April 1916 as a war measure.</p>
+        <p>What followed shows how little people will let the clock drift from the Sun. Britain’s year-round summer time of 1968–71 was ended by a free vote, 366 to 81. America’s winter of permanent summer time in 1974 saw support fall from 79% to 42%. The European Parliament voted in 2019 to stop changing the clocks, and the member states still cannot agree which time to keep.</p>
+        <details class="slip">
+          <summary><span class="tag">True story</span> The twin who is older on paper</summary>
+          <p>On 6 November 2016 in Hyannis, Massachusetts, Samuel was born at 1:39 a.m. His brother Ronan arrived thirty-one minutes later — but at 2 a.m. the clocks had gone back an hour, so Ronan’s official time of birth is 1:10 a.m. On paper the second-born is the elder, by twenty-nine minutes. A clock that never repeats an hour cannot do that.</p>
+        </details>
+        <details class="slip">
+          <summary><span class="tag">True story</span> Lebanon had two times for a week</summary>
+          <p>In March 2023, days before the clocks were due to change, Lebanon’s government postponed daylight saving by a month. Some institutions obeyed and some refused, and the keepers of the world’s time-zone database published one release and then, five days later, another to undo it.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="machine" aria-labelledby="machine-h">
+        <p class="when">1925 · 1960 · 1972 · 2016</p>
+        <h2 id="machine-h">The second that would not fit</h2>
+        <figure class="plate"><img src="/assets/time/machine-1200.webp" srcset="/assets/time/machine-640.webp 640w, /assets/time/machine-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: a towering, much-mended astronomical clock of mismatched dials and gears pauses mid-strike while its little figures tumble; an observatory dome shows through a window."></figure>
+        <p>Until the last day of 1924, astronomers began the day at noon, so the date would not change in the middle of a night’s observing; “31.5 December 1924” became “1.0 January 1925”. The switch left “Greenwich Mean Time” ambiguous by twelve hours, and the name Universal Time was coined in 1928 to end the muddle.</p>
+        <p>Coordinated time signals began on 1 January 1960, and today’s UTC on 1 January 1972, with whole leap seconds inserted to keep the clock near the turning Earth. Twenty-seven were added by 2016, all of them extra seconds, each handled differently by different machines. On 30 June 2012 one of them took down Reddit and Mozilla as Linux servers spun their processors.</p>
+        <details class="slip">
+          <summary><span class="tag">True story</span> “Time cannot go backwards”</summary>
+          <p>During the leap second at the start of 2017, Cloudflare’s name servers briefly failed because a number went negative when it should always have been, at worst, zero. The code had assumed exactly the belief in the heading.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="reformer" aria-labelledby="reformer-h">
+        <p class="when">1929 – 1956 · the calendar reformers</p>
+        <h2 id="reformer-h">Thirteen months, and a day in no week</h2>
+        <figure class="plate"><img src="/assets/time/reformer-1200.webp" srcset="/assets/time/reformer-640.webp 640w, /assets/time/reformer-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: a woman in a 1930s coat holds up a calendar of blank squares with one glowing square set apart, facing a skyline of bell towers, a dome and minaret, and a synagogue."></figure>
+        <p>Between the wars the calendar looked ready to fall. In 1929 the Soviet Union replaced the week with a continuous five-day cycle and staggered rest days; families found that each member had a different day off, and the seven-day week with Sunday rest returned in 1940. George Eastman of Kodak backed the International Fixed Calendar — thirteen months of 28 days and a “Year Day” in no week — and Kodak kept its books by it from 1928 into the late 1980s. The League of Nations examined about 185 schemes and in 1937 dropped the subject.</p>
+        <p>Elisabeth Achelis’s World Calendar, with equal 91-day quarters and a year-end “Worldsday” outside the week, reached the United Nations in 1953. In 1955 the United States replied that it did not favour any action and recommended that no further study be undertaken. What sank every one of them was the blank day: a day outside the week breaks the seven-day cycle of the Sabbath.</p>
+
+        <div class="toy" id="cals" data-year="2026">
+          <div class="toy-intro">
+            <h3>One year, six calendars</h3>
+            <p>The year 2026 as each calendar would cut it. Bars are months or quarters; a gold mark is a day outside the week; the dashed block is a leap week. Move through the year to read one day in every calendar at once.</p>
+          </div>
+          <div class="field">
+            <label for="cal-day">Day</label>
+            <input type="range" id="cal-day" min="20451" max="20821" step="1" value="20797">
+            <p class="hint"><output id="cal-day-out" for="cal-day">Thursday 10 December 2026</output> <span class="jumps"><button type="button" class="linkish" data-jump="first">1 January</button> <button type="button" class="linkish" data-jump="today">Today</button> <button type="button" class="linkish" data-jump="last">31 December</button></span></p>
+          </div>
+          <div class="table-scroll" tabindex="0" role="group" aria-label="Six calendars">
+            <table class="cal-table" id="cal-ribbons">
+              <thead><tr><th scope="col">Calendar</th><th scope="col">Its year</th><th scope="col" class="rib-h"><span class="vh">The year as a bar</span></th><th scope="col">The chosen day</th></tr></thead>
+              <tbody>
+                <tr data-cal="gregorian"><th scope="row">Gregorian <small>since 1582</small></th><td class="shape">12 months of 28 to 31 days</td><td class="rib"></td><td class="say">Thursday 10 December 2026</td></tr>
+                <tr data-cal="julian"><th scope="row">Julian <small>45 BC to 1582</small></th><td class="shape">the same months, thirteen days behind</td><td class="rib"></td><td class="say">Thursday 27 November 2026</td></tr>
+                <tr data-cal="fixed"><th scope="row">International Fixed <small>Kodak, 1928 to the 1980s</small></th><td class="shape">13 months of 28 days, and Year Day in no week</td><td class="rib"></td><td class="say">Day 8 of month 13 of 13</td></tr>
+                <tr data-cal="world"><th scope="row">World Calendar <small>at the UN, 1953–55</small></th><td class="shape">4 quarters of 91 days, and Worldsday in no week</td><td class="rib"></td><td class="say">Day 71 of quarter 4</td></tr>
+                <tr data-cal="hanke"><th scope="row">Hanke–Henry <small>proposed since 2011</small></th><td class="shape">months of 30, 30 and 31 days; a leap week, “Xtr”</td><td class="rib"></td><td class="say">Thursday 14 December</td></tr>
+                <tr data-cal="emt" class="ours"><th scope="row">Earth Metric Time <small>proposed</small></th><td class="shape">days 000 to 363, four quarters of 13 weeks; a leap week</td><td class="rib"></td><td class="say"><code>2026@346</code> Thursday, week 11 of quarter 4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="toy-note">The French Republican calendar is left out: its leap years hung on the true autumn equinox, and since it was abolished in 1805 there is no agreed way to say what day of it this is. Every calendar here that keeps the week gives the same weekday — the week has run unbroken through all of them.</p>
+        </div>
+
+        <details class="slip">
+          <summary><span class="tag">True story</span> The idea the League refused to consider</summary>
+          <p>The League’s committee was offered a 364-day year with a supplementary week in some years, proposed by religious representatives who opposed any break in the week. The committee wrote that it would be inferior to the existing calendar and “cannot be considered at all”, and gave no reason. That rejected idea is the shape of the ISO week year, and of the calendar Earth Metric Time uses.</p>
+        </details>
+        <details class="slip">
+          <summary><span class="tag">True story</span> Thirteen reports a year</summary>
+          <p>When Kodak finally gave up its thirteen-month calendar, the announcement noted that the main effect on employees would be that department heads who made out thirteen financial reports a year would now fill out only twelve.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="beat" aria-labelledby="beat-h">
+        <p class="when">23 October 1998 · Biel</p>
+        <h2 id="beat-h">A thousand beats</h2>
+        <figure class="plate"><img src="/assets/time/beat-1200.webp" srcset="/assets/time/beat-640.webp 640w, /assets/time/beat-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: a wristwatch as large as the moon glows over a mountain lake at night, a gold meridian dropping from it through a lakeside factory roof, a tiny winged satellite above."></figure>
+        <p>Swatch divided the day into 1,000 “.beats” of 86.4 seconds — the milliday again — with no time zones, measured from a new meridian through its own headquarters at Biel. It had more behind it than any decimal clock since 1793: CNN showed it on its website, a Sega game used it to arrange matches between continents, phones displayed it, and a format letter for it still ships in the PHP language.</p>
+        <p>Critics objected that no single company could claim to set the world’s standard, and Swatch stopped marketing Beat watches. Earth Metric Time’s three digits are the same thousandths of a day measured from Greenwich instead of Biel: <code>.534</code> is <code>@575</code>.</p>
+        <details class="slip">
+          <summary><span class="tag">True story</span> The satellite that beeped the beat</summary>
+          <p>Swatch tried to broadcast Internet Time from a small satellite called Beatnik on amateur-radio frequencies, and was stopped by angry radio amateurs.</p>
+        </details>
+      </section>
+
+      <section class="scene" id="island" aria-labelledby="island-h">
+        <p class="when">1844 · 1867 · 1994 · 2011 · the date line</p>
+        <h2 id="island-h">The day Samoa deleted</h2>
+        <figure class="plate"><img src="/assets/time/island-1200.webp" srcset="/assets/time/island-640.webp 640w, /assets/time/island-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: a small tropical island asleep under the moon; across the sky seven blank cards hang on a gold line, and a large gentle hand lifts one out of the middle."></figure>
+        <p>Local time needs a seam somewhere, and it was laid in the empty Pacific. Nations move it when they change partners. The Philippines skipped a Tuesday at the end of 1844 to join Asia’s side of it. Alaska had the same Friday twice in 1867. Kiribati, whose capital and eastern islands were almost a day apart, moved the line round itself at the end of 1994.</p>
+        <p>And Samoa went to bed on Thursday 29 December 2011 and woke on Saturday the 31st, to share a working week with Australia and New Zealand. Its prime minister put it simply: while it was Friday in Samoa it was already Saturday in New Zealand, and when Samoans were at church on Sunday, Sydney was already doing business.</p>
+        <figure class="samoa-fig">
+          <ol class="week-strip" id="samoa" aria-label="Samoa, the last week of December 2011">
+            <li><span class="d">Tue</span><span class="n">27</span></li>
+            <li><span class="d">Wed</span><span class="n">28</span></li>
+            <li><span class="d">Thu</span><span class="n">29</span></li>
+            <li class="fri"><span class="d">Fri</span><span class="n">30</span><span class="gone">never happened</span></li>
+            <li><span class="d">Sat</span><span class="n">31</span></li>
+          </ol>
+          <figcaption>Samoa, December 2011. There was no Friday the 30th. <button type="button" class="btn small" id="samoa-sleep" hidden>Go to sleep on Thursday night</button></figcaption>
+        </figure>
+        <details class="slip">
+          <summary><span class="tag">True story</span> Tomorrow Island and Yesterday Isle</summary>
+          <p>Big Diomede, which is Russian, and Little Diomede, which is American, sit 3.8 km apart in the Bering Strait with the date line between them. Big Diomede is 21 hours ahead: from one you can look across at tomorrow.</p>
+        </details>
+      </section>
+
+      <section class="scene finale" id="ring" aria-labelledby="ring-h">
+        <p class="when">20 May 2027 · and next</p>
+        <h2 id="ring-h">One clock for the Earth</h2>
+        <figure class="plate"><img src="/assets/time/ring-1200.webp" srcset="/assets/time/ring-640.webp 640w, /assets/time/ring-1200.webp 1200w" sizes="(min-width: 60rem) 44rem, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Cut paper: the Earth seen from above the North Pole, half in lamplight and half in night, inside an empty gold ring that is filling with amber light; tiny people stand on its rim looking up."></figure>
+        <p>In 2026 the world’s metrology conference decided that from 20 May 2027 UTC will simply run: no more leap seconds, and the clock may drift as much as an hour from the Earth’s turning before anyone acts. Among its reasons was that civil time in many countries is already more than an hour from the Sun, because of time zones and summer time. From that day a UTC day is 86,400 seconds, without exception, for the foreseeable future.</p>
+        <p>Earth Metric Time proposes to write that steady day as a decimal: the share of the UTC day that has passed, the same number everywhere, with the year counted in whole weeks. It is the Republic’s milliday, Swatch’s beat moved to Greenwich, old China’s hundredth of a day and Iceland’s year of weeks — built only from standards the world already keeps. Whether that is better than what it would replace is argued, without spin, on <a href="/objections/">the objections page</a>.</p>
+        <p class="tl-now">On the Earth it is now <span id="tl-now" class="face-sm" data-value=""><span aria-hidden="true">.···</span><span class="vh">Earth Metric Time</span></span></p>
+        <nav class="tl-more" aria-label="Read on">
+          <a class="card" href="/history/"><h3>The people who tried before</h3><p>The longer story of decimal days, world clocks and week calendars, and why each stopped.</p></a>
+          <a class="card" href="/oddities/"><h3>Oddities</h3><p>More true stories of twins, deleted days and clocks with two minute hands.</p></a>
+          <a class="card" href="/"><h3>The clock</h3><p>The time everyone on the planet shares, right now.</p></a>
+        </nav>
+      </section>
+    </div>
+  </div>
+
+  <p class="tl-sources wrap muted">Everything on this page is drawn from the project’s sourced research notes on the history of timekeeping, where the day begins, and true oddities of time; stories marked “often told” or “legend” are labelled as such because their sources do not confirm them. The pictures are original cut-paper illustrations made for this page; none contains real text or numbers.</p>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/time/">Timeline: four thousand years of now</a></li><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/study/">When should the world's date change?</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>

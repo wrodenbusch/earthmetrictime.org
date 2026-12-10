@@ -43,6 +43,8 @@ const TOOLS = [
     title: 'Your day in EMT', desc: 'Your waking and working hours on the worldwide clock, and when the date would change for you.' },
   { slug: 'calendar', nav: 'Calendar', file: 'calendar.html', script: 'calendar.js',
     title: 'Calendar', desc: 'The Earth Metric Time year: four quarters of thirteen weeks, with a leap week in long years.' },
+  { slug: 'time', nav: 'Timeline', file: 'time.html', script: 'time.js', preload: ['time-calc.js', 'earth.js'],
+    title: 'Four thousand years of now', desc: 'An illustrated, interactive history of how the world tells time: star clocks, base sixty, the week, calendar reform, decimal time, railway time, time zones, leap seconds and one clock for the Earth.' },
   { slug: 'read', nav: 'Read', file: 'read.html',
     title: 'Read', desc: 'The case for Earth Metric Time, its history, the objections to it, and true stories about the oddities of time.' },
   { slug: 'get', nav: 'Get it', file: 'get.html',
@@ -259,11 +261,11 @@ ${body}
     </div>
     <nav aria-label="Tools">
       <h2>Use</h2>
-      <ul>${TOOLS.filter((t) => t.slug !== 'read').map((t) => `<li><a href="${t.slug ? `/${t.slug}/` : '/'}">${t.nav}</a></li>`).join('')}<li><a href="/spec/">Specification</a></li></ul>
+      <ul>${TOOLS.filter((t) => t.slug !== 'read' && t.slug !== 'time').map((t) => `<li><a href="${t.slug ? `/${t.slug}/` : '/'}">${t.nav}</a></li>`).join('')}<li><a href="/spec/">Specification</a></li></ul>
     </nav>
     <nav aria-label="Reading">
       <h2>Read</h2>
-      <ul>${docs.length ? docs.map((d) => `<li><a href="/${d.slug}/">${esc(d.title)}</a></li>`).join('') : '<li><a href="/read/">Being written</a></li>'}<li><a href="${REPO}">Source code</a></li></ul>
+      <ul><li><a href="/time/">Timeline: four thousand years of now</a></li>${docs.length ? docs.map((d) => `<li><a href="/${d.slug}/">${esc(d.title)}</a></li>`).join('') : '<li><a href="/read/">Being written</a></li>'}<li><a href="${REPO}">Source code</a></li></ul>
     </nav>
   </div>
 </footer>
@@ -370,7 +372,8 @@ out.set('site.webmanifest', JSON.stringify({
 out.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
 const walk = (dir) => readdirSync(join(ROOT, dir)).flatMap((f) => statSync(join(ROOT, dir, f)).isDirectory() ? walk(`${dir}/${f}`) : [`${dir}/${f}`]);
-const assets = walk('assets').filter((f) => !/\/charts\/|LICENSE|\.txt$|og\.png$/.test(f)).map((f) => '/' + f);
+// The timeline's pictures are cached as they are viewed, not fetched up front with the rest.
+const assets = walk('assets').filter((f) => !/\/charts\/|\/time\/|LICENSE|\.txt$|og\.png$/.test(f)).map((f) => '/' + f);
 const hash = createHash('sha256');
 for (const [p, c] of out) hash.update(p).update(c);
 for (const a of walk('assets')) hash.update(a).update(readFileSync(join(ROOT, a)));
