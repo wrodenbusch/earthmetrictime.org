@@ -141,9 +141,22 @@ await p.locator('#leap-t').fill('250');
 ok('science/scales: the leap second reads 23:59:60', (await p.locator('#l-utc').innerText()).includes('23:59:60'));
 await p.close();
 
+p = await open('/science/body/');
+await p.locator('#zone-pos').fill('100');
+await p.locator('#zone-day').fill('355');
+ok('science/body: west India in December, sunset about two hours later than the east edge', /^1 h [45]\d min$/.test(await p.locator('#z-later').innerText()), await p.locator('#z-later').innerText());
+ok('science/body: India uses the Jagnani estimate', /schoolchild/.test(await p.locator('#z-sleep').innerText()));
+await p.locator('[data-place="china"]').click();
+ok('science/body: China shows no invented figure', /no per-hour figure/.test(await p.locator('#z-sleep').innerText()));
+await p.locator('#work-wake').focus();
+await p.keyboard.press('Home');
+ok('science/body: chronotype sliders work from the keyboard, and social jetlag is shown', (await p.locator('#work-wake-out').innerText()) === '04:00' && /h|min/.test(await p.locator('#c-sjl').innerText()), await p.locator('#work-wake-out').innerText());
+ok('science/body: links to the objections and the study', await p.locator('a[href="/objections/"]').count() >= 1 && await p.locator('a[href="/study/"]').count() >= 1);
+await p.close();
+
 // Nothing anywhere is a mailto: link, even after scripts have run.
 for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/get/', '/read/', '/objections/', '/how-it-works/', '/spec/',
-  '/science/', '/science/second/', '/science/earth/', '/science/relativity/', '/science/scales/']) {
+  '/science/', '/science/second/', '/science/earth/', '/science/relativity/', '/science/scales/', '/science/body/']) {
   p = await open(path);
   ok(`${path} has no mailto links and one h1`, await p.locator('a[href^="mailto:"]').count() === 0 && await p.locator('h1').count() === 1);
   await p.close();
@@ -152,7 +165,7 @@ for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/get/', '/rea
 // No page scrolls sideways on a phone.
 const ALL_PAGES = ['/', '/convert/', '/your-day/', '/calendar/', '/read/', '/get/', '/spec/', '/study/', '/why/', '/how-it-works/',
   '/history/', '/objections/', '/faq/', '/oddities/', '/404.html',
-  '/science/', '/science/second/', '/science/earth/', '/science/relativity/', '/science/scales/'];
+  '/science/', '/science/second/', '/science/earth/', '/science/relativity/', '/science/scales/', '/science/body/'];
 for (const width of [360, 390]) {
   const phone = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'America/Chicago', locale: 'en-US' });
   const wide = [];

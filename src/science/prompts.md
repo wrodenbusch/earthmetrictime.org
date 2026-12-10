@@ -62,3 +62,11 @@ Five cut-paper clocks of different sizes and shapes with completely blank faces,
 slightly different heights from one long thin gold thread stretched across indigo night like washing on
 a line; each clock face glows faintly amber from behind; one small round clock at the centre glows
 brighter; tiny pinprick stars; layered paper clouds below. Orderly, quiet, a little playful.
+
+## body — `/science/body/`
+
+A cut-paper silhouette of a person asleep in profile on a simple bed beside a tall window, no facial
+features; through the window a wide indigo landscape where a bone-white paper Moon sets on the left and
+an amber paper Sun rises on the right, both hanging from one long gold thread that arcs over the sleeper
+like a gentle pendulum; inside the room faint engraved concentric rings around the sleeper's head like a
+blank dial. Warm, calm, tender.

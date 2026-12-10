@@ -14,4 +14,7 @@ export const SCIENCE = [
   { slug: 'science/scales', file: 'src/science/scales.html', script: 'science/scales.js',
     title: 'The world’s time scales',
     desc: 'TAI, UTC, GPS time, POSIX time and Earth Metric Time: how they relate, what a leap second did to each, and what changes in 2027.' },
+  { slug: 'science/body', file: 'src/science/body.html', script: 'science/body.js',
+    title: 'The clock inside you',
+    desc: 'The body’s own clock, set by daylight; social jetlag; what the studies find at the edges of wide time zones and after clock changes — and what that means for one worldwide clock.' },
 ];
