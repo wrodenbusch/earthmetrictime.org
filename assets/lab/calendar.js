@@ -397,28 +397,56 @@ if (typeof document !== 'undefined') {
     svgEl('path', { d: lineOf(trend, x, y), class: 'main', id: 'main-line' }, g);
     const ey = y(-drifts[span]);
     svgEl('circle', { cx: x(span), cy: ey, r: 4.5, class: 'end', id: 'end-dot' }, svg);
-    // Label each comparison line where it leaves the frame, or at its end if it never does.
-    const placed = [{ x: x(span), y: ey }];
-    const clash = (px, py) => placed.some((q) => Math.abs(q.y - py) < 15 && Math.abs(q.x - px) < 95);
+    // Every comparison line is named in the legend under the chart. On wide charts it is also
+    // labelled in place — where it leaves the frame, or at its end — but only where the label's
+    // box touches no other label, no line and the end dot; otherwise the legend alone names it.
+    const legend = [];
+    const boxes = [{ x0: x(span) - 8, x1: x(span) + 8, y0: ey - 8, y1: ey + 8 }];
+    const linePts = [trend, ...cmps.map((c) => c.cols)].map((cols) => cols.map((c) => [x(c.i), y(c.mid)]));
+    const hitsLine = (bx) => linePts.some((pts) => pts.some(([px, py]) => px >= bx.x0 - 3 && px <= bx.x1 + 3 && py >= bx.y0 - 3 && py <= bx.y1 + 3));
+    const overlaps = (bx) => boxes.some((q) => bx.x0 < q.x1 + 4 && bx.x1 > q.x0 - 4 && bx.y0 < q.y1 + 2 && bx.y1 > q.y0 - 2);
+    const inFrame = (bx) => bx.x0 >= L && bx.x1 <= W - R && bx.y0 >= T && bx.y1 <= H - B;
     for (const { key, cols } of cmps) {
       const name = PRESETS[key].name.replace(' (EMT)', '');
       const exit = cols.findIndex((c) => c.mid > hi || c.mid < lo);
-      let px, py, anchor, text = name;
-      if (exit >= 0) {
-        const up = cols[exit].mid > hi;
-        px = Math.min(W - R - 4, Math.max(L + 4, x(cols[exit].i)));
-        py = up ? T + 14 : H - B - 8;
-        anchor = px > W - R - 90 ? 'end' : px < L + 90 ? 'start' : 'middle';
-        text = `${up ? '↑' : '↓'} ${name}`;
-        let tries = 0;
-        while (clash(px, py) && tries++ < 3) py += up ? 15 : -15;
-      } else {
-        px = W - R - 4; py = y(cols[cols.length - 1].mid) - 7; anchor = 'end';
-        if (clash(px, py)) continue;
-      }
-      placed.push({ x: px, y: py });
-      const t = svgEl('text', { x: px, y: py, class: 'cmp-label', 'text-anchor': anchor }, svg);
+      const up = exit >= 0 && cols[exit].mid > hi;
+      const where = exit < 0 ? '' : `${up ? 'runs off the top' : 'runs off the bottom'} after ${yearLabel(state.start + Math.round(cols[exit].i))}`;
+      legend.push({ key, name, where });
+      if (W < 600) continue;
+      const text = exit >= 0 ? `${up ? '↑' : '↓'} ${name}` : name;
+      const t = svgEl('text', { class: 'cmp-label', 'text-anchor': 'start' }, svg);
       t.textContent = text;
+      const tw = t.getComputedTextLength() || text.length * 7, th = 15;
+      // Candidate spots, best first: beside the exit point (inside the frame), or above and
+      // below the line's end; then the same spots stepped away from the edge.
+      const cands = [];
+      if (exit >= 0) {
+        const ex = x(cols[exit].i);
+        for (let row = 0; row < 4; row++) {
+          const yy = up ? T + 4 + row * (th + 2) : H - B - th - 4 - row * (th + 2);
+          for (const dx of [8, -tw - 8, 24, -tw - 24]) cands.push({ x0: ex + dx, y0: yy });
+        }
+      } else {
+        const ly = y(cols[cols.length - 1].mid);
+        for (const dy of [-th - 6, 6, -2 * th - 8, th + 8]) cands.push({ x0: W - R - tw - 4, y0: ly + dy });
+      }
+      const spot = cands.map((c) => ({ ...c, x1: c.x0 + tw, y1: c.y0 + th })).find((bx) => inFrame(bx) && !overlaps(bx) && !hitsLine(bx));
+      if (!spot) { t.remove(); continue; }
+      boxes.push(spot);
+      t.setAttribute('x', spot.x0.toFixed(1));
+      t.setAttribute('y', (spot.y0 + th - 3).toFixed(1));
+    }
+    const lg = $('chart-legend');
+    lg.replaceChildren();
+    for (const it of legend) {
+      const li = document.createElement('li');
+      // A small sample of the line itself, so each grey line can be told apart.
+      const sw = document.createElementNS(NS, 'svg');
+      sw.setAttribute('class', 'cal-swatch'); sw.setAttribute('viewBox', '0 0 28 8'); sw.setAttribute('aria-hidden', 'true');
+      svgEl('line', { x1: 1, x2: 27, y1: 4, y2: 4, class: `cmp cmp-${it.key}` }, sw);
+      li.append(sw, it.name);
+      if (it.where) { const w = document.createElement('span'); w.className = 'muted'; w.textContent = ` (${it.where})`; li.append(w); }
+      lg.append(li);
     }
     const dir = ahead(drifts[span]);
     svg.setAttribute('aria-label', `Chart of the March equinox drifting against the calendar from ${yearLabel(state.start)} over ${span} years under ${rule.key === 'custom' ? 'your rule' : rule.name}. At the end it falls ${dir ? fmtDays(drifts[span]) + ' days ' + dir : 'on its starting date'}. Faint lines show other calendars. The table below gives the same numbers.`);

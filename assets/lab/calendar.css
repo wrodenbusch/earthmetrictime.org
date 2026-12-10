@@ -22,7 +22,11 @@
 #chart .zero { stroke: var(--ink); stroke-width: 1; opacity: 0.6; }
 #chart .tick { stroke: var(--line); }
 #chart .cmp { fill: none; stroke: var(--muted); stroke-width: 1.3; opacity: 0.6; stroke-linejoin: round; }
-#chart .cmp-gregorian { stroke-dasharray: 4 3; }
+#chart .cmp-gregorian, .cal-swatch .cmp-gregorian { stroke-dasharray: 4 3; }
+#chart .cmp-revised, #chart .cmp-pax, .cal-swatch .cmp-revised, .cal-swatch .cmp-pax { stroke-dasharray: 1.5 3; }
+#chart .cmp-egyptian, #chart .cmp-symmetry, .cal-swatch .cmp-egyptian, .cal-swatch .cmp-symmetry { stroke-dasharray: 9 3 2 3; }
+.lab-figure svg.cal-swatch, .cal-swatch { display: inline-block; width: 1.9em; height: 0.6em; vertical-align: 0.05em; margin-right: 0.35em; overflow: visible; }
+.cal-swatch .cmp { stroke: var(--muted); stroke-width: 1.6; }
 #chart .main, #wobble-chart .main { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 #wobble-chart .main { stroke-width: 1.6; }
 #chart .end { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
@@ -52,3 +56,7 @@
 .cal-years li { position: relative; }
 .cal-rule.not-this .cal-sentence { opacity: 0.55; }
 .cal-rule.not-this .cal-sentence:focus-within { opacity: 1; }
+.cal-legend { list-style: none; margin: 0.35rem 0 0.4rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; color: var(--ink); }
+.cal-legend li { white-space: nowrap; }
+.cal-legend .muted { white-space: normal; }
+.key-line.dashed { border-top-style: dashed; }
