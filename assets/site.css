@@ -364,6 +364,17 @@ table.libs td:nth-child(2) { color: var(--muted); min-width: 14rem; }
 table.libs td:last-child { white-space: nowrap; padding-right: 0; }
 table.libs .status-wrap { justify-content: flex-start; text-align: left; }
 table.libs .more { font-size: 0.88rem; color: var(--muted); margin-left: 0.5rem; }
+@media (max-width: 44rem) {
+  /* The library table becomes a list: language, then its state, then what it converts. */
+  table.libs, table.libs tbody, table.libs tr, table.libs th, table.libs td { display: block; }
+  table.libs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.libs tr { padding: 0.8rem 0; border-bottom: 1px solid var(--hair); }
+  table.libs tbody th, table.libs td { border: 0; padding: 0; white-space: normal; }
+  table.libs tbody th { margin-bottom: 0.35rem; }
+  table.libs tr { display: flex; flex-direction: column; }
+  table.libs td:nth-child(2) { order: 3; min-width: 0; margin-top: 0.4rem; font-size: 0.96rem; }
+  table.libs td:last-child { order: 2; white-space: normal; }
+}
 .now-line { margin: 1.6rem 0 0; color: var(--muted); max-width: var(--measure); }
 
 /* ---------- footer ---------- */

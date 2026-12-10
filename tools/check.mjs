@@ -105,6 +105,38 @@ for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/get/', '/rea
   await p.close();
 }
 
+// No page scrolls sideways on a phone.
+const ALL_PAGES = ['/', '/convert/', '/your-day/', '/calendar/', '/read/', '/get/', '/spec/', '/study/', '/why/', '/how-it-works/',
+  '/history/', '/objections/', '/faq/', '/oddities/', '/404.html'];
+for (const width of [360, 390]) {
+  const phone = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'America/Chicago', locale: 'en-US' });
+  const wide = [];
+  for (const path of ALL_PAGES) {
+    const pg = await phone.newPage();
+    await pg.goto(BASE + path, { waitUntil: 'networkidle' });
+    await pg.waitForTimeout(300);
+    const m = await pg.evaluate(() => {
+      const vw = window.innerWidth;
+      const over = document.documentElement.scrollWidth > vw;
+      // name the widest offender that is not inside a deliberate horizontal scroller
+      let worst = '';
+      if (over) {
+        let max = vw;
+        for (const el of document.querySelectorAll('body *')) {
+          if (el.closest('.table-scroll, pre')) continue;
+          const r = el.getBoundingClientRect();
+          if (r.right > max + 0.5) { max = r.right; worst = `${el.tagName.toLowerCase()}.${el.className} right=${Math.round(r.right)}`; }
+        }
+      }
+      return { over, sw: document.documentElement.scrollWidth, vw, worst };
+    });
+    if (m.over) wide.push(`${path} ${m.sw}>${m.vw} ${m.worst}`);
+    await pg.close();
+  }
+  ok(`no horizontal overflow at ${width}px on any of ${ALL_PAGES.length} pages`, wide.length === 0, wide.join(' | '));
+  await phone.close();
+}
+
 // Reduced motion: the hand does not animate.
 const calm = await browser.newContext({ reducedMotion: 'reduce' });
 p = await calm.newPage();
