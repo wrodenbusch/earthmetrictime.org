@@ -128,7 +128,7 @@ export function calendars(year) {
       read: (ud) => inYear(ud, gStart, gLen) ? fmtG(ud) : null,
     },
     {
-      id: 'julian', name: 'Julian', since: '45 BC to 1582, and in some churches still', start: jStart,
+      id: 'julian', name: 'Julian', since: '45 BC, replaced 1582–1923', start: jStart,
       segments: jLens.map((len) => ({ len, kind: 'm' })),
       read: (ud) => { if (!inYear(ud, jStart, jLen)) return null; const j = julianDate(ud); return `${weekday(ud)} ${j.d} ${GREG_MONTHS[j.m - 1]} ${j.y}`; },
     },
