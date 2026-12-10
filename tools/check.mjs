@@ -141,7 +141,7 @@ await p.close();
 // Go vanity import paths (SPEC libraries): go get reads these meta tags.
 for (const sub of ['', '/emtpgx', '/emtgorm']) {
   p = await open(`/go/emt${sub}/`);
-  ok(`go-import at /go/emt${sub}/`, await p.locator('meta[name="go-import"]').getAttribute('content') === 'earthmetrictime.com/go/emt git https://github.com/wrodenbusch/metric-time libs/go' && await p.locator(`a[href$="libs/go${sub}"]`).count() === 1);
+  ok(`go-import at /go/emt${sub}/`, await p.locator('meta[name="go-import"]').getAttribute('content') === `earthmetrictime.com/go/emt${sub} git https://github.com/wrodenbusch/metric-time libs/go${sub}` && await p.locator(`a[href$="libs/go${sub}"]`).count() === 1);
   await p.close();
 }
 

@@ -396,19 +396,27 @@ const pagePaths = [...out.keys()].filter((p) => p !== '404.html').map((p) => '/'
 // libs/go; their pages carry the same root path, which Go verifies against /go/emt.
 const GO_ROOT = 'earthmetrictime.com/go/emt';
 const GO_TREE = `${REPO}/tree/main/libs/go`;
-const goHead = `<meta name="go-import" content="${GO_ROOT} git ${REPO} libs/go">
-<meta name="go-source" content="${GO_ROOT} ${GO_TREE} ${GO_TREE}{/dir} ${REPO}/blob/main/libs/go{/dir}/{file}#L{line}">
+// Each adapter is its own module with its own release tags (libs/go/emtpgx/vX.Y.Z), so its page names
+// itself as the root with its own subdirectory; sharing the core's root makes Go 1.25 look in the wrong
+// directory (see libs/go/RELEASING.md). cmd/emt is a package inside the core module.
+const goHead = (root, dir) => `<meta name="go-import" content="${root} git ${REPO} ${dir}">
+<meta name="go-source" content="${root} ${REPO}/tree/main/${dir} ${REPO}/tree/main/${dir}{/dir} ${REPO}/blob/main/${dir}{/dir}/{file}#L{line}">
 <meta name="robots" content="noindex">
 `;
-for (const [sub, what] of [['', 'the Go library'], ['emtpgx', 'its adapter for the pgx PostgreSQL driver'], ['emtgorm', 'its adapter for the GORM object mapper']]) {
+for (const [sub, what, mod, dir] of [
+  ['', 'the Go library', GO_ROOT, 'libs/go'],
+  ['cmd/emt', 'the Go command-line tool', GO_ROOT, 'libs/go'],
+  ['emtpgx', 'its adapter for the pgx PostgreSQL driver', GO_ROOT + '/emtpgx', 'libs/go/emtpgx'],
+  ['emtgorm', 'its adapter for the GORM object mapper', GO_ROOT + '/emtgorm', 'libs/go/emtgorm']]) {
   const importPath = GO_ROOT + (sub ? '/' + sub : '');
-  const tree = GO_TREE + (sub ? '/' + sub : '');
+  const tree = `${GO_TREE}${sub ? '/' + sub : ''}`;
+  const cmd = sub === 'cmd/emt' ? `go install ${importPath}@latest` : `go get ${importPath}`;
   out.set(`go/emt/${sub ? sub + '/' : ''}index.html`, layout({
-    slug: `go/emt${sub ? '/' + sub : ''}`, title: `Go: ${importPath}`, head: goHead, navSlug: 'get',
+    slug: `go/emt${sub ? '/' + sub : ''}`, title: `Go: ${importPath}`, head: goHead(mod, dir), navSlug: 'get',
     desc: `The import path of ${what} for Earth Metric Time.`,
     body: `<div class="wrap"><header class="page-head"><p class="eyebrow">Go</p><h1><code>${esc(importPath)}</code></h1>
 <p class="lede">The import path of ${what} for Earth Metric Time. Its source is in <a href="${esc(tree)}">libs/go${sub ? '/' + sub : ''}</a> of the code repository.</p></header>
-<pre><code>go get ${esc(importPath)}</code></pre>
+<pre><code>${esc(cmd)}</code></pre>
 <p>Needs Go 1.25 or later, which reads the module’s place in the repository from this page. <a href="/get/">Everything else there is to get</a>.</p></div>`,
   }));
 }
