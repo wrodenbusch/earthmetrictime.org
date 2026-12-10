@@ -33,3 +33,20 @@ if os.path.isdir(src):
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
         im.quantize(colors=128, method=Image.MEDIANCUT, dither=Image.NONE).save(os.path.join(dst, name), optimize=True)
         print(name, im.size, os.path.getsize(os.path.join(dst, name)))
+
+# The Apple apps, captured in Apple's simulators on a hosted Mac.
+APPLE = {
+    'apple-iphone.png': ('ios-clock-dark.png', None, 540),
+    'apple-watch.png': ('watch-clock.png', None, 360),
+}
+asrc = os.path.join(here, '..', '..', 'metric-time', 'apps', 'apple', 'screenshots')
+if os.path.isdir(asrc):
+    os.makedirs(dst, exist_ok=True)
+    for name, (rel, box, width) in APPLE.items():
+        f = os.path.join(asrc, rel)
+        if not os.path.exists(f):
+            continue
+        im = Image.open(f).convert('RGB')
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        im.quantize(colors=128, method=Image.MEDIANCUT, dither=Image.NONE).save(os.path.join(dst, name), optimize=True)
+        print(name, im.size, os.path.getsize(os.path.join(dst, name)))

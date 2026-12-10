@@ -43,7 +43,7 @@
     <p class="eyebrow">Get it</p>
     <h1>What exists, and how far it has been tested</h1>
     <p class="lede">A clock for the command line, a browser extension, phone and watch apps, operating-system tools for Linux, macOS and Windows, and libraries for twenty-one programming languages, SQL databases and spreadsheets now exist as source code. None has been published to an app store or a package registry: for now, everything is built from source.</p>
-    <p class="muted honest">32 parts have landed so far: 32 tested by their authors, 0 written but never run on the platform they are for. This list was taken from commit <code>9cbeeca</code> of the code repository. “Tested” means its author ran its tests; the words beside each badge say where. “Untested” means it was written with care and has never run on the platform it is for. Every directory has a <code>STATUS.md</code> that says exactly what was and was not run.</p>
+    <p class="muted honest">32 parts have landed so far: 32 tested by their authors, 0 written but never run on the platform they are for. This list was taken from commit <code>7f4e0a1</code> of the code repository. “Tested” means its author ran its tests; the words beside each badge say where. “Untested” means it was written with care and has never run on the platform it is for. Every directory has a <code>STATUS.md</code> that says exactly what was and was not run.</p>
   </header>
 
   <section aria-labelledby="now-h">
@@ -89,8 +89,12 @@ cd ../../apps/browser-extension &amp;&amp; npm ci &amp;&amp; npm run build</code
         <p>Built and tested on Linux, 2026-12-10, entirely in Docker (<code>gradle:9.9.3-jdk21</code>; Android Gradle Plugin 9.5.3, Kotlin 2.5.0, compile SDK 37.2, Compose BOM 2026.12.00). No Android tooling is installed on the host. <a href="https://github.com/wrodenbusch/metric-time/blob/main/apps/android/STATUS.md">Full status</a>.</p>
       </li>
       <li>
-        <h3><a href="https://github.com/wrodenbusch/metric-time/tree/main/apps/apple">iPhone, iPad, Apple Watch and Mac</a></h3><span class="status-wrap"><span class="status ready">Tested</span><span class="qual">compiled on GitHub's hosted Macs; no physical device</span></span>
-        <p>An app, widgets, watch complications and a Mac menu-bar clock, written in Swift. The iPhone, Apple Watch, widget and Mac apps compile with Apple&#39;s tools (Xcode, on a macOS 15 machine hosted by GitHub), and the Swift library&#39;s tests pass there. <strong>They have not yet run on a physical iPhone or Apple Watch.</strong> <a href="https://github.com/wrodenbusch/metric-time/blob/main/apps/apple/STATUS.md">Full status</a>.</p>
+        <h3><a href="https://github.com/wrodenbusch/metric-time/tree/main/apps/apple">iPhone, iPad, Apple Watch and Mac</a></h3><span class="status-wrap"><span class="status ready">Tested</span></span>
+        <p>An app, widgets, watch complications and a Mac menu-bar clock, written in Swift. Not on the App Store. The iPhone, Apple Watch and Mac apps and their widgets compile, and the three apps run in Apple&#39;s simulators and on a hosted Mac; nothing has yet run on a real iPhone or Apple Watch. <a href="https://github.com/wrodenbusch/metric-time/blob/main/apps/apple/STATUS.md">Full status</a>.</p>
+        <div class="shots">
+          <figure><img src="/assets/apps/apple-iphone.png" width="540" height="1174" loading="lazy" alt="The iPhone app’s clock screen in Apple’s simulator, dark theme: a large reading of .415, a day line with a gold point, the stamp for year 2026 day 346, “Thursday, week 49, quarter 3”, and the local time 9:58 AM beneath."><figcaption>The iPhone clock, in Apple’s simulator.</figcaption></figure>
+          <figure><img src="/assets/apps/apple-watch.png" width="360" height="429" loading="lazy" alt="The Apple Watch app in Apple’s simulator: the reading .676 in large light digits on black, the day line with a gold point, the stamp for year 2026 day 346 and “Thu, W49, Q3”."><figcaption>The Apple Watch app, in the simulator.</figcaption></figure>
+        </div>
       </li>
     </ul>
     
