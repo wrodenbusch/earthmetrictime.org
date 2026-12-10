@@ -19,7 +19,7 @@ const OUT = join(ROOT, 'src/get.json');
 const NAMES = {
   c: 'C', cpp: 'C++', go: 'Go', rust: 'Rust', swift: 'Swift', python: 'Python', py: 'Python', js: 'JavaScript and TypeScript',
   javascript: 'JavaScript and TypeScript', java: 'Java', kotlin: 'Kotlin', dotnet: '.NET (C#)', ruby: 'Ruby', php: 'PHP', perl: 'Perl',
-  sql: 'SQL (PostgreSQL, MySQL, SQLite)', dart: 'Dart', elixir: 'Elixir', haskell: 'Haskell', julia: 'Julia', lua: 'Lua', r: 'R', zig: 'Zig',
+  sql: 'SQL (PostgreSQL, MySQL, MariaDB, SQL Server, SQLite)', dart: 'Dart', elixir: 'Elixir', haskell: 'Haskell', julia: 'Julia', lua: 'Lua', r: 'R', zig: 'Zig', clojure: 'Clojure', scala: 'Scala', flutter: 'Flutter', spreadsheets: 'Spreadsheets (Excel, LibreOffice, Google Sheets)',
   'browser-extension': 'Browser extension (Chrome and Firefox)', cli: 'The `emt` command-line tool', apple: 'iPhone, iPad, Apple Watch and Mac', android: 'Android', linux: 'Linux', windows: 'Windows', macos: 'macOS',
 };
 const GROUPS = ['libs', 'apps', 'os'];

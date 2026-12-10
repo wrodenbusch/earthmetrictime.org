@@ -13,7 +13,7 @@
   {
    "group": "libs",
    "path": "libs/clojure",
-   "name": "clojure",
+   "name": "Clojure",
    "status": "tested",
    "line": "Tested against specification 1.0 draft 5; not published anywhere.",
    "qualifier": "",
@@ -58,7 +58,7 @@
   {
    "group": "libs",
    "path": "libs/flutter",
-   "name": "flutter",
+   "name": "Flutter",
    "status": "tested",
    "line": "Everything below was run with Flutter 3.44.0 (Dart 3.12.0) in the community `ghcr.io/cirruslabs/flutter:stable` image on Linux x86-64, **headless, with `flutter test`**.",
    "qualifier": "on Linux only",
@@ -184,7 +184,7 @@
   {
    "group": "libs",
    "path": "libs/scala",
-   "name": "scala",
+   "name": "Scala",
    "status": "tested",
    "line": "Tested against specification 1.0 draft 5; not published anywhere.",
    "qualifier": "",
@@ -193,7 +193,7 @@
   {
    "group": "libs",
    "path": "libs/spreadsheets",
-   "name": "spreadsheets",
+   "name": "Spreadsheets (Excel, LibreOffice, Google Sheets)",
    "status": "tested",
    "line": "Summary: the formulas are **tested in LibreOffice Calc 26.8.3.1** (Debian package, headless, in docker) against the shared vectors. **Excel has never been run**: everything Excel-specific is UNTESTED and listed with exact steps below. Nothing is published anywhere.",
    "qualifier": "",
@@ -202,7 +202,7 @@
   {
    "group": "libs",
    "path": "libs/sql",
-   "name": "SQL (PostgreSQL, MySQL, SQLite)",
+   "name": "SQL (PostgreSQL, MySQL, MariaDB, SQL Server, SQLite)",
    "status": "tested",
    "line": "All three were run here against the whole of `vectors/vectors.json` (specification 1.0 draft 5). Nothing is published anywhere.",
    "qualifier": "",
