@@ -1,6 +1,13 @@
 {
- "commit": "9b84c4a",
+ "commit": "0e4a8c7",
  "items": [
+  {
+   "group": "libs",
+   "path": "libs/c",
+   "name": "C",
+   "status": "tested",
+   "line": "Implements specification **draft 5** (`vectors.json` `spec_version` `1.0-draft5`)."
+  },
   {
    "group": "libs",
    "path": "libs/cpp",
@@ -38,6 +45,13 @@
   },
   {
    "group": "libs",
+   "path": "libs/haskell",
+   "name": "haskell",
+   "status": "tested",
+   "line": "Everything below was run on Linux x86-64 with GHC 9.14.1 and cabal-install 3.16.1 (official `haskell:9-slim` image), offline: the library, the executable and the tests use only packages that ship with GHC (`base`, `time`, `containers`)."
+  },
+  {
+   "group": "libs",
    "path": "libs/java",
    "name": "Java",
    "status": "tested",
@@ -56,6 +70,20 @@
    "name": "julia",
    "status": "tested",
    "line": "Everything below was run on Linux x86-64 with Julia 1.13.4 (official `julia:1` image). Test-only dependencies resolved by `Pkg.test()`: JSON and TimesDates (`Manifest.toml` is not committed)."
+  },
+  {
+   "group": "libs",
+   "path": "libs/kotlin",
+   "name": "Kotlin",
+   "status": "tested",
+   "line": "Built and tested on Linux in Docker (`gradle:9.9.3-jdk21`, Kotlin 2.5.0, JVM target 17), 2026-12-10."
+  },
+  {
+   "group": "libs",
+   "path": "libs/lua",
+   "name": "lua",
+   "status": "tested",
+   "line": "Everything below was run on Linux x86-64 in a container built from the official `debian:stable-slim` image with Debian's interpreters: **Lua 5.4.7, Lua 5.3.6, Lua 5.1.5 and LuaJIT 2.1** (there is no official Lua image). Lua 5.2 was not installed and not run."
   },
   {
    "group": "libs",
@@ -114,6 +142,20 @@
    "line": "**Built and tested on Linux only.** Never built with Xcode or run on any Apple platform."
   },
   {
+   "group": "libs",
+   "path": "libs/zig",
+   "name": "zig",
+   "status": "tested",
+   "line": "Everything below was run on Linux x86-64 with **Zig 0.17.1** only. There is no official Docker image for Zig, so the compiler was downloaded from ziglang.org (SHA-256 checked against the site's `index.json`) into a local image based on `debian:stable-slim`."
+  },
+  {
+   "group": "apps",
+   "path": "apps/android",
+   "name": "Android",
+   "status": "tested",
+   "line": "Built and tested on Linux, 2026-12-10, entirely in Docker (`gradle:9.9.3-jdk21`; Android Gradle Plugin 9.5.3, Kotlin 2.5.0, compile SDK 37.2, Compose BOM 2026.12.00). No Android tooling is installed on the host."
+  },
+  {
    "group": "apps",
    "path": "apps/apple",
    "name": "iPhone, iPad, Apple Watch and Mac",
@@ -126,6 +168,34 @@
    "name": "browser-extension",
    "status": "tested",
    "line": "Everything below was run on the build machine (Linux x86-64, Node 22.21.1) on 2026-12-10. **Nothing was published to any store, and no store account was touched.**"
+  },
+  {
+   "group": "os",
+   "path": "os/cli",
+   "name": "cli",
+   "status": "tested",
+   "line": "Implements specification **draft 5**."
+  },
+  {
+   "group": "os",
+   "path": "os/linux",
+   "name": "Linux",
+   "status": "tested",
+   "line": "Verified on Linux x86-64 (Ubuntu 24.04, gcc 13.3.0, glibc 2.39, systemd 255, bash 5.2, tmux 3.4, node 22, GNU coreutils 9.4) on 2026-12-10. zsh 5.9 and fish 3.7.0 pieces were run in an `ubuntu:24.04` container."
+  },
+  {
+   "group": "os",
+   "path": "os/macos",
+   "name": "macOS",
+   "status": "untested",
+   "line": "**UNTESTED. No part of this has been compiled or run on macOS.** There was no Mac. What follows separates what was checked on Linux from what has never executed anywhere."
+  },
+  {
+   "group": "os",
+   "path": "os/windows",
+   "name": "Windows",
+   "status": "untested",
+   "line": "**UNTESTED ON WINDOWS.** No Windows machine was available. Everything below marked \"verified\" was run on Linux in official Docker images on 2026-12-10, against specification draft 5 (`vectors/vectors.json` `spec_version` `1.0-draft5`); everything marked UNTESTED has never executed."
   }
  ]
 }
