@@ -190,9 +190,10 @@ const CS = 9192631770;
       v: Number(r.dataset.v), note: r.cells[2].textContent.trim(),
     }));
     const lo = -15, hi = 4; // log10 seconds per day
+    fig.closest('.toy').dataset.ready = '';
     const draw = () => {
       fig.replaceChildren();
-      const W = Math.max(300, Math.round(fig.clientWidth || 640));
+      const W = Math.max(300, Math.round(fig.getBoundingClientRect().width || 640));
       const narrow = W < 540;
       const rowH = narrow ? 40 : 34, Tp = 34, B = 10;
       const H = Tp + rows.length * rowH + B;
@@ -223,6 +224,7 @@ const CS = 9192631770;
       });
     };
     draw();
+    addEventListener('load', draw);
     let lastW = fig.clientWidth;
     addEventListener('resize', () => { if (Math.abs(fig.clientWidth - lastW) > 20) { lastW = fig.clientWidth; draw(); } });
     fig.closest('.toy').dataset.ready = '';
