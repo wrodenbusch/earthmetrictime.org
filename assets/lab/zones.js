@@ -31,7 +31,7 @@ const STORIES = {
   usa1974: { set: { chicago: { mode: 'summer' } },
     text: 'In the oil crisis the United States kept summer time through the winter, from 6 January 1974. Support fell from 79% to 42% in one winter, and the experiment was ended early, on 27 October 1974, over dark winter mornings.' },
   uk1968: { set: { london: { mode: 'summer' } },
-    text: 'From 27 October 1968 Britain kept Greenwich time plus one hour all year. In 1971 the House of Commons voted 366 to 81 to end the experiment.' },
+    text: 'From 27 October 1968 Britain kept Greenwich time plus one hour all year. In December 1970 the House of Commons voted 366 to 81 to end the experiment, which finished in October 1971.' },
   russia2011: { set: { moscow: { mode: 'summer' } },
     text: 'In 2011 Russia’s clocks did not go back in October, leaving Moscow an hour further ahead all year. On 26 October 2014 the clocks in most of the country were moved back an hour.' },
   venezuela: { set: { caracas: { delta: -30 } },
