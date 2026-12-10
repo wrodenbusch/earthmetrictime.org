@@ -151,7 +151,7 @@ Every day is exactly 86,400 seconds. From 20 May 2027 the world's timekeepers wi
 
 The full definition, with a reference implementation and test cases, is in [the specification](/spec/). To convert any date and time, use the [converter](/convert/).
 
-Because the conversion is exact, it can be checked exactly. Libraries for twenty-one programming languages, for SQL databases and for spreadsheet formulas all pass one shared test suite. A randomised cross-check went further, comparing twenty-two independent implementations with the reference answer by answer, over hundreds of thousands of random cases each. It found twelve real bugs. All of them were at the extreme edges — durations near the limit of what 64-bit storage can hold, Unix times before 1970 in the command-line tool, dates very far in the future in PostgreSQL — and all twelve were fixed, each with a test so that it stays fixed. "Exact" is a claim, and this is how it is kept honest.
+Because the conversion is exact, it can be checked exactly. Libraries for twenty-two programming languages, for SQL databases and for spreadsheet formulas all pass one shared test suite. A randomised cross-check went further, comparing twenty-two independent implementations with the reference answer by answer, over hundreds of thousands of random cases each. It found twelve real bugs. All of them were at the extreme edges — durations near the limit of what 64-bit storage can hold, Unix times before 1970 in the command-line tool, dates very far in the future in PostgreSQL — and all twelve were fixed, each with a test so that it stays fixed. "Exact" is a claim, and this is how it is kept honest.
 
 [The history →](/history/)
 
