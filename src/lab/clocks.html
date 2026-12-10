@@ -121,7 +121,7 @@
       <label class="lab-check"><input id="ital-half" type="checkbox"> Count from half an hour after sunset</label>
       <svg id="mini-ital" class="mini" viewBox="0 0 200 16" role="img" aria-label="Where the moment falls between two sunsets"></svg>
       <p class="clk-sub">The Ottoman <i>alla turca</i> clock, set to twelve at sunset: <span id="turca-read" class="mono">8:55</span></p>
-      <p class="clk-note">Twenty-four equal hours from sunset (or the end of dusk, by local custom), so everyone knew how much daylight was left for work. Officially abolished in 1755; the Ottoman sunset clock lasted until 1926.</p>
+      <p class="clk-note">Twenty-four equal hours from sunset (or half an hour after, by local custom), so everyone knew how much daylight was left for work. Officially abolished in 1755; the Ottoman sunset clock lasted until 1926.</p>
     </article>
 
     <article class="clk clk-bab" aria-labelledby="h-bab">
@@ -133,7 +133,7 @@
         <input id="bab-slider" type="range" min="0" max="24" step="0.01" value="5.27">
       </div>
       <svg id="mini-bab" class="mini" viewBox="0 0 200 16" role="img" aria-label="Where the moment falls between two sunrises"></svg>
-      <p class="clk-note">Twenty-four equal hours from sunrise. The name rests on a mistake of ancient authors: the Babylonians in fact divided the day into twelve “double hours”, and their calendar day began at sunset.</p>
+      <p class="clk-note">Twenty-four equal hours from sunrise. The name comes from Pliny and other ancient authors; the cuneiform evidence says the Babylonian day began at sunset, not sunrise.</p>
     </article>
 
     <article class="clk clk-shi" aria-labelledby="h-shi">
@@ -144,13 +144,13 @@
       <label class="lab-check"><input id="song" type="checkbox"> Song dynasty reckoning: the first double-hour starts at midnight, not 23:00</label>
       <svg id="mini-shi" class="mini" viewBox="0 0 200 16" role="img" aria-label="Twelve double-hours"></svg>
       <dl class="lab-readout clk-ke">
-        <div><dt>Ke, 100 a day (to AD 1628)</dt><dd id="ke100">54.05 of 100</dd></div>
-        <div><dt>Ke, 96 a day (after 1628)</dt><dd id="ke96">51.89 of 96</dd></div>
+        <div><dt>Ke, 100 a day (to the 1620s–40s)</dt><dd id="ke100">54.05 of 100</dd></div>
+        <div><dt>Ke, 96 a day (afterwards)</dt><dd id="ke96">51.89 of 96</dd></div>
         <div><dt>Hundred-ke into this double-hour</dt><dd id="ke-in-shi">8.22 of 8⅓</dd></div>
       </dl>
       <div class="field"><label for="ke-in">Go to ke (of 100)</label><input id="ke-in" type="number" min="0" max="99" step="1" value="54" aria-describedby="ke-err"><p id="ke-err" class="hint error" aria-live="polite"></p></div>
       <svg id="mini-ke" class="mini" viewBox="0 0 200 16" role="img" aria-label="A hundred ke"></svg>
-      <p class="clk-note">Twelve double-hours named by the earthly branches, and beside them for two thousand years a hundred <i>ke</i> a day — a centiday, 14.4 minutes, 8⅓ to each double-hour. In 1628 the ke was redefined to 96 a day so it would fit. Reckoned here in local mean solar time.</p>
+      <p class="clk-note">Twelve double-hours named by the earthly branches, and beside them for two thousand years a hundred <i>ke</i> a day — a centiday, 14.4 minutes, 8⅓ to each double-hour. Between 1628 and the mid-1640s (sources differ) the ke was redefined to 96 a day so it would fit. Reckoned here in local mean solar time.</p>
     </article>
 
     <article class="clk clk-jd" aria-labelledby="h-jd">
@@ -195,7 +195,8 @@
     <p>Two simplifications, stated plainly. Historic sundial-based hours were read from the apparent Sun, and local practice varied; this page uses the computed sunrise and sunset for a flat horizon. And the past used the local mean time of each town, not zones; the place’s longitude stands in for that.</p>
     <h3>Sources</h3>
     <ol class="lab-sources">
-      <li>Twenty-four hours, seasonal hours, the twelve-hour dial, Italian hours, “Babylonian” hours and the kaspu: Wikipedia, “Hour”, “Unequal hours” and “12-hour clock”, as summarised in the project’s <i>research/history.md</i> §1 and §3 and <i>research/day-start-history.md</i> §2–3.</li>
+      <li>Twenty-four hours, seasonal hours, the twelve-hour dial, Italian hours, “Babylonian” hours: Wikipedia, “Hour”, “Unequal hours” and “12-hour clock”, as summarised in the project’s <i>research/history.md</i> §1 and §3 and <i>research/day-start-history.md</i> §2–3 (Pliny and the cuneiform evidence).</li>
+      <li>The double-hours’ names after the earthly branches, the first one starting at 23:00, and the Song dynasty’s move of it to midnight: Wikipedia, “Traditional Chinese timekeeping” (saved copy in the project’s research sources, <i>decimal-wikipedia-traditional-chinese-timekeeping.html</i>).</li>
       <li>French decimal time: the decree of 4 frimaire an II, and the law of 18 germinal an III suspending it; M. Shaw, <i>Time and the French Revolution</i> (thesis, York, 2000); H. Vera, “Decimal Time: Misadventures of a Revolutionary Idea”, <i>KronoScope</i> 9 (2009) — <i>research/history.md</i> §10.</li>
       <li>Swatch Internet Time: swatch.com, “What is this new Universal Time?” (1999, via the Wayback Machine); CNN, 26 February 1999 — <i>research/history.md</i> §13.</li>
       <li>The ke and the double-hours: M. Sôma, K. Kawabata and K. Tanikawa, “Units of Time in Ancient China and Japan”, <i>PASJ</i> 56 (2004) 887; Wikipedia, “Traditional Chinese timekeeping” — <i>research/history.md</i> §9.</li>
