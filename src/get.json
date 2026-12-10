@@ -1,5 +1,5 @@
 {
- "commit": "0e4a8c7",
+ "commit": "52aa8f1",
  "items": [
   {
    "group": "libs",
@@ -9,6 +9,15 @@
    "line": "Verified on Linux x86-64, gcc 13.3.0, glibc 2.39, on 2026-12-10. `make test` (not the sanitizer or fuzz targets) was also run in an alpine:3.20 container with gcc 13.2 and with clang 17.0.6, both on musl: same counts, 0 failures.",
    "qualifier": "on Linux only",
    "adapts": "time_t, struct timespec, struct timeval, struct tm"
+  },
+  {
+   "group": "libs",
+   "path": "libs/clojure",
+   "name": "clojure",
+   "status": "tested",
+   "line": "Tested against specification 1.0 draft 5; not published anywhere.",
+   "qualifier": "",
+   "adapts": ""
   },
   {
    "group": "libs",
@@ -45,6 +54,15 @@
    "line": "Everything below was run on Linux x86-64 with Elixir 1.20.5 on Erlang/OTP 29 (official `elixir` image). No other version or platform was tried.",
    "qualifier": "on Linux only",
    "adapts": "DateTime, NaiveDateTime, Date, Inspect"
+  },
+  {
+   "group": "libs",
+   "path": "libs/flutter",
+   "name": "flutter",
+   "status": "tested",
+   "line": "Everything below was run with Flutter 3.44.0 (Dart 3.12.0) in the community `ghcr.io/cirruslabs/flutter:stable` image on Linux x86-64, **headless, with `flutter test`**.",
+   "qualifier": "on Linux only",
+   "adapts": ""
   },
   {
    "group": "libs",
@@ -96,7 +114,7 @@
    "path": "libs/kotlin",
    "name": "Kotlin",
    "status": "tested",
-   "line": "Built and tested on Linux in Docker (`gradle:9.9.3-jdk21`, Kotlin 2.5.0, JVM target 17), 2026-12-10.",
+   "line": "Built and tested on Linux in Docker (`gradle:9.9.3-jdk21`, Kotlin 2.5.0, JVM target 17 and Kotlin/JS on the Node.js that Gradle downloads), 2026-12-10, and on every push by `.github/workflows/android.yml`.",
    "qualifier": "on Linux only",
    "adapts": "kotlin.time.Instant, kotlin.time.Duration, java.time.Instant, java.time.ZonedDateTime"
   },
@@ -105,7 +123,7 @@
    "path": "libs/lua",
    "name": "Lua",
    "status": "tested",
-   "line": "Everything below was run on Linux x86-64 in a container built from the official `debian:stable-slim` image with Debian's interpreters: **Lua 5.4.7, Lua 5.3.6, Lua 5.1.5 and LuaJIT 2.1** (there is no official Lua image). Lua 5.2 was not installed and not run.",
+   "line": "Everything below was run on Linux x86-64 in a container built from the official `debian:stable-slim` image with Debian's interpreters: **Lua 5.4.7, Lua 5.3.6, Lua 5.2.4, Lua 5.1.5 and LuaJIT 2.1** (there is no official Lua image).",
    "qualifier": "on Linux only",
    "adapts": "os.time(), os.date"
   },
@@ -162,6 +180,24 @@
    "line": "Everything below was run on Linux x86-64 in a container built from the official `rust:1` Docker image (rustc 1.100.1) with `clippy`, `rustfmt` and the `thumbv7em-none-eabihf` target added. Dependency versions resolved in `Cargo.lock`: serde 1.0.230, chrono 0.4.45, time 0.3.55, jiff 1.1.1.",
    "qualifier": "on Linux only",
    "adapts": "core::time::Duration, std::time::SystemTime, chrono::DateTime<Tz>, time::OffsetDateTime"
+  },
+  {
+   "group": "libs",
+   "path": "libs/scala",
+   "name": "scala",
+   "status": "tested",
+   "line": "Tested against specification 1.0 draft 5; not published anywhere.",
+   "qualifier": "",
+   "adapts": ""
+  },
+  {
+   "group": "libs",
+   "path": "libs/spreadsheets",
+   "name": "spreadsheets",
+   "status": "tested",
+   "line": "Summary: the formulas are **tested in LibreOffice Calc 26.8.3.1** (Debian package, headless, in docker) against the shared vectors. **Excel has never been run**: everything Excel-specific is UNTESTED and listed with exact steps below. Nothing is published anywhere.",
+   "qualifier": "",
+   "adapts": ""
   },
   {
    "group": "libs",
