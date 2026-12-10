@@ -269,6 +269,7 @@ document.documentElement.classList.add('js');
       el.dataset.value = t;
       el.querySelector('[aria-hidden]').textContent = t;
       el.querySelector('.vh').textContent = emt.spoken(t.slice(1));
+      $('#ring-now .fill')?.setAttribute('stroke-dasharray', `${Number(t.slice(1))} 1000`);
     }
   });
 }

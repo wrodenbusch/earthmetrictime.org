@@ -567,7 +567,14 @@ html:not(.js) .towns .v { display: none; }
 .samoa-fig figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
 
 /* the end */
-.tl-now { font-size: 1.2rem; margin-top: 1.8rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; }
+.tl-now { display: flex; align-items: center; gap: 1.2rem 1.6rem; margin-top: 2rem; font-size: 1.15rem; }
+.tl-now p { margin: 0; max-width: 24rem; }
+.tl-now .face-sm { display: block; margin: 0.1rem 0 0.2rem; }
+.ring-cap { display: block; color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+.ring-now { flex: 0 0 auto; width: 7.5rem; height: 7.5rem; }
+.ring-now .track { fill: none; stroke: var(--gold-soft); stroke-width: 3; }
+.ring-now .fill { fill: none; stroke: var(--gold); stroke-width: 6; stroke-linecap: butt; }
+html:not(.js) .tl-now { display: none; }
 .face-sm { font-size: clamp(2.6rem, 9vw, 3.8rem); font-weight: 250; line-height: 1; font-variation-settings: "opsz" 144; color: var(--ink); }
 .tl-more { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); border-top: 1px solid var(--line); margin-top: 2rem; }
 .tl-sources { font-size: 0.88rem; max-width: 52rem; margin-top: 1rem; }
