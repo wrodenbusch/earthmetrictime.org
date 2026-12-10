@@ -315,18 +315,26 @@ const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'ei
   'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
 
-/** Spoken English for the three milliday digits: '534' -> 'five thirty-four E M T'. */
-export function speakTime(millidays) {
-  const s = String(millidays).padStart(3, '0').slice(0, 3);
-  const h = Number(s[0]);
-  const t = Number(s.slice(1));
-  let rest;
-  if (h === 0 && t < 10) return `zero zero ${ONES[t]} E M T`;
-  if (t === 0) rest = 'hundred';
-  else if (t < 10) rest = `oh ${ONES[t]}`;
-  else if (t < 20) rest = ONES[t];
-  else rest = TENS[Math.floor(t / 10)] + (t % 10 ? '-' + ONES[t % 10] : '');
-  return `${ONES[h]} ${rest} E M T`;
+/**
+ * English spoken form of a three-digit time (SPEC §3): 534 -> 'five thirty-four E M T'.
+ * First digit as a word, then the last two digits as a number: '00' is 'hundred', '0n' is 'oh n'.
+ * Takes the milliday count 0–999, as a number or as its three digits ('007').
+ */
+export function spoken(millidays) {
+  const n = typeof millidays === 'string' && /^[0-9]{1,3}$/.test(millidays) ? Number(millidays) : millidays;
+  if (!Number.isInteger(n) || n < 0 || n > 999) throw new EmtError('millidays out of range');
+  const h = Math.floor(n / 100), r = n % 100;
+  let tail;
+  if (r === 0) tail = 'hundred';
+  else if (r < 10) tail = `oh ${ONES[r]}`;
+  else if (r < 20) tail = ONES[r];
+  else tail = TENS[Math.floor(r / 10)] + (r % 10 ? '-' + ONES[r % 10] : '');
+  return `${ONES[h]} ${tail} E M T`;
+}
+
+/** Spoken form of the time of day of an instant. */
+export function spokenAt(ns) {
+  return spoken(Number(floorMod(big(ns), NS_PER_DAY) * 1000n / NS_PER_DAY));
 }
 
 export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];

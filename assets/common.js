@@ -29,6 +29,23 @@ document.addEventListener('visibilitychange', () => {
 /** Milliday digits of an instant, e.g. '534'. */
 export const millidays = (ns) => emt.formatClock(ns, 3).slice(1);
 
+/**
+ * Put a time of day into an element as it is written, with the spoken form (SPEC §3) for screen
+ * readers: the written text is hidden from them and "five thirty-four E M T" is read instead.
+ * `data-value` keeps the written form for the copy buttons.
+ */
+export function setTime(el, text, milli) {
+  if (el.dataset.value === text) return;
+  el.dataset.value = text;
+  const seen = document.createElement('span');
+  seen.setAttribute('aria-hidden', 'true');
+  seen.textContent = text;
+  const said = document.createElement('span');
+  said.className = 'vh';
+  said.textContent = emt.spoken(milli);
+  el.replaceChildren(seen, said);
+}
+
 /** A <time> element holding a stamp. Stamps are never links (SPEC §4). */
 export function setStamp(timeEl, ns, precision = 3) {
   const code = timeEl.querySelector('code') || timeEl;
@@ -94,7 +111,7 @@ if (brand) {
     const t = emt.formatClock(ns, 3);
     if (brand.textContent !== t) {
       brand.textContent = t;
-      brand.parentElement.setAttribute('aria-label', `Earth Metric Time, home. Now ${emt.speakTime(t.slice(1))}`);
+      brand.parentElement.setAttribute('aria-label', `Earth Metric Time, home. Now ${emt.spoken(t.slice(1))}`);
     }
   });
 }

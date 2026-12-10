@@ -1,5 +1,5 @@
 // The front page: the face, the stamp, what the day number tells you, and the dial.
-import { emt, onTick, setStamp, localZone, tzOffsetMin, fmtOffset, fmtClockMinutes } from './common.js';
+import { emt, onTick, setStamp, setTime, localZone, tzOffsetMin, fmtOffset, fmtClockMinutes } from './common.js';
 import { createDial, solarDeclination } from './dial.js';
 
 const $ = (id) => document.getElementById(id);
@@ -22,7 +22,7 @@ const cityFmt = CITIES.map(([, z]) => {
 const same = $('same');
 const cityRows = CITIES.map(([name], i) => {
   const li = document.createElement('li');
-  li.innerHTML = '<span class="city"></span><span class="their"></span><span class="ours" aria-hidden="true"></span>';
+  li.innerHTML = '<span class="city"></span><span class="their"></span><span class="ours"></span>';
   li.firstChild.textContent = name;
   if (cityFmt[i]) same.appendChild(li);
   return li;
@@ -39,10 +39,10 @@ onTick((ns) => {
 
   if (milli !== lastMilli) {
     lastMilli = milli;
-    face.setAttribute('aria-label', emt.speakTime(milli));
+    face.setAttribute('aria-label', emt.spoken(milli));
     setStamp(stamp, ns, 3);
-    $('time-alone').textContent = emt.formatTime(ns, 3);
-    for (const li of cityRows) li.lastChild.textContent = '.' + milli;
+    setTime($('time-alone'), emt.formatTime(ns, 3), milli);
+    for (const li of cityRows) setTime(li.lastChild, '.' + milli, milli);
     document.title = `.${milli} — Earth Metric Time`;
   }
   if (f.day !== lastDay) {
@@ -64,7 +64,8 @@ onTick((ns) => {
     $('local-date').textContent = localDate.format(date);
     $('local-zone').textContent = `${zone.replace(/_/g, ' ')}, ${fmtOffset(off)}`;
     $('flip-local').textContent = fmtClockMinutes(off);
-    $('noon-emt').textContent = emt.formatTime(BigInt(((720 - off) % 1440 + 1440) % 1440) * 60_000_000_000n, 3);
+    const noon = emt.formatTime(BigInt(((720 - off) % 1440 + 1440) % 1440) * 60_000_000_000n, 3);
+    setTime($('noon-emt'), noon, noon.slice(0, 3));
     cityRows.forEach((li, i) => { if (cityFmt[i]) li.children[1].textContent = cityFmt[i].format(date); });
     dial.update({ youLon: off / 4 });
   }
@@ -74,6 +75,6 @@ onTick((ns) => {
     decl: solarDeclination(date),
     day: f.day,
     yearLength: emt.yearLength(f.weekYear),
-    label: `A dial showing ${emt.speakTime(milli)}: ${Math.floor(Number(milli) / 10)} percent of the day has passed, on day ${f.day} of ${emt.yearLength(f.weekYear)}.`,
+    label: `A dial showing ${emt.spoken(milli)}: ${Math.floor(Number(milli) / 10)} percent of the day has passed, on day ${f.day} of ${emt.yearLength(f.weekYear)}.`,
   });
 });

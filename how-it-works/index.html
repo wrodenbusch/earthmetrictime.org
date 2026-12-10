@@ -42,7 +42,7 @@
 <h1>How it works</h1>
 <p>Everything on this page follows from two ideas. The time is the fraction of the day that has passed. The date is a year and a count of days.</p>
 <h2 id="the-clock">The clock</h2>
-<p>A day runs from <code>.000</code> to <code>.999</code>. The reading is how much of the day is gone.</p>
+<p>A day runs from <code><span aria-hidden="true">.000</span><span class="vh">zero hundred E M T</span></code> to <code><span aria-hidden="true">.999</span><span class="vh">nine ninety-nine E M T</span></code>. The reading is how much of the day is gone.</p>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
@@ -52,38 +52,38 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code>.000</code></td>
+<td><code><span aria-hidden="true">.000</span><span class="vh">zero hundred E M T</span></code></td>
 <td>none</td>
 <td>00:00</td>
 </tr>
 <tr>
-<td><code>.250</code></td>
+<td><code><span aria-hidden="true">.250</span><span class="vh">two fifty E M T</span></code></td>
 <td>a quarter</td>
 <td>06:00</td>
 </tr>
 <tr>
-<td><code>.500</code></td>
+<td><code><span aria-hidden="true">.500</span><span class="vh">five hundred E M T</span></code></td>
 <td>half</td>
 <td>12:00</td>
 </tr>
 <tr>
-<td><code>.534</code></td>
+<td><code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code></td>
 <td>53.4%</td>
 <td>12:48</td>
 </tr>
 <tr>
-<td><code>.750</code></td>
+<td><code><span aria-hidden="true">.750</span><span class="vh">seven fifty E M T</span></code></td>
 <td>three quarters</td>
 <td>18:00</td>
 </tr>
 <tr>
-<td><code>.999</code></td>
+<td><code><span aria-hidden="true">.999</span><span class="vh">nine ninety-nine E M T</span></code></td>
 <td>all but a moment</td>
 <td>23:58</td>
 </tr>
 </tbody></table></div>
 <p>Three digits are enough for daily life. The last digit ticks over every 86.4 seconds, a little under a minute and a half. Where an ordinary clock would have a seconds hand, use five digits: <code>.53412</code>. The fifth digit changes a little faster than once a second.</p>
-<p>Clocks never round up. <code>.534</code> means &quot;somewhere in the 535th thousandth of the day&quot;, exactly as 12:48 on a digital clock means some time before 12:49.</p>
+<p>Clocks never round up. <code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code> means &quot;somewhere in the 535th thousandth of the day&quot;, exactly as 12:48 on a digital clock means some time before 12:49.</p>
 <h3 id="one-clock-everywhere">One clock, everywhere</h3>
 <p>The day begins at midnight on the international time standard, UTC, and the same reading is showing all over the world at the same instant. There are no time zones and no daylight saving time.</p>
 <p>What differs from place to place is what people are doing. Here is the same working day, nine to five, in six cities:</p>
@@ -98,48 +98,48 @@
 </thead>
 <tbody><tr>
 <td>London (winter)</td>
-<td><code>.375</code></td>
-<td><code>.708</code></td>
+<td><code><span aria-hidden="true">.375</span><span class="vh">three seventy-five E M T</span></code></td>
+<td><code><span aria-hidden="true">.708</span><span class="vh">seven oh eight E M T</span></code></td>
 <td>midnight</td>
 </tr>
 <tr>
 <td>Lagos</td>
-<td><code>.333</code></td>
-<td><code>.666</code></td>
+<td><code><span aria-hidden="true">.333</span><span class="vh">three thirty-three E M T</span></code></td>
+<td><code><span aria-hidden="true">.666</span><span class="vh">six sixty-six E M T</span></code></td>
 <td>1 am</td>
 </tr>
 <tr>
 <td>Delhi</td>
-<td><code>.145</code></td>
-<td><code>.479</code></td>
+<td><code><span aria-hidden="true">.145</span><span class="vh">one forty-five E M T</span></code></td>
+<td><code><span aria-hidden="true">.479</span><span class="vh">four seventy-nine E M T</span></code></td>
 <td>5:30 am</td>
 </tr>
 <tr>
 <td>Tokyo</td>
-<td><code>.000</code></td>
-<td><code>.333</code></td>
+<td><code><span aria-hidden="true">.000</span><span class="vh">zero hundred E M T</span></code></td>
+<td><code><span aria-hidden="true">.333</span><span class="vh">three thirty-three E M T</span></code></td>
 <td>9 am</td>
 </tr>
 <tr>
 <td>Sydney (summer)</td>
-<td><code>.916</code></td>
-<td><code>.250</code> the next day</td>
+<td><code><span aria-hidden="true">.916</span><span class="vh">nine sixteen E M T</span></code></td>
+<td><code><span aria-hidden="true">.250</span><span class="vh">two fifty E M T</span></code> the next day</td>
 <td>11 am</td>
 </tr>
 <tr>
 <td>Chicago (winter)</td>
-<td><code>.625</code></td>
-<td><code>.958</code></td>
+<td><code><span aria-hidden="true">.625</span><span class="vh">six twenty-five E M T</span></code></td>
+<td><code><span aria-hidden="true">.958</span><span class="vh">nine fifty-eight E M T</span></code></td>
 <td>6 pm</td>
 </tr>
 </tbody></table></div>
 <p>Two things in that table deserve a second look, because they are the awkward part of the system and there is no point hiding them.</p>
-<p>First, most of those numbers are not round. One hour is <code>.041666…</code> of a day, and a quarter of an hour is <code>.0104166…</code>. A decimal day does not divide neatly into the hours, half-hours and eight-hour shifts we are used to. In practice people on this clock would not open at <code>.375</code>; they would open at <code>.380</code>, or <code>.400</code>, and the working day would settle on round decimal numbers the way it once settled on round hours. But during any period when the two systems are used side by side, every conversion is approximate.</p>
+<p>First, most of those numbers are not round. One hour is <code>.041666…</code> of a day, and a quarter of an hour is <code>.0104166…</code>. A decimal day does not divide neatly into the hours, half-hours and eight-hour shifts we are used to. In practice people on this clock would not open at <code><span aria-hidden="true">.375</span><span class="vh">three seventy-five E M T</span></code>; they would open at <code><span aria-hidden="true">.380</span><span class="vh">three eighty E M T</span></code>, or <code><span aria-hidden="true">.400</span><span class="vh">four hundred E M T</span></code>, and the working day would settle on round decimal numbers the way it once settled on round hours. But during any period when the two systems are used side by side, every conversion is approximate.</p>
 <p>Second, look at Sydney and Chicago. With one date for the whole world, the date does not change at everyone&#39;s midnight. In Sydney the working day begins on one date and ends on the next. In Chicago, Friday evening is already Saturday. This is the most serious objection to the whole idea, and it has <a href="/objections/">its own section</a>.</p>
 <h3 id="saying-it">Saying it</h3>
-<p><code>534emt</code> is said <strong>&quot;five thirty-four E-M-T&quot;</strong>.</p>
-<p>The suffix matters. Without it, &quot;five thirty-four&quot; is a perfectly good time on the old clock, and the two are hours apart. So when a time is written on its own it carries the suffix — <code>534emt</code>, or <code>534 EMT</code> in a sentence — and when it is spoken the letters are always said. It works the way &quot;five thirty-four Eastern&quot; works today.</p>
-<p>On a clock face, where nothing else could be meant, the reading is shown as <code>.534</code>.</p>
+<p><code><span aria-hidden="true">534emt</span><span class="vh">five thirty-four E M T</span></code> is said <strong>&quot;five thirty-four E-M-T&quot;</strong>.</p>
+<p>The suffix matters. Without it, &quot;five thirty-four&quot; is a perfectly good time on the old clock, and the two are hours apart. So when a time is written on its own it carries the suffix — <code><span aria-hidden="true">534emt</span><span class="vh">five thirty-four E M T</span></code>, or <code>534 EMT</code> in a sentence — and when it is spoken the letters are always said. It works the way &quot;five thirty-four Eastern&quot; works today.</p>
+<p>On a clock face, where nothing else could be meant, the reading is shown as <code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code>.</p>
 <h3 id="lengths-of-time">Lengths of time</h3>
 <p>Durations are plain decimal days, with the ordinary metric prefixes.</p>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
@@ -182,7 +182,7 @@
 <td>86.4 milliseconds</td>
 </tr>
 </tbody></table></div>
-<p>A ninety-minute film is <code>62.5 md</code>. A meeting from <code>.600</code> to <code>.650</code> lasts fifty millidays, and you did that sum without thinking about it. That is the point.</p>
+<p>A ninety-minute film is <code>62.5 md</code>. A meeting from <code><span aria-hidden="true">.600</span><span class="vh">six hundred E M T</span></code> to <code><span aria-hidden="true">.650</span><span class="vh">six fifty E M T</span></code> lasts fifty millidays, and you did that sum without thinking about it. That is the point.</p>
 <p>Going the other way is less tidy: one hour is 41⅔ millidays, and one second is about 11.6 microdays. Physics keeps the second. Earth Metric Time is for people, not for laboratories.</p>
 <h2 id="the-calendar">The calendar</h2>
 <p>A date is a year and a day number: <time class="stamp" datetime="2026-12-10T00:00:00Z"><code>2026@346</code></time>.</p>

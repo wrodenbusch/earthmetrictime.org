@@ -80,10 +80,14 @@
       </dl>
       <div class="between">
         <div class="field">
-          <label for="other">How far is that from</label>
-          <input id="other" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="another stamp" aria-describedby="other-hint" data-1p-ignore data-lpignore="true">
-          <p class="hint" id="other-hint">Another stamp or day count. Because days are plain numbers, the gap is a subtraction.</p>
+          <label for="other">Compare with a stamp, or add a duration</label>
+          <input id="other" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="2026@000 or 62.5md" aria-describedby="other-hint" data-1p-ignore data-lpignore="true">
+          <p class="hint" id="other-hint">Another stamp gives the gap between the two. A duration in days, millidays or microdays (<code>1.5d</code>, <code>62.5md</code>, <code>-10ud</code>) is added to the moment shown. Days are plain numbers, so both are ordinary arithmetic.</p>
         </div>
+        <dl class="results" id="sum" hidden>
+          <div><dt id="sum-label">Later</dt><dd><code id="o-sum"></code></dd><button class="btn small" type="button" data-copy="o-sum" aria-label="Copy the resulting stamp">Copy</button></div>
+          <div><dt>In that time zone</dt><dd class="words" id="o-sum-local"></dd><button class="btn small" type="button" id="go-sum">Go there</button></div>
+        </dl>
         <dl class="results" id="gap" hidden>
           <div><dt>Gap, in days</dt><dd><code id="o-gap-d"></code></dd><button class="btn small" type="button" data-copy="o-gap-d" aria-label="Copy the gap in days">Copy</button></div>
           <div><dt>Gap, in millidays</dt><dd><code id="o-gap-md"></code></dd><button class="btn small" type="button" data-copy="o-gap-md" aria-label="Copy the gap in millidays">Copy</button></div>

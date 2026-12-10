@@ -39,7 +39,7 @@
 </header>
 <main id="main">
 <article class="prose">
-<h1>Earth Metric Time — Specification 1.0 (draft 3)</h1>
+<h1>Earth Metric Time — Specification 1.0 (draft 4)</h1>
 <p>Earth Metric Time (EMT) writes any instant as plain decimal numbers that every person on
 Earth reads the same way: a year, a day number, and the fraction of the day elapsed.</p>
 <pre><code>2026@346.534        &quot;2026 at day 346.534&quot;
@@ -105,12 +105,12 @@ Fractions are <strong>truncated, never rounded</strong>: a reading names the int
 </tr>
 <tr>
 <td>Time alone</td>
-<td><code>534emt</code>, <code>534.12emt</code>; prose <code>534 EMT</code></td>
+<td><code><span aria-hidden="true">534emt</span><span class="vh">five thirty-four E M T</span></code>, <code>534.12emt</code>; prose <code>534 EMT</code></td>
 <td>Millidays, then decimals of a milliday. At least three digits.</td>
 </tr>
 <tr>
 <td>Clock face</td>
-<td><code>.534</code>, <code>.53412</code></td>
+<td><code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code>, <code>.53412</code></td>
 <td>Displays only. Never stored or exchanged.</td>
 </tr>
 <tr>
@@ -168,7 +168,11 @@ carry the stamp beside it (§4.3).</li>
 <li>Durations parse as <code>-?DIGITS[.DIGITS](d|md|ud|µd)</code>: no whitespace, no leading zeros beyond a
 single <code>0</code>, at most 18 fraction digits, result in signed nanoseconds truncated toward zero.
 Formatting writes <code>ud</code>, never <code>µd</code>.</li>
-<li>Spoken English: <code>534emt</code> is &quot;five thirty-four E-M-T&quot;; the suffix is always said.</li>
+<li>Spoken English (optional for libraries; applications that speak a time must match the <code>spoken</code>
+vectors): the first digit as a word, then the last two digits as a number, then the letters
+E, M, T — <code><span aria-hidden="true">534emt</span><span class="vh">five thirty-four E M T</span></code> is &quot;five thirty-four E M T&quot;. A final <code>00</code> is &quot;hundred&quot; (<code>500</code> &quot;five hundred&quot;,
+<code>000</code> &quot;zero hundred&quot;); <code>0n</code> is &quot;oh n&quot; (<code>505</code> &quot;five oh five&quot;); a leading <code>0</code> is &quot;zero&quot;
+(<code>041</code> &quot;zero forty-one&quot;). The suffix is always said.</li>
 </ul>
 <h2 id="4-interoperability-hazards-normative-guards">4. Interoperability hazards (normative guards)</h2>
 <p>A stamp has the shape of an e-mail address and of <code>user@host</code>. Implementations and documents must:</p>

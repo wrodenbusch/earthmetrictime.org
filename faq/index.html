@@ -47,14 +47,14 @@ The time is the fraction of the day that has passed, the date is a year and a da
 &quot;2026 at day 346.534.&quot; The year is 2026; 346 whole days of it have gone by; and the current day is 53.4 per cent over.</p>
 <p><strong>How do I say the time?</strong>
 &quot;Five thirty-four E-M-T.&quot; Always say the letters. Without them it sounds like an ordinary clock time.</p>
-<p><strong>Why <code>.534</code> on the clock but <code>534emt</code> in writing?</strong>
+<p><strong>Why <code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code> on the clock but <code><span aria-hidden="true">534emt</span><span class="vh">five thirty-four E M T</span></code> in writing?</strong>
 On a clock face nothing else could be meant, so the bare decimal is enough. In a message or a document, a three-digit number on its own could be anything, so it carries the suffix.</p>
 <p><strong>How long is one tick of the last digit?</strong>
 86.4 seconds — a little under a minute and a half. It is called a milliday. For anything finer, add two more digits: <code>.53412</code>.</p>
 <p><strong>Is it the same time everywhere?</strong>
-Yes. That is the point. <code>.534</code> in Nairobi is <code>.534</code> in Vancouver, at the same instant.</p>
+Yes. That is the point. <code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code> in Nairobi is <code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code> in Vancouver, at the same instant.</p>
 <p><strong>So when is noon?</strong>
-There is no single noon. The sun is highest over London at about <code>.500</code>, over New York at about <code>.700</code>, over Delhi at about <code>.285</code>, and over Tokyo at about <code>.110</code>. Your day keeps its shape; it sits at a different place on the dial depending on where you live.</p>
+There is no single noon. The sun is highest over London at about <code><span aria-hidden="true">.500</span><span class="vh">five hundred E M T</span></code>, over New York at about <code><span aria-hidden="true">.700</span><span class="vh">seven hundred E M T</span></code>, over Delhi at about <code><span aria-hidden="true">.285</span><span class="vh">two eighty-five E M T</span></code>, and over Tokyo at about <code><span aria-hidden="true">.110</span><span class="vh">one ten E M T</span></code>. Your day keeps its shape; it sits at a different place on the dial depending on where you live.</p>
 <p><strong>What happens to daylight saving time?</strong>
 The clock never changes. If a school or a shop wants to start earlier in summer, it changes its hours, not the clock — and each can decide for itself.</p>
 <h2 id="the-calendar">The calendar</h2>
@@ -83,7 +83,7 @@ Nearly. Because the year is occasionally a week longer, a solstice or equinox ca
 <p><strong>Won&#39;t the date change in the middle of my day?</strong>
 For most of the world, no; for some, yes. It changes at midnight to 3 am in Europe and Africa, around dawn or breakfast in South and East Asia, and in the late afternoon or evening in the Americas. In eastern Australia and New Zealand it falls in mid-morning or at midday. We studied this carefully; see <a href="/objections/">the first objection</a>.</p>
 <p><strong>How do I know what time to call someone abroad?</strong>
-You need to know their hours — roughly when their day starts on the shared clock. That is the same knowledge a time zone gives you, in a different form. What you no longer need is to convert the time itself: <code>.600</code> is <code>.600</code> for both of you.</p>
+You need to know their hours — roughly when their day starts on the shared clock. That is the same knowledge a time zone gives you, in a different form. What you no longer need is to convert the time itself: <code><span aria-hidden="true">.600</span><span class="vh">six hundred E M T</span></code> is <code><span aria-hidden="true">.600</span><span class="vh">six hundred E M T</span></code> for both of you.</p>
 <p><strong>Is this an official standard?</strong>
 No. It is a proposal, with a published specification and tools still being built. It is built entirely from official standards — the international UTC day, the ISO 8601 week-year, the astronomers&#39; Modified Julian Date — but nobody has approved the combination.</p>
 <p><strong>Do I have to give up my ordinary clock?</strong>
@@ -99,8 +99,8 @@ From 20 May 2027 UTC will no longer have them; the world&#39;s metrology confere
 It used to be. From 2006 until 2024 the official handbook of the SI said that prefixes were not to be used with the units of time; the 2006 edition said they &quot;are never used with the units of time: minute, min; hour, h; day, d&quot;. The current text, revised in 2026, no longer contains that sentence. It lists the day as a unit equal to 86,400 seconds and is silent on prefixes. So the milliday is neither forbidden nor blessed.</p>
 <p><strong>Why does the stamp use <code>@</code>?</strong>
 It reads naturally (&quot;2026 at 346&quot;), it is on every keyboard, and no existing date format uses it, so an Earth Metric Time stamp cannot be mistaken for any other kind of date. It has one notable drawback: <time class="stamp" datetime="2026-12-10T12:48:57.600Z"><code>2026@346.534</code></time> has the shape of an e-mail address, and some software will try to treat it as one. The specification sets out how to guard against that.</p>
-<p><strong>Isn&#39;t <code>.534</code> the same as Swatch Internet Time <code>@534</code>?</strong>
-Nearly. A Swatch &quot;beat&quot; is also a thousandth of a day, but Swatch counted from midnight in Switzerland, not from midnight UTC. <code>.534</code> here is <code>@575</code> in Swatch&#39;s system. For that reason <code>@534</code> is never used to write a time in Earth Metric Time.</p>
+<p><strong>Isn&#39;t <code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code> the same as Swatch Internet Time <code>@534</code>?</strong>
+Nearly. A Swatch &quot;beat&quot; is also a thousandth of a day, but Swatch counted from midnight in Switzerland, not from midnight UTC. <code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code> here is <code>@575</code> in Swatch&#39;s system. For that reason <code>@534</code> is never used to write a time in Earth Metric Time.</p>
 <p><strong>Why not just use ISO 8601 and UTC?</strong>
 For machines, do. <code>2026-12-10T12:48:58Z</code> is the same instant and every computer understands it. Earth Metric Time is for people: one number instead of six, arithmetic you can do in your head, and a calendar in which the weekday never moves.</p>
 <p><strong>Is there a single-number form?</strong>

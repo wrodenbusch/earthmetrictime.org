@@ -1,5 +1,5 @@
 // The converter: any local date and time <-> an EMT stamp, the time alone, and the Modified Julian Date.
-import { emt, onTick, nowNs, localZone, allZones, tzOffsetMin, fmtOffset } from './common.js';
+import { emt, onTick, nowNs, setTime, localZone, allZones, tzOffsetMin, fmtOffset } from './common.js';
 
 const $ = (id) => document.getElementById(id);
 const localIn = $('local'), zoneSel = $('zone'), emtIn = $('emt'), err = $('emt-error'), zoneNote = $('zone-note');
@@ -61,7 +61,7 @@ function render(source) {
   set('o-stamp', emt.formatStamp(ns, 5));
   set('o-stamp3', emt.formatStamp(ns, 3));
   set('o-date', emt.formatStamp(ns, 0));
-  set('o-time', emt.formatTime(ns, 3));
+  setTime($('o-time'), emt.formatTime(ns, 3), emt.formatClock(ns, 3).slice(1));
   set('o-time5', emt.formatTime(ns, 5));
   set('o-mjd', emt.formatMjd(ns, 5));
   set('o-restricted', emt.formatRestricted(ns, 5));
@@ -78,7 +78,7 @@ function render(source) {
     zoneNote.textContent = Number.isNaN(off) ? '' : `${fmtOffset(off)} at this moment.`;
   }
   set('o-local', local || '—');
-  $('o-spoken').textContent = emt.speakTime(emt.formatClock(ns, 3).slice(1)).replace('E M T', 'E-M-T');
+  $('o-spoken').textContent = emt.spokenAt(ns).replace('E M T', 'E-M-T');
 
   renderGap();
   const url = `${location.origin}/convert/?t=${emt.formatUrl(ns, 5)}`;
@@ -89,14 +89,32 @@ function render(source) {
   $('following').hidden = !following;
 }
 
-// The gap between the moment shown and another stamp, as an EMT duration (truncated toward zero).
+// The second field: another stamp gives the gap between the two moments as a duration
+// (truncated toward zero); a duration such as 62.5md is added to the moment shown.
 const otherIn = $('other');
+let sum = null;
 function renderGap() {
   const text = otherIn.value.trim();
-  let other = null;
-  if (text) { try { other = emt.parseUrl(text); } catch { other = null; } }
+  let other = null, dur = null;
+  if (text) {
+    try { other = emt.parseUrl(text); } catch {
+      try { dur = emt.parseDuration(text); } catch { /* neither yet */ }
+    }
+  }
   $('gap').hidden = other === null;
-  if (text && other === null) otherIn.setAttribute('aria-invalid', 'true'); else otherIn.removeAttribute('aria-invalid');
+  $('sum').hidden = dur === null;
+  sum = null;
+  if (text && other === null && dur === null) otherIn.setAttribute('aria-invalid', 'true'); else otherIn.removeAttribute('aria-invalid');
+  if (dur !== null) {
+    sum = ns + dur;
+    $('o-sum').textContent = emt.formatStamp(sum, 5);
+    const d = emt.toDate(sum);
+    let local = '';
+    try { local = longDate(zoneSel.value).format(d); } catch { local = ''; }
+    $('o-sum-local').textContent = local || '—';
+    $('sum-label').textContent = dur < 0n ? `${emt.formatDuration(-dur, 'd', 5)} earlier` : `${emt.formatDuration(dur, 'd', 5)} later`;
+    return;
+  }
   if (other === null) return;
   const gap = ns - other;
   $('o-gap-d').textContent = emt.formatDuration(gap, 'd', 5);
@@ -107,6 +125,10 @@ function renderGap() {
     .filter(([n]) => n > 0n).map(([n, u]) => `${n} ${u}${n === 1n ? '' : 's'}`);
   $('o-gap-old').textContent = parts.length ? `${parts.join(', ')} ${gap < 0n ? 'earlier' : 'later'}` : 'the same moment, to the second';
 }
+$('go-sum').addEventListener('click', () => {
+  if (sum === null) return;
+  following = false; ns = sum; render();
+});
 otherIn.addEventListener('input', renderGap);
 
 localIn.addEventListener('input', () => {

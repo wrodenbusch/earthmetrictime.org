@@ -1,6 +1,6 @@
 // "Your day in EMT": a visitor's usual hours laid on the worldwide clock, and the moment the date
 // changes for them — the proposal's most serious objection, shown rather than argued away.
-import { emt, onTick, nowNs, localZone, allZones, tzOffsetMin, zoneOffsets, fmtOffset, fmtClockMinutes } from './common.js';
+import { emt, onTick, nowNs, setTime, localZone, allZones, tzOffsetMin, zoneOffsets, fmtOffset, fmtClockMinutes } from './common.js';
 import { createDial, solarDeclination } from './dial.js';
 
 const $ = (id) => document.getElementById(id);
@@ -55,10 +55,7 @@ function render() {
     tr.insertCell().textContent = fmtClockMinutes(r.min);
     const td = tr.insertCell();
     td.className = 'emt';
-    const milli = toMilli(r.min, off);
-    td.innerHTML = `<span aria-hidden="true"></span><span class="vh"></span>`;
-    td.firstChild.textContent = `${milli}emt`;
-    td.lastChild.textContent = emt.speakTime(milli);
+    setTime(td, `${toMilli(r.min, off)}emt`, toMilli(r.min, off));
   }
 
   // Where the change lands.
@@ -125,6 +122,6 @@ onTick((ns) => {
     decl: solarDeclination(emt.toDate(ns)),
     day: f.day,
     yearLength: emt.yearLength(f.weekYear),
-    label: `The worldwide day as a dial, now at ${emt.speakTime(milli)}, with your waking and working hours marked round the rim.`,
+    label: `The worldwide day as a dial, now at ${emt.spoken(milli)}, with your waking and working hours marked round the rim.`,
   });
 });

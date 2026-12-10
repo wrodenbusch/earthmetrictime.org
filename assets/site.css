@@ -101,7 +101,7 @@ code { background: var(--paper-2); padding: 0.08em 0.32em; border-radius: 3px; w
 pre { background: var(--paper-2); padding: 1rem 1.1rem; overflow-x: auto; border-radius: 4px; font-size: 0.82em; line-height: 1.5; }
 pre code { background: none; padding: 0; white-space: pre; font-size: 1em; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vh { user-select: none; -webkit-user-select: none; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: var(--paper); padding: 0.5rem 0.9rem; z-index: 10; }
 .skip:focus { top: 0.6rem; color: var(--paper); }
 

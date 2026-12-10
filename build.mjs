@@ -136,6 +136,12 @@ function decorateStamps(html) {
     }
     if (inPre) return part;
     if (inCode) {
+      // A <code> that is exactly a three-digit time of day (534emt, or a clock face .534) is read
+      // aloud in its spoken form (SPEC §3); the written form stays what is seen and copied.
+      const tm = /^(?:([0-9]{3})emt|\.([0-9]{3}))$/.exec(part);
+      if (tm && /^<code>$/i.test(all[i - 1] || '') && /^<\/code>$/i.test(all[i + 1] || '')) {
+        return `<span aria-hidden="true">${part}</span><span class="vh">${emt.spoken(tm[1] || tm[2])}</span>`;
+      }
       // A whole <code> that is exactly one valid stamp becomes a machine-readable <time>.
       const isWhole = /^<code>$/i.test(all[i - 1] || '') && /^<\/code>$/i.test(all[i + 1] || '');
       if (isWhole && !inA) {
