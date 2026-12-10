@@ -309,7 +309,7 @@ if (typeof document !== 'undefined') {
     const t = document.createElement('time'); const c = document.createElement('code'); t.append(c); stampEl.append(t);
     setStamp(t, ns, 3);
     $('n-emt').textContent = nextText('emt');
-    $('x-emt').textContent = `Day ${pad(s.emtDay, 3)} of week-year ${fmtY(s.year)}: in a calendar of whole weeks your birthday is a ${WEEKDAY_NAMES[s.weekday % 7]} every year.`;
+    $('x-emt').textContent = `Day ${pad(s.emtDay, 3)} of week-year ${fmtY(s.year)} (${emt.words(s.year, s.emtDay, 'display')}): in a calendar of whole weeks your birthday is a ${WEEKDAY_NAMES[s.weekday % 7]} every year.`;
 
     const f = frenchFromRd(rd);
     setRow('french', f ? frenchText(f) : 'before Year I (22 September 1792)', f ? nextText('french') : '—',

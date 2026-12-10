@@ -1,5 +1,5 @@
 {
- "commit": "7f4e0a1",
+ "commit": "5965bc2",
  "items": [
   {
    "group": "libs",
@@ -168,7 +168,7 @@
    "path": "libs/ruby",
    "name": "Ruby",
    "status": "tested",
-   "line": "Verified on 2026-12-10 in official Docker images on Linux x86_64, against vectors `1.0-draft5` (earliest-instant parsing from draft 2; duration parsing from draft 3; spoken form from draft 4; earliest rule for durations from draft 5). Nothing was published.",
+   "line": "Verified on 2026-12-10 in official Docker images on Linux x86_64, against vectors `1.0-draft6`: every vector section passes in full on Ruby 3.3 (80 tests, 0 failures, 0 skips) and Ruby 2.7, including draft 6's dates in words, their strict reading and weekday recurrences.",
    "qualifier": "on Linux only",
    "adapts": "Time, Date, DateTime, ActiveSupport::TimeWithZone"
   },

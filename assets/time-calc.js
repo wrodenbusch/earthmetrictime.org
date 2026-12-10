@@ -102,12 +102,12 @@ export function calendars(year) {
       },
     },
     {
-      id: 'emt', name: 'Earth Metric Time', since: 'the ISO week year, numbered from zero', start: iso,
+      id: 'emt', name: 'Earth Metric Time', since: 'the ISO week year, days numbered from zero', start: iso,
       segments: [...Array(4).fill({ len: 91, kind: 'm' }), ...(isoLen > 364 ? [{ len: 7, kind: 'w' }] : [])],
       read: (ud) => {
         if (!inYear(ud, iso, isoLen)) return null;
         const n = ud - iso;
-        const where = n >= 364 ? 'the leap week' : `week ${Math.floor((n % 91) / 7) + 1} of quarter ${Math.floor(n / 91) + 1}`;
+        const where = n >= 364 ? 'the leap week' : `week ${Math.floor(n / 7) + 1} · Q${Math.floor(n / 91) + 1}`;
         return { stamp: `${year}@${pad(n, 3)}`, text: `${weekday(ud)}, ${where}` };
       },
     },

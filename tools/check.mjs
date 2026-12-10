@@ -29,6 +29,11 @@ ok('home stamp is a <time> with a datetime, not a link', await p.locator('time#s
 ok('home shows the visitor’s zone and date change', (await p.locator('#flip-local').innerText()).includes('6:00') && (await p.locator('#local-zone').innerText()).includes('Chicago'));
 ok('seven city clocks', await p.locator('#same li').count() === 7);
 ok('dial drew a year ring with a leap week', await p.locator('#dial .yd').count() === 371 && await p.locator('#dial .yd.today').count() === 1);
+{ // 1-based labels and the date in words (SPEC §3a)
+  const n = emt.fromUnixNs(emt.fromUnixMs(Date.now())), L = emt.labels(n.weekYear, n.day);
+  ok('home: week and quarter counted from 1', (await p.locator('#d-week').innerText()) === (L.leapWeek ? 'the leap week' : `week ${L.isoWeek}`) && (await p.locator('#d-quarter').innerText()) === (L.leapWeek ? 'outside the four quarters' : `Q${L.quarterNumber}`), await p.locator('.derived').innerText());
+  ok('home: today in words', (await p.locator('#d-words').innerText()) === emt.words(n.weekYear, n.day, 'quarter'), await p.locator('#d-words').innerText());
+}
 const t0 = await p.locator('#face').innerText();
 await p.waitForTimeout(1900);
 ok('the face ticks', t0 !== await p.locator('#face').innerText());
@@ -46,6 +51,34 @@ ok('shared link fills the local time', await p.locator('#local').inputValue() ==
 ok('MJD shown', await p.locator('#o-mjd').innerText() === 'mjd61384.53400');
 ok('time alone shown, with its spoken form for screen readers', await p.locator('#o-time').getAttribute('data-value') === '534emt' && await p.locator('#o-time .vh').textContent() === 'five thirty-four E M T' && await p.locator('#o-time [aria-hidden]').textContent() === '534emt');
 ok('spoken form', (await p.locator('#o-spoken').innerText()) === 'five thirty-four E-M-T');
+ok('converter: display line counts weeks and quarters from 1', (await p.locator('#o-derived').innerText()).startsWith('Thursday · week 50 · Q4'), await p.locator('#o-derived').innerText());
+{
+  const want = { quarter: 'the 11th Thursday of Q4 2026', season: 'the 11th Thursday of Fall 2026', year: 'the 50th Thursday of 2026', week: 'Thursday of week 50, 2026', day: '2026 day 346' };
+  const got = {};
+  for (const k of Object.keys(want)) got[k] = await p.locator(`#o-w-${k}`).innerText();
+  ok('converter: the date in five written styles', Object.keys(want).every((k) => got[k] === want[k]), JSON.stringify(got));
+}
+ok('say it: “the third Monday of Q2 2027” is 2027@105', (await p.locator('#say-stamp code').innerText()) === '2027@105' && (await p.locator('#say-exact').innerText()).startsWith('the 3rd Monday of Q2 2027'), await p.locator('#say-stamp').innerText());
+await p.locator('#say').fill('the last Friday of Q4 2026');
+ok('say it: “last” counts from the end of the quarter', (await p.locator('#say-stamp code').innerText()) === '2026@361', await p.locator('#say-stamp').innerText());
+await p.locator('#say').fill('leap Thursday 2026');
+ok('say it: the leap week', (await p.locator('#say-stamp code').innerText()) === '2026@367' && (await p.locator('#say-exact').innerText()) === 'leap Thursday 2026');
+await p.locator('#say').fill('the 14th Monday of Q1 2026');
+ok('say it: a 14th week is refused', await p.locator('#say-result').isHidden() && (await p.locator('#say-error').innerText()).includes('13 weeks') && await p.locator('#say').getAttribute('aria-invalid') === 'true');
+await p.locator('#say').fill('the 1st Monday of Q2 2027');
+await p.locator('#say-go').click();
+ok('say it: “Show above” moves the converter to that day', (await p.locator('#o-date').innerText()) === '2027@091', await p.locator('#o-date').innerText());
+{
+  const items = await p.locator('#repeat-out li').allInnerTexts();
+  ok('repeat it: next four third Mondays of the quarter', items.length === 4 && items.every((t) => /the 3rd Monday of Q[1-4] -?\d{4}/.test(t)) && (await p.locator('#repeat-days').innerText()).includes('014, 105, 196, 287'), items.join(' | '));
+  const first = emt.nextQuarterly(emt.fromUnixMs(Date.now()), 3, 1);
+  ok('repeat it: the first is the core’s next one', items[0]?.startsWith(emt.formatStamp(first, 0)), items[0]);
+  await p.locator('#repeat').fill('every last Friday of the quarter');
+  const last = await p.locator('#repeat-out li').allInnerTexts();
+  ok('repeat it: last Friday is the 13th', last.length === 4 && last.every((t) => /the 13th Friday of Q[1-4]/.test(t)), last.join(' | '));
+}
+await p.locator('#emt').fill('the 11th Thursday of Q4 2026');
+ok('the stamp field accepts a date in words', (await p.locator('#o-date').innerText()) === '2026@346', await p.locator('#o-date').innerText());
 await p.locator('#emt').fill('2027@000.5');
 ok('stamp -> local', (await p.locator('#local').inputValue()).startsWith('2027-01-04T06:00'), await p.locator('#local').inputValue());
 ok('share URL uses %40', (await p.locator('#share-url').innerText()).endsWith('/convert/?t=2027%40000.50000') && p.url().endsWith('?t=2027%40000.50000'), p.url());
@@ -94,10 +127,23 @@ p = await open('/calendar/?y=2026');
 ok('2026: four quarters of 91 days and a leap week', await p.locator('#quarters .cal td').count() === 364 && await p.locator('#leap .cal td').count() === 7 && await p.locator('#leap').isVisible());
 const today = emt.fromUnixNs(emt.fromUnixMs(Date.now()));
 if (today.weekYear === 2026) ok('today is marked', (await p.locator('td.today a').innerText()).startsWith(String(today.day).padStart(3, '0')));
+{
+  const wk = await p.locator('#quarters .cal tbody th.wk').allInnerTexts();
+  ok('calendar: weeks labelled 1 to 52, quarters Q1 to Q4, the leap week “leap”', wk.length === 52 && wk[0] === '1' && wk[51] === '52' &&
+    (await p.locator('#quarters h3 span:first-child').allInnerTexts()).join() === 'Q1,Q2,Q3,Q4' && (await p.locator('#leap .cal tbody th.wk').innerText()) === 'leap', wk.slice(0, 3).join());
+  ok('calendar: a day’s label carries week and quarter from 1', /^Day 346, Thursday, week 50, Q4, 10 December 2026/.test(await p.locator('a[href="/convert/?t=2026%40346"]').getAttribute('aria-label')));
+}
 ok('day cells link with %40', (await p.locator('#quarters .cal td a').first().getAttribute('href')) === '/convert/?t=2026%40000');
 await p.locator('#next').click();
 ok('2027 is a short year: no leap week', await p.locator('#leap').isHidden() && (await p.locator('#cal-year').innerText()) === '2027');
 await p.close();
+
+// Go vanity import paths (SPEC libraries): go get reads these meta tags.
+for (const sub of ['', '/emtpgx', '/emtgorm']) {
+  p = await open(`/go/emt${sub}/`);
+  ok(`go-import at /go/emt${sub}/`, await p.locator('meta[name="go-import"]').getAttribute('content') === 'earthmetrictime.com/go/emt git https://github.com/wrodenbusch/metric-time libs/go' && await p.locator(`a[href$="libs/go${sub}"]`).count() === 1);
+  await p.close();
+}
 
 // Timeline: every toy answers the keyboard, and the page reads without JavaScript.
 p = await open('/time/');

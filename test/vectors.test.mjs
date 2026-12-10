@@ -151,7 +151,8 @@ for (const row of v.duration_roundtrip || []) {
   }
 }
 const KNOWN = ['spec_version', 'notes', 'instants', 'parse_ok', 'parse_bad', 'parse_url_ok', 'time_ok', 'time_bad',
-  'years', 'plus_years', 'durations', 'roundtrip', 'duration_ok', 'duration_bad', 'duration_roundtrip', 'spoken'];
+  'years', 'plus_years', 'durations', 'roundtrip', 'duration_ok', 'duration_bad', 'duration_roundtrip', 'spoken',
+  'words', 'words_bad', 'recur_quarter', 'recur_year', 'next_quarterly'];
 for (const k of Object.keys(v)) if (!KNOWN.includes(k)) failures.push(`vector section with no check: ${k}`);
 
 // SPEC §4.1: nothing here may classify a stamp as an e-mail address, URL or host.
@@ -166,12 +167,52 @@ for (const c of v.spoken || []) {
 }
 for (const bad of [-1, 1000, 5.5, '5340', 'abc']) throws('spoken', `rejects ${bad}`, () => emt.spoken(bad));
 
+// SPEC §3a: 1-based labels, written-out forms, strict reading, recurrences.
+const LABEL_KEYS = { iso_week: 'isoWeek', iso_weekday: 'isoWeekday', quarter_number: 'quarterNumber',
+  week_of_quarter: 'weekOfQuarter', weekday_name: 'weekdayName', leap_week: 'leapWeek' };
+for (const row of v.words || []) {
+  const day = Number(/ day ([0-9]{3})$/.exec(row.day)[1]);
+  const id = `${row.week_year}@${day}`;
+  const L = emt.labels(row.week_year, day);
+  for (const [k, want] of Object.entries(row)) {
+    if (k === 'week_year') continue;
+    if (LABEL_KEYS[k]) eq('words', `${id} ${k}`, L[LABEL_KEYS[k]], want);
+    else if (emt.WORD_STYLES.includes(k)) {
+      eq('words', `${id} ${k}`, emt.words(row.week_year, day, k), want);
+      if (k !== 'display') {
+        const back = emt.parseWords(want);
+        eq('words', `${id} ${k} parsed`, `${back.weekYear}@${back.day}`, id);
+      }
+    } else failures.push(`words: vector key with no check: ${k}`);
+  }
+  if (row.season && row.season.includes(' of Fall ')) {
+    const back = emt.parseWords(row.season.replace(' of Fall ', ' of Autumn '));
+    eq('words', `${id} Autumn parsed`, `${back.weekYear}@${back.day}`, id);
+  }
+}
+for (const s of v.words_bad || []) throws('words_bad', JSON.stringify(s), () => emt.parseWords(s));
+for (const c of v.recur_quarter || []) {
+  eq('recur_quarter', `${c.week_year} Q${c.quarter_number} n=${c.n} wd=${c.iso_weekday}`,
+    emt.nthWeekdayOfQuarter(c.week_year, c.quarter_number, c.n, c.iso_weekday), c.day);
+}
+for (const c of v.recur_year || []) {
+  eq('recur_year', `${c.week_year} n=${c.n} wd=${c.iso_weekday}`, emt.nthWeekdayOfYear(c.week_year, c.n, c.iso_weekday), c.day);
+}
+for (const c of v.next_quarterly || []) {
+  eq('next_quarterly', `${c.after_unix_ns} n=${c.n} wd=${c.iso_weekday}`,
+    emt.nextQuarterly(BigInt(c.after_unix_ns), c.n, c.iso_weekday).toString(), c.next_unix_ns);
+}
+for (const [label, fn] of [['quarter n=0', () => emt.nthWeekdayOfQuarter(2026, 1, 0, 1)],
+  ['quarter n=14', () => emt.nthWeekdayOfQuarter(2026, 1, 14, 1)], ['Q5', () => emt.nthWeekdayOfQuarter(2026, 5, 1, 1)],
+  ['weekday 8', () => emt.nthWeekdayOfQuarter(2026, 1, 1, 8)], ['53rd week of a short year', () => emt.nthWeekdayOfYear(2025, 53, 1)],
+  ['labels day 364 of a short year', () => emt.labels(2025, 364)]]) throws('recurrence_bad', label, fn);
+
 console.log(`vectors: ${path}`);
 console.log(`spec_version ${v.spec_version}; sections: ` +
   Object.entries(counts).map(([k, n]) => `${k} ${n}`).join(', '));
 console.log(`rows: instants ${v.instants.length}, parse_ok ${v.parse_ok.length}, parse_bad ${v.parse_bad.length}, ` +
   `parse_url_ok ${v.parse_url_ok.length}, time_ok ${v.time_ok.length}, time_bad ${v.time_bad.length}, ` +
-  `years ${v.years.length}, plus_years ${v.plus_years.length}, durations ${v.durations.length}, roundtrip ${(v.roundtrip || []).length}, duration_ok ${(v.duration_ok || []).length}, duration_bad ${(v.duration_bad || []).length}, duration_roundtrip ${(v.duration_roundtrip || []).length}, spoken ${(v.spoken || []).length}`);
+  `years ${v.years.length}, plus_years ${v.plus_years.length}, durations ${v.durations.length}, roundtrip ${(v.roundtrip || []).length}, duration_ok ${(v.duration_ok || []).length}, duration_bad ${(v.duration_bad || []).length}, duration_roundtrip ${(v.duration_roundtrip || []).length}, spoken ${(v.spoken || []).length}, words ${(v.words || []).length}, words_bad ${(v.words_bad || []).length}, recur_quarter ${(v.recur_quarter || []).length}, recur_year ${(v.recur_year || []).length}, next_quarterly ${(v.next_quarterly || []).length}`);
 if (failures.length) {
   console.error(`FAIL: ${failures.length} of ${checks} checks failed`);
   for (const f of failures.slice(0, 40)) console.error('  ' + f);

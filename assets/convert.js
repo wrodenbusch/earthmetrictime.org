@@ -1,5 +1,5 @@
 // The converter: any local date and time <-> an EMT stamp, the time alone, and the Modified Julian Date.
-import { emt, onTick, nowNs, setTime, localZone, allZones, tzOffsetMin, fmtOffset } from './common.js';
+import { emt, onTick, nowNs, setTime, setStamp, localZone, allZones, tzOffsetMin, fmtOffset } from './common.js';
 
 const $ = (id) => document.getElementById(id);
 const localIn = $('local'), zoneSel = $('zone'), emtIn = $('emt'), err = $('emt-error'), zoneNote = $('zone-note');
@@ -40,8 +40,43 @@ function fromLocalValue(value, zone) {
 function parseAny(text) {
   const s = text.trim();
   try { return emt.parseUrl(s); } catch { /* try the next form */ }
+  try { // a date in words keeps the time of day shown, like a time alone keeps the day
+    const w = readWords(s);
+    return emt.toUnixNs(w.weekYear, w.day, emt.floorMod(ns, emt.NS_PER_DAY));
+  } catch { /* try the next form */ }
   const t = emt.parseTime(s); // throws if this is not a time either
   return emt.floorDiv(ns, emt.NS_PER_DAY) * emt.NS_PER_DAY + t;
+}
+
+// ---------- dates in words (SPEC §3a) ----------
+// The core reads only the exact written forms ("the 3rd Monday of Q2 2027"). As a convenience the
+// page also takes spelled-out ordinals up to "thirteenth", "last" (counted from the end), and
+// "the first quarter" for Q1, rewriting them to the exact form before the core reads them.
+const ORDINAL_WORDS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth',
+  'tenth', 'eleventh', 'twelfth', 'thirteenth'];
+const WD = emt.WEEKDAYS.join('|');
+/** '3rd', 'third', 'last' -> 3, 3, -1; or null. */
+function ordinalValue(word) {
+  const i = ORDINAL_WORDS.indexOf(word);
+  if (i >= 0) return i + 1;
+  if (word === 'last') return -1;
+  const m = /^([1-9][0-9]?)(st|nd|rd|th)$/.exec(word);
+  return m && emt.ordinal(Number(m[1])) === word ? Number(m[1]) : null;
+}
+const QUARTER_NAMES = { Q1: 1, Q2: 2, Q3: 3, Q4: 4, Winter: 1, Spring: 2, Summer: 3, Fall: 4, Autumn: 4 };
+function readWords(text) {
+  let s = text.trim().replace(/\s+/g, ' ');
+  s = s.replace(/ of the (first|second|third|fourth) quarter,? /, (_, q) => ` of Q${ORDINAL_WORDS.indexOf(q) + 1} `);
+  const m = new RegExp(`^the ([a-z]+) (${WD}) of (?:(Q[1-4]|Winter|Spring|Summer|Fall|Autumn) )?(-?[0-9]{4,})$`).exec(s);
+  const n = m ? ordinalValue(m[1]) : null;
+  if (n !== null && n > 0) s = `the ${emt.ordinal(n)} ${m[2]} of ${m[3] ? m[3] + ' ' : ''}${m[4]}`;
+  else if (n !== null) { // "last": counted from the end of the quarter, or of the year
+    const y = emt.parseWords(`${m[4]} day 000`).weekYear; // the core's check of the year's spelling
+    const wd = emt.WEEKDAYS.indexOf(m[2]) + 1;
+    const day = m[3] ? emt.nthWeekdayOfQuarter(y, QUARTER_NAMES[m[3]], n, wd) : emt.nthWeekdayOfYear(y, n, wd);
+    return { weekYear: y, day };
+  }
+  return emt.parseWords(s);
 }
 
 const longDate = (zone) => new Intl.DateTimeFormat(undefined, {
@@ -69,8 +104,9 @@ function render(source) {
   const okDate = !Number.isNaN(d.getTime());
   set('o-iso', okDate ? d.toISOString().replace('.000Z', 'Z') : 'outside the range of this browser’s dates');
   set('o-unix', emt.floorDiv(ns, 1_000_000_000n).toString());
-  set('o-derived', `${emt.WEEKDAYS[f.weekday]} · ` + (f.leapWeek ? 'leap week (week 52), no quarter' : `week ${f.week} · quarter ${f.quarter}`) +
+  set('o-derived', emt.words(f.weekYear, f.day, 'display') + (f.leapWeek ? ', in no quarter' : '') +
     ` · day ${f.day} of a ${f.longYear ? '371' : '364'}-day year`);
+  for (const style of ['quarter', 'season', 'year', 'week', 'day']) set(`o-w-${style}`, emt.words(f.weekYear, f.day, style));
   let local = '';
   if (okDate) {
     try { local = longDate(zone).format(d); } catch { local = ''; }
@@ -145,7 +181,7 @@ emtIn.addEventListener('input', () => {
   } catch {
     emtIn.setAttribute('aria-invalid', 'true');
     err.textContent = emtIn.value.trim() === '' ? '' :
-      'Not a stamp yet. Try 2026@346.534, a time such as 534emt, or a day count such as mjd61384.534.';
+      'Not a stamp yet. Try 2026@346.534, a time such as 534emt, a day count such as mjd61384.534, or “the 11th Thursday of Q4 2026”.';
   }
 });
 $('now').addEventListener('click', () => { following = true; ns = nowNs(); render(); });
@@ -164,3 +200,74 @@ onTick((n) => {
   if (active === emtIn || active === localIn) return; // never change a field under the cursor
   ns = n; render();
 });
+
+// ---------- say it, repeat it ----------
+const sayIn = $('say'), sayErr = $('say-error');
+let said = null;
+const gregDate = (nsVal) => {
+  const d = emt.toDate(nsVal);
+  try { return new Intl.DateTimeFormat(undefined, { timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(d); } catch { return '—'; }
+};
+function renderSay() {
+  const text = sayIn.value;
+  try {
+    const w = readWords(text);
+    said = emt.toUnixNs(w.weekYear, w.day);
+    sayErr.textContent = '';
+    sayIn.removeAttribute('aria-invalid');
+    $('say-result').hidden = false;
+    setStamp($('say-stamp'), said, 0);
+    const L = emt.labels(w.weekYear, w.day);
+    $('say-exact').textContent = emt.words(w.weekYear, w.day, 'quarter') + (L.leapWeek ? '' : `, in week ${L.isoWeek}`);
+    $('say-greg').textContent = gregDate(said);
+  } catch (e) {
+    said = null;
+    $('say-result').hidden = true;
+    if (text.trim() === '') { sayErr.textContent = ''; sayIn.removeAttribute('aria-invalid'); return; }
+    sayIn.setAttribute('aria-invalid', 'true');
+    sayErr.textContent = /no such day|13 weeks|out of range/.test(String(e.message))
+      ? 'That day does not exist: a quarter has 13 weeks, and only long years have a leap week (and a 53rd week).'
+      : 'Not one of the written forms yet. Try “the 3rd Monday of Q2 2027”.';
+  }
+}
+sayIn.addEventListener('input', renderSay);
+$('say-go').addEventListener('click', () => {
+  if (said === null) return;
+  following = false; ns = said + emt.floorMod(ns, emt.NS_PER_DAY); render();
+  emtIn.scrollIntoView({ block: 'center' });
+});
+
+const repeatIn = $('repeat'), repeatErr = $('repeat-error');
+function renderRepeat() {
+  const m = new RegExp(`^every ([a-z0-9]+) (${WD}) of the quarter$`).exec(repeatIn.value.trim().replace(/\s+/g, ' '));
+  const n = m ? ordinalValue(m[1]) : null;
+  const out = $('repeat-out');
+  out.replaceChildren();
+  if (n === null || n > 13) {
+    $('repeat-days').textContent = '';
+    if (repeatIn.value.trim() === '') { repeatErr.textContent = ''; repeatIn.removeAttribute('aria-invalid'); return; }
+    repeatIn.setAttribute('aria-invalid', 'true');
+    repeatErr.textContent = n > 13 ? 'A quarter has 13 weeks: the 13th is the last.' : 'Try “every third Monday of the quarter”.';
+    return;
+  }
+  repeatErr.textContent = '';
+  repeatIn.removeAttribute('aria-invalid');
+  const wd = emt.WEEKDAYS.indexOf(m[2]) + 1;
+  let at = nowNs();
+  for (let i = 0; i < 4; i++) {
+    at = emt.nextQuarterly(at, n, wd);
+    const f = emt.fromUnixNs(at);
+    const li = document.createElement('li');
+    const t = document.createElement('time'); t.append(document.createElement('code'));
+    setStamp(t, at, 0);
+    const w = document.createElement('span'); w.className = 'words'; w.textContent = emt.words(f.weekYear, f.day, 'quarter');
+    const g = document.createElement('span'); g.className = 'muted'; g.textContent = gregDate(at);
+    li.append(t, ' ', w, ' ', g);
+    out.append(li);
+  }
+  const days = [1, 2, 3, 4].map((q) => String(emt.nthWeekdayOfQuarter(2026, q, n, wd)).padStart(3, '0'));
+  $('repeat-days').textContent = `The same day numbers every year: ${days.join(', ')}.`;
+}
+repeatIn.addEventListener('input', renderRepeat);
+renderSay();
+renderRepeat();

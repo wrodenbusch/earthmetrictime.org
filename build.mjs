@@ -58,7 +58,7 @@ const TOOLS = [
   { slug: 'get', nav: 'Get it', file: 'get.html',
     title: 'Get it', desc: 'The Earth Metric Time specification, reference implementation and test vectors, and the libraries, apps and system tools in progress.' },
 ];
-const RESERVED = new Set([...TOOLS.map((t) => t.slug), 'spec', 'assets', 'charts', 'content', 'src', 'test', 'tools', 'node_modules', '404']);
+const RESERVED = new Set([...TOOLS.map((t) => t.slug), 'spec', 'assets', 'charts', 'content', 'src', 'test', 'tools', 'node_modules', '404', 'go']);
 
 // ---------- Markdown ----------
 
@@ -215,7 +215,7 @@ const readList = docs.length
   ? `<ol class="read-list">${docs.map((d) => `<li><a href="/${d.slug}/"><span class="t">${esc(d.title)}</span>${d.summary ? `<span class="s">${esc(d.summary)}</span>` : ''}</a></li>`).join('')}</ol>`
   : `<p class="placeholder-note">The long-form pages are still being written. Until they arrive, <a href="/spec/">the specification</a> is the complete definition.</p>`;
 
-function layout({ slug, title, desc, body, script, preload = [], navSlug, css }) {
+function layout({ slug, title, desc, body, script, preload = [], navSlug, css, head = '' }) {
   const path = slug ? `/${slug}/` : '/';
   const fullTitle = slug ? `${title} — Earth Metric Time` : title;
   const nav = TOOLS.filter((t) => t.nav).map((t) => `<a href="${t.slug ? `/${t.slug}/` : '/'}"${t.slug === navSlug ? ' aria-current="page"' : ''}>${t.nav}</a>`).join('');
@@ -223,7 +223,7 @@ function layout({ slug, title, desc, body, script, preload = [], navSlug, css })
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${head}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
@@ -388,6 +388,30 @@ for (const [p, html] of out) {
 // ---------- sitemap, service worker ----------
 
 const pagePaths = [...out.keys()].filter((p) => p !== '404.html').map((p) => '/' + p.replace(/index\.html$/, ''));
+
+// ---------- Go vanity import paths (left out of the sitemap and the offline cache) ----------
+// `go get earthmetrictime.com/go/emt` asks /go/emt?go-get=1 for a go-import meta tag. The fourth
+// field, the module's subdirectory of the repository, is understood by Go 1.25 and later
+// (https://go.dev/ref/mod#vcs-find). The adapters are separate modules in subdirectories of
+// libs/go; their pages carry the same root path, which Go verifies against /go/emt.
+const GO_ROOT = 'earthmetrictime.com/go/emt';
+const GO_TREE = `${REPO}/tree/main/libs/go`;
+const goHead = `<meta name="go-import" content="${GO_ROOT} git ${REPO} libs/go">
+<meta name="go-source" content="${GO_ROOT} ${GO_TREE} ${GO_TREE}{/dir} ${REPO}/blob/main/libs/go{/dir}/{file}#L{line}">
+<meta name="robots" content="noindex">
+`;
+for (const [sub, what] of [['', 'the Go library'], ['emtpgx', 'its adapter for the pgx PostgreSQL driver'], ['emtgorm', 'its adapter for the GORM object mapper']]) {
+  const importPath = GO_ROOT + (sub ? '/' + sub : '');
+  const tree = GO_TREE + (sub ? '/' + sub : '');
+  out.set(`go/emt/${sub ? sub + '/' : ''}index.html`, layout({
+    slug: `go/emt${sub ? '/' + sub : ''}`, title: `Go: ${importPath}`, head: goHead, navSlug: 'get',
+    desc: `The import path of ${what} for Earth Metric Time.`,
+    body: `<div class="wrap"><header class="page-head"><p class="eyebrow">Go</p><h1><code>${esc(importPath)}</code></h1>
+<p class="lede">The import path of ${what} for Earth Metric Time. Its source is in <a href="${esc(tree)}">libs/go${sub ? '/' + sub : ''}</a> of the code repository.</p></header>
+<pre><code>go get ${esc(importPath)}</code></pre>
+<p>Needs Go 1.25 or later, which reads the module’s place in the repository from this page. <a href="/get/">Everything else there is to get</a>.</p></div>`,
+  }));
+}
 out.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   pagePaths.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n') + `\n</urlset>\n`);
 out.set('site.webmanifest', JSON.stringify({

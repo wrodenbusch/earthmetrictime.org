@@ -49,9 +49,11 @@ onTick((ns) => {
     lastDay = f.day;
     $('d-day').textContent = String(f.day).padStart(3, '0');
     $('d-weekday').textContent = emt.WEEKDAYS[f.weekday];
-    $('d-week').textContent = f.leapWeek ? 'the leap week (week 52)' : `week ${f.week}`;
-    $('d-quarter').textContent = f.leapWeek ? 'outside the four quarters' : `quarter ${f.quarter}`;
-    $('d-sum').textContent = `${f.day} = ${f.week} × 7 + ${f.weekday}`;
+    const L = emt.labels(f.weekYear, f.day); // weeks and quarters are labels, counted from 1 (SPEC §3a)
+    $('d-week').textContent = L.leapWeek ? 'the leap week' : `week ${L.isoWeek}`;
+    $('d-quarter').textContent = L.leapWeek ? 'outside the four quarters' : `Q${L.quarterNumber}`;
+    $('d-sum').textContent = `${f.week} whole weeks and ${f.weekday} day${f.weekday === 1 ? '' : 's'} into the year`;
+    $('d-words').textContent = emt.words(f.weekYear, f.day, 'quarter');
     $('d-left').textContent = `${emt.yearLength(f.weekYear) - 1 - f.day}`;
   }
 

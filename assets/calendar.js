@@ -25,7 +25,9 @@ function table(first, weeks, start) {
     const th = document.createElement('th');
     th.className = 'wk';
     th.scope = 'row';
-    th.textContent = String(Math.floor((first + w * 7) / 7)).padStart(2, '0');
+    const wkNo = Math.floor((first + w * 7) / 7) + 1; // weeks are labels, counted from 1 (SPEC §3a)
+    th.textContent = first + w * 7 >= 364 ? 'leap' : String(wkNo);
+    th.title = first + w * 7 >= 364 ? 'The leap week' : `Week ${wkNo}`;
     tr.appendChild(th);
     for (let i = 0; i < 7; i++) {
       const day = first + w * 7 + i;
@@ -36,7 +38,7 @@ function table(first, weeks, start) {
       td.className = [isToday ? 'today' : past ? 'past' : '', g.d === 1n ? 'm1' : ''].join(' ').trim();
       const a = document.createElement('a');
       a.href = `/convert/?t=${emt.fmtYear(weekYear)}%40${pad3(day)}`; // %40, never a bare @ (SPEC §4)
-      const label = `Day ${day}, ${emt.WEEKDAYS[i]}, ${g.d} ${MONTHS_LONG[Number(g.m) - 1]} ${g.y}${isToday ? ', today' : ''}`;
+      const label = `Day ${day}, ${emt.words(weekYear, day, 'display').replace(/ · /g, ', ')}, ${g.d} ${MONTHS_LONG[Number(g.m) - 1]} ${g.y}${isToday ? ', today' : ''}`;
       a.setAttribute('aria-label', label);
       a.title = label;
       if (isToday) a.setAttribute('aria-current', 'date');
@@ -56,7 +58,7 @@ function render() {
   $('cal-facts').textContent =
     `${long ? 'A long year: 371 days, 53 weeks — four quarters and a leap week.' : 'A short year: 364 days, 52 weeks, four equal quarters.'} ` +
     `Day 000 is Monday ${g0.d} ${MONTHS_LONG[Number(g0.m) - 1]} ${g0.y} in the old calendar; day ${length - 1} is Sunday ${g1.d} ${MONTHS_LONG[Number(g1.m) - 1]} ${g1.y}.` +
-    (weekYear === today.weekYear ? ` Today is day ${pad3(today.day)}, with ${length - 1 - today.day} to go.` : '');
+    (weekYear === today.weekYear ? ` Today is day ${pad3(today.day)} (${emt.words(today.weekYear, today.day, 'quarter')}), with ${length - 1 - today.day} to go.` : '');
   const box = $('quarters');
   box.replaceChildren();
   for (let q = 0; q < 4; q++) {
@@ -64,7 +66,7 @@ function render() {
     sec.className = 'quarter';
     sec.setAttribute('role', 'group');
     sec.setAttribute('aria-labelledby', `q${q}`);
-    sec.innerHTML = `<h3 id="q${q}"><span>Quarter ${q}</span><span>days ${pad3(q * 91)}–${pad3(q * 91 + 90)}</span></h3>`;
+    sec.innerHTML = `<h3 id="q${q}"><span>Q${q + 1}</span><span>days ${pad3(q * 91)}–${pad3(q * 91 + 90)}</span></h3>`;
     sec.appendChild(table(q * 91, 13, start));
     box.appendChild(sec);
   }

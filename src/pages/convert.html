@@ -9,7 +9,7 @@
       <div class="field">
         <label for="emt">Earth Metric Time</label>
         <input class="big-input" id="emt" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="emt-hint emt-error" data-1p-ignore data-lpignore="true">
-        <p class="hint" id="emt-hint">A stamp (<code>2026@346.534</code>), a time alone (<code>534emt</code>, taken on the day shown), or a day count (<code>mjd61384.534</code>).</p>
+        <p class="hint" id="emt-hint">A stamp (<code>2026@346.534</code>), a time alone (<code>534emt</code>, taken on the day shown), a day count (<code>mjd61384.534</code>), or a date in words (“the 11th Thursday of Q4 2026”, at the time of day shown).</p>
         <p class="hint error" id="emt-error" role="alert"></p>
       </div>
       <p class="swap" aria-hidden="true">⇅</p>
@@ -33,6 +33,11 @@
         <div><dt>Said aloud</dt><dd class="words" id="o-spoken"></dd><span></span></div>
         <div><dt>Modified Julian Date</dt><dd><code id="o-mjd"></code></dd><button class="btn small" type="button" data-copy="o-mjd" aria-label="Copy Modified Julian Date">Copy</button></div>
         <div><dt>From the day number</dt><dd class="words" id="o-derived"></dd><span></span></div>
+        <div><dt>In words, by quarter</dt><dd class="words" id="o-w-quarter"></dd><button class="btn small" type="button" data-copy="o-w-quarter" aria-label="Copy the date in words, by quarter">Copy</button></div>
+        <div><dt>By season name</dt><dd class="words" id="o-w-season"></dd><button class="btn small" type="button" data-copy="o-w-season" aria-label="Copy the date in words, by season">Copy</button></div>
+        <div><dt>By the year</dt><dd class="words" id="o-w-year"></dd><button class="btn small" type="button" data-copy="o-w-year" aria-label="Copy the date in words, by the year">Copy</button></div>
+        <div><dt>By week</dt><dd class="words" id="o-w-week"></dd><button class="btn small" type="button" data-copy="o-w-week" aria-label="Copy the date in words, by week">Copy</button></div>
+        <div><dt>By day number</dt><dd class="words" id="o-w-day"></dd><button class="btn small" type="button" data-copy="o-w-day" aria-label="Copy the date in words, by day number">Copy</button></div>
         <div><dt>Where @ is not allowed</dt><dd><code id="o-restricted"></code></dd><button class="btn small" type="button" data-copy="o-restricted" aria-label="Copy restricted form">Copy</button></div>
         <div><dt>ISO 8601, UTC</dt><dd><code id="o-iso"></code></dd><button class="btn small" type="button" data-copy="o-iso" aria-label="Copy ISO 8601 time">Copy</button></div>
         <div><dt>Unix seconds</dt><dd><code id="o-unix"></code></dd><button class="btn small" type="button" data-copy="o-unix" aria-label="Copy Unix seconds">Copy</button></div>
@@ -62,5 +67,30 @@
       </div>
     </div>
   </div>
+  <section class="say" id="say-it" aria-labelledby="say-h">
+    <h2 id="say-h">Say it, or repeat it</h2>
+    <p class="lede narrow-text">Days are counted from 000; weeks and quarters are named from 1. Every quarter is thirteen whole weeks, so “the 3rd Monday of the quarter” is the same day number every year.</p>
+    <div class="say-grid">
+      <div class="field">
+        <label for="say">A date in words</label>
+        <input class="big-input say-input" id="say" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="the third Monday of Q2 2027" aria-describedby="say-hint say-error" data-1p-ignore data-lpignore="true">
+        <p class="hint" id="say-hint">Written like “the 11th Thursday of Q4 2026”, “the first Thursday of Spring 2026”, “the 50th Thursday of 2026”, “Thursday of week 50, 2026”, “leap Thursday 2026” or “2026 day 346”. Ordinals may be spelled out up to “thirteenth”, and “last” counts from the end.</p>
+        <p class="hint error" id="say-error" role="alert"></p>
+        <dl class="results" id="say-result" aria-live="polite">
+          <div><dt>Date</dt><dd><time id="say-stamp"><code></code></time></dd><button class="btn small" type="button" id="say-go">Show above</button></div>
+          <div><dt>Written exactly</dt><dd class="words" id="say-exact"></dd><span></span></div>
+          <div><dt>Old calendar</dt><dd class="words" id="say-greg"></dd><span></span></div>
+        </dl>
+      </div>
+      <div class="field">
+        <label for="repeat">A date that repeats every quarter</label>
+        <input class="big-input say-input" id="repeat" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="every third Monday of the quarter" aria-describedby="repeat-hint repeat-error" data-1p-ignore data-lpignore="true">
+        <p class="hint" id="repeat-hint">“every 3rd Monday of the quarter”, “every last Friday of the quarter”. The next four, from today:</p>
+        <p class="hint error" id="repeat-error" role="alert"></p>
+        <ol class="repeat-list" id="repeat-out" aria-live="polite"></ol>
+        <p class="hint" id="repeat-days"></p>
+      </div>
+    </div>
+  </section>
   <noscript><p class="callout">The converter needs JavaScript. By hand: the time is the seconds since midnight UTC divided by 86&nbsp;400; the day is counted from the Monday of ISO week 1.</p></noscript>
 </div>

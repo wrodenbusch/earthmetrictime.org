@@ -1,4 +1,4 @@
-# Earth Metric Time — Specification 1.0 (draft 5)
+# Earth Metric Time — Specification 1.0 (draft 6)
 
 Earth Metric Time (EMT) writes any instant as plain decimal numbers that every person on
 Earth reads the same way: a year, a day number, and the fraction of the day elapsed.
@@ -103,6 +103,49 @@ Rules:
   E, M, T — `534emt` is "five thirty-four E M T". A final `00` is "hundred" (`500` "five hundred",
   `000` "zero hundred"); `0n` is "oh n" (`505` "five oh five"); a leading `0` is "zero"
   (`041` "zero forty-one"). The suffix is always said.
+
+## 3a. Weeks, quarters and dates in words (draft 6)
+
+Days count from 0 because a day number is a measurement (days elapsed). Weeks, weekdays and quarters
+are labels, and like every calendar's labels they count from 1. Implementations keep the 0-based
+`week`, `weekday` and `quarter` fields of §2 for arithmetic, and add 1-based display fields:
+`iso_week` (1–53, equal to the ISO 8601 week number), `iso_weekday` (1 = Monday … 7 = Sunday),
+`quarter_number` (1–4) and `week_of_quarter` (1–13). The leap week (days 364–370) has no quarter
+number and no week-of-quarter; it is "the leap week".
+
+Displays show weekdays by name and weeks and quarters counted from 1, e.g. `Thursday · week 50 · Q4`.
+
+Official written-out forms (English), for 2026@346:
+
+| Form | Example |
+|---|---|
+| Day number | "2026 day 346" (year first, as in the stamp) |
+| Nth weekday of the quarter | "the 11th Thursday of Q4 2026" (N is 1–13) |
+| Nth weekday of the year | "the 50th Thursday of 2026" (N equals the ISO week) |
+| Week and weekday | "Thursday of week 50, 2026" |
+| Leap week | "leap Thursday 2026" — "the Thursday of the leap week" |
+
+Quarters are "Q1"–"Q4" or "the first"–"fourth quarter" in formal use. For casual use the quarters
+may be called by season: Q1 Winter, Q2 Spring, Q3 Summer, Q4 Fall (or Autumn) — "the first Thursday
+of Spring 2026" is 2026@094. These are names for quarters, not astronomical seasons: Q2 begins near
+1 April, about ten days after the March equinox, and the offset varies by up to a week from year to
+year. The names follow the northern hemisphere; in contracts, schedules and software use Q1–Q4. "Last" counts from the end: the last
+Friday of a quarter is its 13th. Recurrences name a weekday and its ordinal: "every third Monday of
+the quarter" falls on the same day numbers (014, 105, 196, 287) every year.
+
+Libraries provide (reference: `labels`, `words`, `parse_words`, `nth_weekday_of_quarter`,
+`nth_weekday_of_year`, `next_quarterly` in `reference/emt_ref.py`):
+
+- **Writing** every form above with exactly the reference's wording (styles `day`, `quarter`, `season`,
+  `year`, `week`, and the `display` line). English only in this version; other languages are a later
+  addition through each platform's translation system and must not change the English forms.
+- **Strict reading** of exactly those forms (casing, spacing and the correct ordinal suffix required;
+  "Autumn" accepted as well as "Fall"). Free-form natural language is out of scope.
+- **Recurrences:** the nth weekday of a quarter (n = 1…13, or −1…−13 counting from the end) and of a
+  week-year (n = 1…52/53, or negative), and the next nth-weekday-of-the-quarter after an instant.
+- Vector sections `words`, `words_bad`, `recur_quarter`, `recur_year`, `next_quarterly`.
+
+Pending (not yet decided): a compact written form for week and quarter (candidate `2026@W50-4`).
 
 ## 4. Interoperability hazards (normative guards)
 

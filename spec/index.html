@@ -39,7 +39,7 @@
 </header>
 <main id="main">
 <article class="prose">
-<h1>Earth Metric Time — Specification 1.0 (draft 5)</h1>
+<h1>Earth Metric Time — Specification 1.0 (draft 6)</h1>
 <p>Earth Metric Time (EMT) writes any instant as plain decimal numbers that every person on
 Earth reads the same way: a year, a day number, and the fraction of the day elapsed.</p>
 <pre><code>2026@346.534        &quot;2026 at day 346.534&quot;
@@ -177,6 +177,63 @@ E, M, T — <code><span aria-hidden="true">534emt</span><span class="vh">five th
 <code>000</code> &quot;zero hundred&quot;); <code>0n</code> is &quot;oh n&quot; (<code>505</code> &quot;five oh five&quot;); a leading <code>0</code> is &quot;zero&quot;
 (<code>041</code> &quot;zero forty-one&quot;). The suffix is always said.</li>
 </ul>
+<h2 id="3a-weeks-quarters-and-dates-in-words-draft-6">3a. Weeks, quarters and dates in words (draft 6)</h2>
+<p>Days count from 0 because a day number is a measurement (days elapsed). Weeks, weekdays and quarters
+are labels, and like every calendar&#39;s labels they count from 1. Implementations keep the 0-based
+<code>week</code>, <code>weekday</code> and <code>quarter</code> fields of §2 for arithmetic, and add 1-based display fields:
+<code>iso_week</code> (1–53, equal to the ISO 8601 week number), <code>iso_weekday</code> (1 = Monday … 7 = Sunday),
+<code>quarter_number</code> (1–4) and <code>week_of_quarter</code> (1–13). The leap week (days 364–370) has no quarter
+number and no week-of-quarter; it is &quot;the leap week&quot;.</p>
+<p>Displays show weekdays by name and weeks and quarters counted from 1, e.g. <code>Thursday · week 50 · Q4</code>.</p>
+<p>Official written-out forms (English), for <code>2026@346</code>:</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Day number</td>
+<td>&quot;2026 day 346&quot; (year first, as in the stamp)</td>
+</tr>
+<tr>
+<td>Nth weekday of the quarter</td>
+<td>&quot;the 11th Thursday of Q4 2026&quot; (N is 1–13)</td>
+</tr>
+<tr>
+<td>Nth weekday of the year</td>
+<td>&quot;the 50th Thursday of 2026&quot; (N equals the ISO week)</td>
+</tr>
+<tr>
+<td>Week and weekday</td>
+<td>&quot;Thursday of week 50, 2026&quot;</td>
+</tr>
+<tr>
+<td>Leap week</td>
+<td>&quot;leap Thursday 2026&quot; — &quot;the Thursday of the leap week&quot;</td>
+</tr>
+</tbody></table></div>
+<p>Quarters are &quot;Q1&quot;–&quot;Q4&quot; or &quot;the first&quot;–&quot;fourth quarter&quot; in formal use. For casual use the quarters
+may be called by season: Q1 Winter, Q2 Spring, Q3 Summer, Q4 Fall (or Autumn) — &quot;the first Thursday
+of Spring 2026&quot; is <code>2026@094</code>. These are names for quarters, not astronomical seasons: Q2 begins near
+1 April, about ten days after the March equinox, and the offset varies by up to a week from year to
+year. The names follow the northern hemisphere; in contracts, schedules and software use Q1–Q4. &quot;Last&quot; counts from the end: the last
+Friday of a quarter is its 13th. Recurrences name a weekday and its ordinal: &quot;every third Monday of
+the quarter&quot; falls on the same day numbers (014, 105, 196, 287) every year.</p>
+<p>Libraries provide (reference: <code>labels</code>, <code>words</code>, <code>parse_words</code>, <code>nth_weekday_of_quarter</code>,
+<code>nth_weekday_of_year</code>, <code>next_quarterly</code> in <code>reference/emt_ref.py</code>):</p>
+<ul>
+<li><strong>Writing</strong> every form above with exactly the reference&#39;s wording (styles <code>day</code>, <code>quarter</code>, <code>season</code>,
+<code>year</code>, <code>week</code>, and the <code>display</code> line). English only in this version; other languages are a later
+addition through each platform&#39;s translation system and must not change the English forms.</li>
+<li><strong>Strict reading</strong> of exactly those forms (casing, spacing and the correct ordinal suffix required;
+&quot;Autumn&quot; accepted as well as &quot;Fall&quot;). Free-form natural language is out of scope.</li>
+<li><strong>Recurrences:</strong> the nth weekday of a quarter (n = 1…13, or −1…−13 counting from the end) and of a
+week-year (n = 1…52/53, or negative), and the next nth-weekday-of-the-quarter after an instant.</li>
+<li>Vector sections <code>words</code>, <code>words_bad</code>, <code>recur_quarter</code>, <code>recur_year</code>, <code>next_quarterly</code>.</li>
+</ul>
+<p>Pending (not yet decided): a compact written form for week and quarter (candidate <code>2026@W50-4</code>).</p>
 <h2 id="4-interoperability-hazards-normative-guards">4. Interoperability hazards (normative guards)</h2>
 <p>A stamp has the shape of an e-mail address and of <code>user@host</code>. Implementations and documents must:</p>
 <ol>
