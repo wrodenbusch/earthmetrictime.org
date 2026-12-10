@@ -415,8 +415,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0.3rem 0
   background: linear-gradient(to right, var(--lamp-night) var(--rise), var(--lamp) var(--rise), var(--lamp) var(--set), var(--lamp-night) var(--set));
   box-shadow: inset 0 0 0 1px var(--line);
 }
-.sun-dot { position: absolute; top: 50%; left: 62.5%; width: 1.05rem; height: 1.05rem; margin: -0.525rem 0 0 -0.525rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
-html:not(.js) .daybar, html:not(.js) #clocks .toy-controls, html:not(.js) #noon .seg-group, html:not(.js) #noon .noon-dial, html:not(.js) #cals .field { display: none; }
+.day-track { position: relative; margin: 0.5rem 0 0.2rem; }
+.day-track .daybar { margin: 0; position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.day-track input[type="range"] { position: relative; margin: 0; -webkit-appearance: none; appearance: none; background: transparent; height: 2rem; cursor: pointer; }
+.day-track input[type="range"]::-webkit-slider-runnable-track { background: transparent; height: 2rem; }
+.day-track input[type="range"]::-moz-range-track { background: transparent; }
+.day-track input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.35rem; height: 1.35rem; margin-top: 0.325rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--accent); }
+.day-track input[type="range"]::-moz-range-thumb { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+html:not(.js) #clocks .toy-controls, html:not(.js) #noon .seg-group, html:not(.js) #noon .noon-dial, html:not(.js) #cals .field { display: none; }
 table.clocks, table.towns, table.cal-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.35; }
 .clocks th, .clocks td, .towns th, .towns td, .cal-table th, .cal-table td { text-align: left; font-weight: 400; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--hair); vertical-align: baseline; }
 .clocks thead th, .towns thead th, .cal-table thead th { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--line); }
@@ -424,14 +430,15 @@ table.clocks, table.towns, table.cal-table { width: 100%; border-collapse: colla
 .clocks .v { font-family: var(--mono); font-size: 1.12rem; white-space: nowrap; }
 .clocks .v code, .towns .v, .cal-table code { background: none; padding: 0; font-size: 1em; }
 .clocks .n { color: var(--muted); font-size: 0.92rem; }
+.clocks tr[data-clock="seasonal"] .v { font-family: var(--serif); font-size: 1.08rem; white-space: normal; }
 .clocks tr.ours th, .clocks tr.ours .v, .cal-table tr.ours th { color: var(--accent); }
 @media (max-width: 40rem) {
   table.clocks, .clocks tbody, .clocks tr, .clocks th, .clocks td { display: block; }
   .clocks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .clocks tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--hair); }
+  .clocks tr { padding: 0.6rem 0; border-bottom: 1px solid var(--hair); }
   .clocks th, .clocks td { border: 0; padding: 0; }
-  .clocks td.v { grid-column: 2; grid-row: 1; text-align: right; }
-  .clocks td.n { grid-column: 1 / -1; }
+  .clocks tbody th small { display: inline; margin-left: 0.4rem; }
+  .clocks td.v { margin: 0.15rem 0 0.05rem; }
 }
 
 /* the body: rail + scenes */
@@ -489,6 +496,7 @@ table.clocks, table.towns, table.cal-table { width: 100%; border-collapse: colla
 .disc .sea { fill: var(--sea); }
 .disc .land { fill: var(--land); opacity: 0.9; }
 .disc .rim { fill: none; stroke: var(--ink); stroke-width: 0.8; }
+.disc .night { fill: var(--night); pointer-events: none; }
 .disc .town { fill: var(--gold); stroke: var(--paper); stroke-width: 0.8; }
 .disc .sunhand line { stroke: var(--accent); stroke-width: 1.2; }
 .disc .sunhand .sun { fill: var(--accent); stroke: var(--paper); stroke-width: 1.4; }
@@ -506,7 +514,17 @@ html:not(.js) .towns .v { display: none; }
 .cal-table .say { font-size: 0.95rem; }
 .cal-table .say.off { color: var(--muted); font-style: italic; }
 #cal-ribbons:not(.live) .rib, #cal-ribbons:not(.live) .rib-h { display: none; }
-.ribbon { display: block; width: 100%; height: 1.15rem; overflow: visible; }
+@media (min-width: 44rem) {
+  #cal-ribbons.live thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #cal-ribbons.live, #cal-ribbons.live tbody { display: block; }
+  #cal-ribbons.live tr { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 13.5rem; gap: 0.1rem 1.2rem; align-items: start; padding: 0.7rem 0; border-bottom: 1px solid var(--hair); }
+  #cal-ribbons.live th, #cal-ribbons.live td { border: 0; padding: 0; width: auto; min-width: 0; }
+  #cal-ribbons.live th { grid-row: 1 / span 2; }
+  #cal-ribbons.live .rib { grid-column: 2; grid-row: 1; padding-top: 0.2rem; }
+  #cal-ribbons.live .shape { grid-column: 2; grid-row: 2; font-size: 0.86rem; }
+  #cal-ribbons.live .say { grid-column: 3; grid-row: 1 / span 2; }
+}
+.ribbon { display: block; width: 100%; height: 1.4rem; overflow: visible; }
 .ribbon .seg.m { fill: var(--ink); opacity: 0.55; }
 .ribbon .seg.m.alt { opacity: 0.28; }
 .ribbon .seg.x { fill: var(--gold); }
@@ -543,7 +561,6 @@ html:not(.js) .towns .v { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .week-strip li { transition: opacity 0.5s, transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1), border-color 0.3s; }
   .week-strip:not(.before) .fri { transform: translateY(-0.5rem) rotate(-4deg); }
-  .sun-dot { transition: left 0.12s linear; }
   .tl-rail a { transition: color 0.2s, border-color 0.2s; }
 }
 @media (max-width: 30rem) {

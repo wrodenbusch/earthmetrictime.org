@@ -61,7 +61,7 @@ document.documentElement.classList.add('js');
       beijing: { name: 'Beijing', lat: 39.9, lon: 116.4, zone: 'Asia/Shanghai' },
       chicago: { name: 'Chicago', lat: 41.88, lon: -87.63, zone: 'America/Chicago' },
     };
-    const place = $('#clk-place'), slider = $('#clk-time'), out = $('#clk-time-out'), bar = $('#clk-bar'), sunEl = $('#clk-sun');
+    const place = $('#clk-place'), slider = $('#clk-time'), out = $('#clk-time-out'), bar = $('#clk-bar');
     const seasonBtns = $$('[data-season]', root);
     let season = 'today';
     const dayFor = () => {
@@ -94,7 +94,6 @@ document.documentElement.classList.add('js');
         bar.style.setProperty('--set', b + '%');
         $('#clk-daylen').textContent = `${Math.floor(sun.dayLength)} h ${Math.round((sun.dayLength % 1) * 60)} min of daylight`;
       }
-      sunEl.style.left = (lmt / 24 * 100).toFixed(2) + '%';
     }
     place.addEventListener('change', draw);
     slider.addEventListener('input', draw);
@@ -123,20 +122,24 @@ document.documentElement.classList.add('js');
   const root = $('#noon');
   if (root) {
     const svg = $('#noon-disc'), slider = $('#noon-time'), out = $('#noon-time-out');
-    const towns = $$('[data-lon]', root).map((tr) => ({ tr, lon: Number(tr.dataset.lon), zone: Number(tr.dataset.zone), name: tr.querySelector('th').textContent }));
+    const towns = $$('[data-lon]', root).map((tr) => ({ tr, lon: Number(tr.dataset.lon), zone: Number(tr.dataset.zone), name: tr.querySelector('th').textContent, gloss: tr.querySelector('.g').textContent }));
     const modeBtns = $$('[data-mode]', root);
     let mode = 'sun';
     const R = 100, K = R / EARTH_R;
     svg.setAttribute('viewBox', '-118 -118 236 236');
     svgEl('circle', { r: R, class: 'sea' }, svg);
     svgEl('path', { d: LAND, class: 'land', transform: `scale(${K})` }, svg);
+    // Night: the half of the Earth turned away from the Sun (drawn as at an equinox).
+    const night = svgEl('path', { d: `M ${-R} 0 A ${R} ${R} 0 0 0 ${R} 0 Z`, class: 'night' }, svg);
     svgEl('circle', { r: R, class: 'rim' }, svg);
     // Longitude λ sits at the dial angle where the mean Sun is at noon there (180° at the top).
     const ang = (lon) => (((180 - lon) % 360) + 360) % 360;
     const pt = (r, deg) => [r * Math.sin(deg * Math.PI / 180), -r * Math.cos(deg * Math.PI / 180)];
     const dots = towns.filter((t) => t.tr.dataset.dot !== 'no').map((t) => {
       const [x, y] = pt(R * 0.62, ang(t.lon));
-      return svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6, class: 'town' }, svg);
+      const c = svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6, class: 'town' }, svg);
+      svgEl('title', {}, c).textContent = t.name;
+      return c;
     });
     const hand = svgEl('g', { class: 'sunhand' }, svg);
     svgEl('line', { x1: 0, y1: 0, x2: 0, y2: -R - 4 }, hand);
@@ -146,15 +149,16 @@ document.documentElement.classList.add('js');
     function draw() {
       const f = Number(slider.value) / 1440; // fraction of the UTC day
       hand.setAttribute('transform', `rotate(${(f * 360).toFixed(2)})`);
+      night.setAttribute('transform', `rotate(${(f * 360).toFixed(2)})`);
       const utcMin = f * 1440;
       out.textContent = `${clock24(utcMin)} at Greenwich`;
       const stamp = '.' + String(Math.floor(f * 1000)).padStart(3, '0');
       slider.setAttribute('aria-valuetext', `${clock24(utcMin)} at Greenwich, ${emt.spoken(stamp.slice(1))}`);
       for (const t of towns) {
         const v = t.tr.querySelector('.v'), g = t.tr.querySelector('.g');
-        if (mode === 'sun') { v.textContent = clock24(utcMin + t.lon * 4); g.textContent = 'noon when the Sun is due south'; }
+        if (mode === 'sun') { v.textContent = clock24(utcMin + t.lon * 4); g.textContent = t.gloss; }
         else if (mode === 'zone') { v.textContent = clock24(utcMin + t.zone); g.textContent = sunGap(t.lon, t.zone); }
-        else { v.textContent = stamp; g.textContent = 'the same number everywhere'; }
+        else { v.textContent = stamp; g.textContent = t.gloss; }
       }
     }
     for (const b of modeBtns) b.addEventListener('click', () => {

@@ -2,7 +2,7 @@
 //   npm run serve   (in another shell)   then   node tools/shots.mjs [filter]
 import { chromium } from 'playwright';
 const BASE = process.env.BASE || 'http://127.0.0.1:8377';
-const PAGES = { home: '/', convert: '/convert/', day: '/your-day/', calendar: '/calendar/', read: '/read/', get: '/get/', objections: '/objections/', study: '/study/', how: '/how-it-works/', spec: '/spec/' };
+const PAGES = { home: '/', convert: '/convert/', day: '/your-day/', calendar: '/calendar/', read: '/read/', get: '/get/', objections: '/objections/', study: '/study/', how: '/how-it-works/', spec: '/spec/', time: '/time/' };
 const SIZES = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } };
 const filter = process.argv[2];
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
