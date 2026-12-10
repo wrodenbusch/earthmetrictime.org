@@ -1,5 +1,5 @@
 {
- "commit": "1558af4",
+ "commit": "3fbda31",
  "items": [
   {
    "group": "libs",
@@ -14,6 +14,20 @@
    "name": "Go",
    "status": "tested",
    "line": "Everything below was run on Linux x86-64 in the official `golang:1.23` Docker image (go 1.23.12). Nothing has been run on any other Go version, operating system or architecture."
+  },
+  {
+   "group": "libs",
+   "path": "libs/js",
+   "name": "JavaScript and TypeScript",
+   "status": "tested",
+   "line": "Everything below was run on the build machine (Linux x86-64) on 2026-12-10 against specification draft 5. Nothing here is published; nothing was uploaded to npm."
+  },
+  {
+   "group": "libs",
+   "path": "libs/python",
+   "name": "Python",
+   "status": "tested",
+   "line": "Everything below was run on the build machine (Linux x86-64) on 2026-12-10 against specification draft 5. Nothing here is published; nothing was uploaded to PyPI."
   },
   {
    "group": "libs",
