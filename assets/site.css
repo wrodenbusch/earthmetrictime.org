@@ -343,6 +343,9 @@ figcaption { font-size: 0.94rem; color: var(--muted); margin-top: 0.6rem; line-h
 .get-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1.5rem; padding: 1.05rem 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
 .get-list h3 { font-size: 1.3rem; font-weight: 400; }
 .get-list p { grid-column: 1; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+.get-group { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 2.6rem 0 0.7rem; }
+.get-list p a { white-space: nowrap; }
+.get-list p strong { font-weight: 500; color: var(--ink); }
 .status { font-size: 0.74rem; letter-spacing: 0.13em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 0.18rem 0.7rem; color: var(--muted); white-space: nowrap; }
 .status.ready { color: var(--ink); border-color: var(--ink); }
 

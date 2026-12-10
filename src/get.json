@@ -1,0 +1,40 @@
+{
+ "commit": "1558af4",
+ "items": [
+  {
+   "group": "libs",
+   "path": "libs/cpp",
+   "name": "C++",
+   "status": "tested",
+   "line": "Everything below was run on Linux x86-64 with g++ 13.3.0 (libstdc++) and CMake 3.28.3. No other compiler, standard library or platform has been tried."
+  },
+  {
+   "group": "libs",
+   "path": "libs/go",
+   "name": "Go",
+   "status": "tested",
+   "line": "Everything below was run on Linux x86-64 in the official `golang:1.23` Docker image (go 1.23.12). Nothing has been run on any other Go version, operating system or architecture."
+  },
+  {
+   "group": "libs",
+   "path": "libs/rust",
+   "name": "Rust",
+   "status": "tested",
+   "line": "Everything below was run on Linux x86-64 in a container built from the official `rust:1` Docker image (rustc 1.100.1) with `clippy`, `rustfmt` and the `thumbv7em-none-eabihf` target added. Dependency versions resolved in `Cargo.lock`: serde 1.0.230, chrono 0.4.45, time 0.3.55, jiff 1.1.1."
+  },
+  {
+   "group": "libs",
+   "path": "libs/swift",
+   "name": "Swift",
+   "status": "tested",
+   "line": "**Built and tested on Linux only.** Never built with Xcode or run on any Apple platform."
+  },
+  {
+   "group": "apps",
+   "path": "apps/apple",
+   "name": "iPhone, iPad, Apple Watch and Mac",
+   "status": "untested",
+   "line": "**Nothing in this directory has ever been compiled, linked, launched or seen on a screen.** It was written on a Linux machine with no Xcode and no Apple SDK. Treat every file as a careful first draft."
+  }
+ ]
+}

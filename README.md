@@ -9,9 +9,15 @@ because Pages runs nothing.
     npm install        # once: Markdown renderer and test browser driver (build-time only)
     node build.mjs     # the one command: renders everything into the repository root
 
-Then commit the result. `node build.mjs --sync` first refreshes `src/spec.md` and `assets/charts/`
-from a checkout of the code repository at `../metric-time` (follow it with
-`python3 tools/shrink-charts.py`).
+Then commit the result.
+
+    node build.mjs --sync   # refresh from the code repository at ../metric-time, then build
+
+`--sync` copies `SPEC.md` to `src/spec.md`, the study charts to `assets/charts/` (follow with
+`python3 tools/shrink-charts.py` if they changed), and rebuilds `src/get.json` — the list behind the
+"get it" page — from every `STATUS.md` under `libs/`, `apps/` and `os/`. An entry is "untested" when
+its `STATUS.md` is headed UNTESTED, otherwise "tested", with that file's first paragraph as its
+description. To word an entry by hand, edit `src/get.json` and add `"pinned": true`.
 
 ## Layout
 

@@ -14,6 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 import * as emt from './assets/emt.js';
+import { refreshGet } from './tools/refresh-get.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://earthmetrictime.com';
@@ -28,7 +29,8 @@ if (process.argv.includes('--sync')) {
   copyFileSync(join(CODE, 'SPEC.md'), join(ROOT, 'src/spec.md'));
   const charts = join(CODE, 'research/day-start/charts');
   for (const f of readdirSync(charts)) if (f.endsWith('.png')) copyFileSync(join(charts, f), join(ROOT, 'assets/charts', f));
-  console.log('synced src/spec.md and assets/charts/ from the code repository');
+  const got = refreshGet(CODE);
+  console.log(`synced src/spec.md, assets/charts/ and src/get.json (${got.length} entries) from the code repository`);
 }
 
 const TOOLS = [
@@ -271,8 +273,34 @@ ${body}
 `;
 }
 
+// ---------- the "get it" lists, from src/get.json (see tools/refresh-get.mjs) ----------
+
+const GET = existsSync(join(ROOT, 'src/get.json')) ? JSON.parse(read('src/get.json')) : { items: [] };
+const inlineMd = makeMarked();
+function getList(group, emptyName, emptyText) {
+  const items = GET.items.filter((i) => i.group === group);
+  if (!items.length) {
+    return `<ul class="get-list"><li><h3><a href="${REPO}/tree/main/${group}">${emptyName}</a></h3><span class="status">In progress</span><p>${emptyText} Nothing has landed in <code>${group}/</code> yet.</p></li></ul>`;
+  }
+  return `<ul class="get-list">` + items.map((i) =>
+    `<li><h3><a href="${REPO}/tree/main/${esc(i.path)}">${esc(i.name)}</a></h3>` +
+    `<span class="status${i.status === 'tested' ? ' ready' : ''}">${i.status === 'tested' ? 'Tested' : 'Untested'}</span>` +
+    `<p>${decorateStamps(inlineMd.parseInline(i.line))} <a href="${REPO}/blob/main/${esc(i.path)}/STATUS.md">Full status</a>.</p></li>`).join('') + `</ul>`;
+}
+const getCounts = (() => {
+  const n = GET.items.length, t = GET.items.filter((i) => i.status === 'tested').length;
+  if (!n) return 'Nothing has landed yet.';
+  return `${n} ${n === 1 ? 'part has' : 'parts have'} landed so far: ${t} tested by ${t === 1 ? 'its author' : 'their authors'} on at least one platform, ${n - t} written but never run.` +
+    (GET.commit ? ` This list was taken from commit <code>${esc(GET.commit)}</code> of the code repository.` : '');
+})();
+
 const out = new Map(); // path -> contents
-const fill = (html) => html.replaceAll('{{objections}}', OBJECTIONS_HREF).replaceAll('{{read-list}}', readList).replaceAll('{{repo}}', REPO);
+const fill = (html) => html
+  .replaceAll('{{get-libs}}', () => getList('libs', 'Libraries', 'One per language, each converting to and from the platform’s own date types.'))
+  .replaceAll('{{get-apps}}', () => getList('apps', 'Apps', 'Phone, watch and widget clocks.'))
+  .replaceAll('{{get-os}}', () => getList('os', 'Operating-system tools', 'Command-line tools and hooks for showing EMT beside the ordinary time.'))
+  .replaceAll('{{get-counts}}', getCounts)
+  .replaceAll('{{objections}}', OBJECTIONS_HREF).replaceAll('{{read-list}}', readList).replaceAll('{{repo}}', REPO);
 
 for (const t of TOOLS) {
   out.set(t.slug ? `${t.slug}/index.html` : 'index.html', layout({ ...t, navSlug: t.slug, body: fill(read(`src/pages/${t.file}`)) }));
