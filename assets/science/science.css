@@ -116,3 +116,6 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-of
 /* Without JavaScript, a toy shows its words only: no empty figures or dead controls. */
 .toy:not([data-ready]) :is(svg:empty, canvas, .controls, .readouts, .row, .places, .steps, .ana-grid, .needs-js),
 .toy .say:empty { display: none; }
+#sidereal { max-width: 30rem; margin: 0 auto; }
+.bone-fill { fill: #f3ead7; }
+.indigo-fill { fill: #1b2440; }

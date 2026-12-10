@@ -22,13 +22,13 @@ const fmtMS = (min) => {      // minutes -> "12 min 34 s"
     // between the two days can be seen. The solar day stays 24 h; the drawn year is 365.24/15 days
     // and the drawn turn against the stars is 24 h × Y/(Y+1). The real figures are in the text.
     const EXAG = 15, YEAR_D = 365.2422 / EXAG, SID_D = 86400 * YEAR_D / (YEAR_D + 1);
-    fig.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    fig.setAttribute('viewBox', `30 22 330 256`);
     const orbit = el('circle', { cx, cy, r: R, class: 'hair-ink', 'stroke-dasharray': '2 4' });
     const sun = el('circle', { cx, cy, r: 16, class: 'amber-fill' });
     const earthG = el('g', {});
     const ghost = el('circle', { r, class: 'hair-ink' });
-    const earth = el('circle', { r, class: 'paper-fill ink', 'stroke-width': 1.2 });
-    const night = el('path', { class: 'muted-fill', opacity: 0.35 });
+    const earth = el('circle', { r, class: 'bone-fill ink', 'stroke-width': 1.2 });
+    const night = el('path', { class: 'indigo-fill', opacity: 0.8 });
     const stick = el('line', { class: 'accent-ink', 'stroke-width': 2.5, 'stroke-linecap': 'round' });
     const tip = el('circle', { r: 4, class: 'accent-fill' });
     const toSun = el('line', { class: 'amber-ink', 'stroke-dasharray': '3 3', 'stroke-width': 1 });
@@ -55,7 +55,7 @@ const fmtMS = (min) => {      // minutes -> "12 min 34 s"
       const sunAng = Math.atan2(cy - ey, cx - ex);
       const p1 = [ex + r * Math.cos(sunAng + Math.PI / 2), ey + r * Math.sin(sunAng + Math.PI / 2)];
       const p2 = [ex + r * Math.cos(sunAng - Math.PI / 2), ey + r * Math.sin(sunAng - Math.PI / 2)];
-      night.setAttribute('d', `M${p1[0]} ${p1[1]} A ${r} ${r} 0 0 0 ${p2[0]} ${p2[1]} Z`);
+      night.setAttribute('d', `M${p1[0]} ${p1[1]} A ${r} ${r} 0 0 1 ${p2[0]} ${p2[1]} Z`);
       toSun.setAttribute('x1', ex); toSun.setAttribute('y1', ey); toSun.setAttribute('x2', cx); toSun.setAttribute('y2', cy);
       // the star direction is fixed: the direction the stick pointed at the start (straight left)
       toStar.setAttribute('x1', ex); toStar.setAttribute('y1', ey); toStar.setAttribute('x2', ex - 70); toStar.setAttribute('y2', ey);
@@ -155,11 +155,11 @@ let setNoonDay = () => {};
   if (slider && strip) {
     strip.closest('.toy').dataset.ready = '';
     let eot = sunAt(doyNow()).eot, doy = doyNow(), zone = null;
-    const W = 600, H = 70, X = (lon) => 10 + (lon + 180) / 360 * (W - 20);
+    const W = Math.max(300, Math.round(strip.getBoundingClientRect().width || 600)), H = 70, X = (lon) => 30 + (lon + 180) / 360 * (W - 60);
     strip.setAttribute('viewBox', `0 0 ${W} ${H}`);
     for (let lon = -180; lon <= 180; lon += 15) {
       strip.append(el('line', { x1: X(lon), x2: X(lon), y1: 24, y2: lon % 45 ? 36 : 42, class: 'hair-ink' }));
-      if (lon % 90 === 0) strip.append(el('text', { x: X(lon), y: 58, 'text-anchor': 'middle' }, lon === 0 ? '0°' : `${Math.abs(lon)}° ${lon < 0 ? 'W' : 'E'}`));
+      if (lon % (W < 480 ? 180 : 90) === 0 || (W < 480 && lon === 0)) strip.append(el('text', { x: X(lon), y: 58, 'text-anchor': 'middle' }, lon === 0 ? '0°' : `${Math.abs(lon)}° ${lon < 0 ? 'W' : 'E'}`));
     }
     strip.append(el('line', { x1: X(-180), x2: X(180), y1: 30, y2: 30, class: 'ink' }));
     const m = el('g', {});
