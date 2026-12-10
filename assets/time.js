@@ -1,8 +1,8 @@
-// The timeline page: the era rail, and four small toys. Everything here is an enhancement — the page
+// The timeline page: the era rail and three small toys. Everything here is an enhancement — the page
 // reads in full without it, with example values already in the tables.
-import { emt, onTick, tzOffsetMin } from './common.js';
+import { emt, onTick } from './common.js';
 import { LAND, EARTH_R } from './earth.js';
-import { declination, readings, sunTimes, sunGap, clock24, calendars, unixDay } from './time-calc.js';
+import { sunGap, clock24, calendars, unixDay } from './time-calc.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -45,75 +45,6 @@ document.documentElement.classList.add('js');
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
     addEventListener('resize', paint);
     paint();
-  }
-}
-
-// ---------- toy 1: one moment, ten clocks ----------
-{
-  const root = $('#clocks');
-  if (root) {
-    const PLACES = {
-      rome: { name: 'Rome', lat: 41.9, lon: 12.5, zone: 'Europe/Rome' },
-      luxor: { name: 'Luxor (old Thebes)', lat: 25.7, lon: 32.65, zone: 'Africa/Cairo' },
-      istanbul: { name: 'Istanbul', lat: 41.01, lon: 28.98, zone: 'Europe/Istanbul' },
-      paris: { name: 'Paris', lat: 48.86, lon: 2.35, zone: 'Europe/Paris' },
-      addis: { name: 'Addis Ababa', lat: 9.03, lon: 38.74, zone: 'Africa/Addis_Ababa' },
-      beijing: { name: 'Beijing', lat: 39.9, lon: 116.4, zone: 'Asia/Shanghai' },
-      chicago: { name: 'Chicago', lat: 41.88, lon: -87.63, zone: 'America/Chicago' },
-    };
-    const place = $('#clk-place'), slider = $('#clk-time'), out = $('#clk-time-out'), bar = $('#clk-bar');
-    const seasonBtns = $$('[data-season]', root);
-    let season = 'today';
-    const dayFor = () => {
-      const y = new Date().getUTCFullYear();
-      return { today: Math.floor(Date.now() / 86400000), winter: unixDay(y, 12, 21), equinox: unixDay(y, 3, 20), summer: unixDay(y, 6, 21) }[season];
-    };
-    const fmtH = (h) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60 + 1e-6)).padStart(2, '0')}`;
-    function draw() {
-      const p = PLACES[place.value];
-      const ud = dayFor();
-      const decl = declination(ud);
-      const lmt = Number(slider.value) / 60;
-      const utcH = lmt - p.lon / 15;
-      const instant = new Date((ud * 86400 + utcH * 3600) * 1000);
-      const utcSec = ((instant.getTime() / 1000) % 86400 + 86400) % 86400;
-      const zoneMin = ((instant.getUTCHours() * 60 + instant.getUTCMinutes() + tzOffsetMin(p.zone, instant)) % 1440 + 1440) % 1440;
-      const r = readings({ lmt, utcSec, zoneMin, lat: p.lat, decl });
-      for (const [k, v] of Object.entries(r)) {
-        const row = root.querySelector(`[data-clock="${k}"]`);
-        if (!row) continue;
-        row.querySelector('.v').textContent = v.value;
-        row.querySelector('.n').textContent = v.note;
-      }
-      const sun = sunTimes(p.lat, decl);
-      out.textContent = `${fmtH(lmt)} sun time in ${p.name}`;
-      slider.setAttribute('aria-valuetext', `${fmtH(lmt)} sun time in ${p.name}${sun ? (lmt >= sun.rise && lmt < sun.set ? ', daylight' : ', dark') : ''}`);
-      if (sun) {
-        const a = (sun.rise / 24 * 100).toFixed(2), b = (sun.set / 24 * 100).toFixed(2);
-        bar.style.setProperty('--rise', a + '%');
-        bar.style.setProperty('--set', b + '%');
-        $('#clk-daylen').textContent = `${Math.floor(sun.dayLength)} h ${Math.round((sun.dayLength % 1) * 60)} min of daylight`;
-      }
-    }
-    place.addEventListener('change', draw);
-    slider.addEventListener('input', draw);
-    for (const b of seasonBtns) b.addEventListener('click', () => {
-      season = b.dataset.season;
-      seasonBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      draw();
-      announce(`${b.textContent}: ${$('#clk-daylen').textContent}`);
-    });
-    $('#clk-now').addEventListener('click', () => {
-      const p = PLACES[place.value];
-      const now = new Date();
-      const lmt = ((now.getUTCHours() + now.getUTCMinutes() / 60 + p.lon / 15) % 24 + 24) % 24;
-      slider.value = Math.floor(lmt * 60);
-      season = 'today';
-      seasonBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.season === 'today')));
-      draw();
-    });
-    root.classList.add('live');
-    draw();
   }
 }
 

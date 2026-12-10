@@ -31,7 +31,7 @@ def scenes():
     md = PROMPTS.read_text()
     style, end = quoted(md, '## Style block'), quoted(md, '## Exclusion line')
     out = {}
-    for m in re.finditer(r'^### (\w+) .*?\n(.*?)(?=^### |\Z)', md.split('## Scenes', 1)[1], re.S | re.M):
+    for m in re.finditer(r'^### (\w+) .*?\n(.*?)(?=^#{2,3} |\Z)', md.split('## Scenes', 1)[1], re.S | re.M):
         out[m.group(1)] = f'{style} {" ".join(m.group(2).split())} {end}'
     return out
 

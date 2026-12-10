@@ -101,16 +101,6 @@ await p.close();
 // Timeline: every toy answers the keyboard, and the page reads without JavaScript.
 p = await open('/time/');
 ok('timeline: sixteen scenes, each with a picture', await p.locator('.scene').count() === 16 && await p.locator('.scene .plate img[alt]').count() === 16);
-await p.locator('#clk-time').focus();
-const emt0 = await p.locator('[data-clock="emt"] .v').innerText();
-await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight');
-ok('timeline: the ten-clocks slider moves with the arrow keys', emt0 !== await p.locator('[data-clock="emt"] .v').innerText() && /sun time/.test(await p.locator('#clk-time').getAttribute('aria-valuetext')), emt0);
-await p.locator('[data-season="summer"]').press('Enter');
-const summer = await p.locator('[data-clock="seasonal"] .n').innerText();
-await p.locator('[data-season="winter"]').press('Enter');
-ok('timeline: seasons change the length of the old hours', summer !== await p.locator('[data-clock="seasonal"] .n').innerText() && await p.locator('[data-season="winter"]').getAttribute('aria-pressed') === 'true', summer);
-await p.locator('#clk-place').selectOption('beijing');
-ok('timeline: Beijing’s legal clock is shown', /^\d{1,2}:\d{2}$/.test(await p.locator('[data-clock="zone"] .v').innerText()));
 await p.locator('#noon-time').focus();
 const noon0 = await p.locator('#noon-time-out').innerText();
 await p.keyboard.press('ArrowLeft');
@@ -136,19 +126,52 @@ await p.close();
   const plain = await browser.newContext({ javaScriptEnabled: false });
   const q = await plain.newPage();
   await q.goto(BASE + '/time/', { waitUntil: 'load' });
-  ok('timeline without JavaScript: example readings, no dead controls', (await q.locator('[data-clock="emt"] .v').innerText()) === '.590' && await q.locator('#clk-time').isHidden() && await q.locator('#noon-disc').isHidden() && (await q.locator('[data-cal="julian"] .say').innerText()).includes('November') && await q.locator('#samoa-sleep').isHidden());
+  ok('timeline without JavaScript: readable tables, no dead controls', await q.locator('#noon-disc').isHidden() && (await q.locator('[data-cal="julian"] .say').innerText()).includes('November') && await q.locator('#samoa-sleep').isHidden());
+  await plain.close();
+}
+
+// Quirks: a deck that spins one card at a time, by kind, remembers what you have met.
+p = await open('/time/quirks/');
+const qTotal = await p.locator('.quirk').count();
+ok('quirks: one card showing, the rest put away', qTotal >= 30 && await p.locator('.quirk.on').count() === 1 && await p.locator('.quirk:visible').count() === 1, String(qTotal));
+const q0 = await p.locator('.quirk.on').getAttribute('id');
+ok('quirks: the address names the card', p.url().endsWith('#' + q0));
+await p.locator('#spin').focus();
+await p.keyboard.press('Enter');
+await p.waitForTimeout(1400);
+const q1 = await p.locator('.quirk.on').getAttribute('id');
+ok('quirks: spinning from the keyboard serves a different card', q1 !== q0 && /You have met 2 of/.test(await p.locator('#seen').innerText()), `${q0} ${q1}`);
+await p.locator('.chip[data-kind="machines"]').press('Enter');
+await p.waitForTimeout(1400);
+ok('quirks: choosing a kind keeps to that kind', await p.locator('.quirk.on').getAttribute('data-kind') === 'machines');
+for (let i = 0; i < 3; i++) { await p.locator('#spin').press('Enter'); await p.waitForTimeout(1300); }
+ok('quirks: …spin after spin', await p.locator('.quirk.on').getAttribute('data-kind') === 'machines');
+await p.locator('#next').focus();
+const qa = await p.locator('.quirk.on').getAttribute('id');
+await p.keyboard.press('ArrowRight');
+ok('quirks: arrow keys step through the kind', qa !== await p.locator('.quirk.on').getAttribute('id') && await p.locator('.quirk.on').getAttribute('data-kind') === 'machines');
+const eraHref = await p.locator('.quirk.on .q-era').getAttribute('href');
+ok('quirks: each card links to its place on the timeline', /^\/time\/#[a-z]+$/.test(eraHref), eraHref);
+await p.goto(BASE + '/time/quirks/#q-samoa', { waitUntil: 'networkidle' });
+ok('quirks: a shared link opens that card', await p.locator('.quirk.on').getAttribute('id') === 'q-samoa');
+await p.close();
+{
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  const q = await plain.newPage();
+  await q.goto(BASE + '/time/quirks/', { waitUntil: 'load' });
+  ok('quirks without JavaScript: every card is listed, no dead spinner', await q.locator('.quirk:visible').count() === qTotal && await q.locator('#spin').isHidden());
   await plain.close();
 }
 
 // Nothing anywhere is a mailto: link, even after scripts have run.
-for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/get/', '/read/', '/objections/', '/how-it-works/', '/spec/']) {
+for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/time/quirks/', '/get/', '/read/', '/objections/', '/how-it-works/', '/spec/']) {
   p = await open(path);
   ok(`${path} has no mailto links and one h1`, await p.locator('a[href^="mailto:"]').count() === 0 && await p.locator('h1').count() === 1);
   await p.close();
 }
 
 // No page scrolls sideways on a phone.
-const ALL_PAGES = ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/read/', '/get/', '/spec/', '/study/', '/why/', '/how-it-works/',
+const ALL_PAGES = ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/time/quirks/', '/read/', '/get/', '/spec/', '/study/', '/why/', '/how-it-works/',
   '/history/', '/objections/', '/faq/', '/oddities/', '/404.html'];
 for (const width of [360, 390]) {
   const phone = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'America/Chicago', locale: 'en-US' });
@@ -186,6 +209,10 @@ await p.goto(BASE + '/', { waitUntil: 'networkidle' });
 ok('reduced motion: no transition on the hand', await p.evaluate(() => getComputedStyle(document.querySelector('.dial .hand')).transitionDuration) === '0s');
 await p.goto(BASE + '/time/', { waitUntil: 'networkidle' });
 ok('reduced motion: Samoa’s Friday does not fly away', await p.evaluate(() => getComputedStyle(document.querySelector('.week-strip li')).transitionDuration) === '0s');
+await p.goto(BASE + '/time/quirks/', { waitUntil: 'networkidle' });
+const qBefore = await p.locator('.quirk.on').getAttribute('id');
+await p.locator('#spin').click();
+ok('reduced motion: the quirk dial does not spin, the card changes at once', await p.evaluate(() => getComputedStyle(document.querySelector('.spin-dial .hand')).transitionDuration) === '0s' && qBefore !== await p.locator('.quirk.on').getAttribute('id'));
 await calm.close();
 
 // Offline: once loaded, the clock still opens and ticks with the network gone.

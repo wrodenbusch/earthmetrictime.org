@@ -45,6 +45,8 @@ const TOOLS = [
     title: 'Calendar', desc: 'The Earth Metric Time year: four quarters of thirteen weeks, with a leap week in long years.' },
   { slug: 'time', nav: 'Timeline', file: 'time.html', script: 'time.js', preload: ['time-calc.js', 'earth.js'],
     title: 'Four thousand years of now', desc: 'An illustrated, interactive history of how the world tells time: star clocks, base sixty, the week, calendar reform, decimal time, railway time, time zones, leap seconds and one clock for the Earth.' },
+  { slug: 'time/quirks', nav: '', navSlug: 'time', file: 'quirks.html', script: 'quirks.js',
+    title: 'Quirks of time', desc: 'Spin for a true story about how the world has measured time: lost days, two noons, a thirty-day February, date-line islands and software that broke on one morning.' },
   { slug: 'read', nav: 'Read', file: 'read.html',
     title: 'Read', desc: 'The case for Earth Metric Time, its history, the objections to it, and true stories about the oddities of time.' },
   { slug: 'get', nav: 'Get it', file: 'get.html',
@@ -210,7 +212,7 @@ const readList = docs.length
 function layout({ slug, title, desc, body, script, preload = [], navSlug }) {
   const path = slug ? `/${slug}/` : '/';
   const fullTitle = slug ? `${title} — Earth Metric Time` : title;
-  const nav = TOOLS.map((t) => `<a href="${t.slug ? `/${t.slug}/` : '/'}"${t.slug === navSlug ? ' aria-current="page"' : ''}>${t.nav}</a>`).join('');
+  const nav = TOOLS.filter((t) => t.nav).map((t) => `<a href="${t.slug ? `/${t.slug}/` : '/'}"${t.slug === navSlug ? ' aria-current="page"' : ''}>${t.nav}</a>`).join('');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -261,11 +263,11 @@ ${body}
     </div>
     <nav aria-label="Tools">
       <h2>Use</h2>
-      <ul>${TOOLS.filter((t) => t.slug !== 'read' && t.slug !== 'time').map((t) => `<li><a href="${t.slug ? `/${t.slug}/` : '/'}">${t.nav}</a></li>`).join('')}<li><a href="/spec/">Specification</a></li></ul>
+      <ul>${TOOLS.filter((t) => t.nav && t.slug !== 'read' && t.slug !== 'time').map((t) => `<li><a href="${t.slug ? `/${t.slug}/` : '/'}">${t.nav}</a></li>`).join('')}<li><a href="/spec/">Specification</a></li></ul>
     </nav>
     <nav aria-label="Reading">
       <h2>Read</h2>
-      <ul><li><a href="/time/">Timeline: four thousand years of now</a></li>${docs.length ? docs.map((d) => `<li><a href="/${d.slug}/">${esc(d.title)}</a></li>`).join('') : '<li><a href="/read/">Being written</a></li>'}<li><a href="${REPO}">Source code</a></li></ul>
+      <ul><li><a href="/time/">Timeline: four thousand years of now</a></li><li><a href="/time/quirks/">Quirks of time</a></li>${docs.length ? docs.map((d) => `<li><a href="/${d.slug}/">${esc(d.title)}</a></li>`).join('') : '<li><a href="/read/">Being written</a></li>'}<li><a href="${REPO}">Source code</a></li></ul>
     </nav>
   </div>
 </footer>
@@ -332,7 +334,7 @@ const fill = (html) => html
   .replaceAll('{{objections}}', OBJECTIONS_HREF).replaceAll('{{read-list}}', readList).replaceAll('{{repo}}', REPO);
 
 for (const t of TOOLS) {
-  out.set(t.slug ? `${t.slug}/index.html` : 'index.html', layout({ ...t, navSlug: t.slug, body: fill(read(`src/pages/${t.file}`)) }));
+  out.set(t.slug ? `${t.slug}/index.html` : 'index.html', layout({ ...t, navSlug: t.navSlug ?? t.slug, body: fill(read(`src/pages/${t.file}`)) }));
 }
 out.set('404.html', layout({ slug: '404', title: 'Not found', desc: 'No page at this address.', body: fill(read('src/pages/404.html')) }));
 
@@ -355,6 +357,16 @@ docs.forEach((d, i) => {
     slug: 'spec', title: 'Specification', navSlug: 'get',
     desc: 'The Earth Metric Time specification: time scale, calendar, written forms, interoperability hazards and library conformance.',
     body: `<article class="prose">\n${spec}\n<nav class="pager" aria-label="More"><a class="prev" href="/get/"><small>Back</small>Get it</a><a class="next" href="${REPO}/blob/main/SPEC.md"><small>Source</small>SPEC.md in the repository</a></nav>\n</article>`,
+  }));
+}
+
+// A "try this" line that points into a section built elsewhere (/lab/, /science/) is kept only once
+// that page exists in this build, so the timeline never links to a page that is not there.
+for (const [p, html] of out) {
+  if (!p.endsWith('.html')) continue;
+  out.set(p, html.replace(/<p class="try"><a href="([^"#?]+)" data-optional>[\s\S]*?<\/p>\n?/g, (para, href) => {
+    const file = href.endsWith('/') ? `${href.slice(1)}index.html` : href.slice(1);
+    return out.has(file) || existsSync(join(ROOT, file)) ? para.replace(' data-optional', '') : '';
   }));
 }
 

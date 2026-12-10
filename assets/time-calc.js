@@ -1,67 +1,7 @@
 // Pure calculations behind the toys on /time/ (no DOM, so the build and tests can use them too).
-// Sun times are local MEAN solar time: the equation of time is ignored, which moves sunrise and
-// sunset by at most about a quarter of an hour. Good enough to show how the old clocks worked.
 
-const RAD = Math.PI / 180;
 const mod = (a, n) => ((a % n) + n) % n;
 const pad = (n, w = 2) => String(n).padStart(w, '0');
-
-/** Solar declination in degrees for a UTC day number (days since 1970-01-01). */
-export function declination(unixDay) {
-  const d = new Date(unixDay * 86400000);
-  const n = (unixDay * 86400000 - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000;
-  return -23.44 * Math.cos((2 * Math.PI / 365) * (n + 10));
-}
-
-/** Sunrise and sunset in hours of local mean time, or null for polar day/night. */
-export function sunTimes(lat, decl) {
-  const c = (Math.sin(-0.833 * RAD) - Math.sin(lat * RAD) * Math.sin(decl * RAD)) / (Math.cos(lat * RAD) * Math.cos(decl * RAD));
-  if (c <= -1 || c >= 1) return null;
-  const h = Math.acos(c) / RAD / 15;
-  return { rise: 12 - h, set: 12 + h, dayLength: 2 * h };
-}
-
-const ORD = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
-const hm = (hours) => { const m = Math.floor(mod(hours, 24) * 60 + 1e-6); return `${Math.floor(m / 60)}:${pad(m % 60)}`; };
-const mins = (hours) => Math.round(hours * 60);
-
-/**
- * Every reading of one instant at one place.
- *   lmt     hours of local mean (sun) time, 0–24
- *   utcSec  seconds since midnight UTC
- *   zoneMin minutes since local midnight on the place's legal clock
- */
-export function readings({ lmt, utcSec, zoneMin, lat, decl }) {
-  const sun = sunTimes(lat, decl);
-  const out = {};
-  if (sun) {
-    const isDay = lmt >= sun.rise && lmt < sun.set;
-    const dayHour = sun.dayLength / 12, nightHour = (24 - sun.dayLength) / 12;
-    if (isDay) {
-      const n = Math.floor((lmt - sun.rise) / dayHour) + 1;
-      out.seasonal = { value: `${ORD(n)} hour of the day`, note: `each daytime hour is ${mins(dayHour)} minutes long today` };
-    } else {
-      const n = Math.floor(mod(lmt - sun.set, 24) / nightHour) + 1;
-      out.seasonal = { value: `${ORD(n)} hour of the night`, note: `each night hour is ${mins(nightHour)} minutes long today` };
-    }
-    const since = mod(lmt - sun.set, 24);
-    out.italian = { value: `${Math.floor(since)}h ${pad(Math.floor((since % 1) * 60))}m`, note: 'since sunset; the twenty-fourth hour ends at dusk' };
-    const turca = since % 12;
-    out.turca = { value: hm(turca < 1 ? turca + 12 : turca), note: 'the clock is set to twelve at every sunset' };
-  }
-  const ke = Math.floor(lmt / 24 * 100);
-  out.ke = { value: `ke ${ke}`, note: 'of a hundred, counted from midnight' };
-  const dec = lmt / 24 * 10;
-  out.decimal = { value: `${Math.floor(dec)}h ${pad(Math.floor((dec % 1) * 100))}`, note: 'ten hours of a hundred minutes, from midnight' };
-  const zh = zoneMin / 60;
-  out.zone = { value: hm(zh), note: 'the legal clock there now' };
-  const dawn = mod(Math.floor(zh) - 6, 12) || 12;
-  out.dawn = { value: `${dawn}:${pad(mod(zoneMin, 60))}`, note: 'the same clock, counted from 6 a.m.' };
-  out.utc = { value: hm(utcSec / 3600), note: 'the reference clock at Greenwich' };
-  out.beat = { value: '@' + pad(Math.floor(mod(utcSec + 3600, 86400) / 86.4), 3), note: 'thousandths of the day, from midnight at Biel' };
-  out.emt = { value: '.' + pad(Math.floor(mod(utcSec, 86400) / 86.4), 3), note: 'thousandths of the day, from midnight at Greenwich' };
-  return out;
-}
 
 // ---------- the noon toy ----------
 
@@ -142,7 +82,7 @@ export function calendars(year) {
       },
     },
     {
-      id: 'world', name: 'World Calendar', since: 'at the United Nations, 1953–55', start: gStart, needsCommon: true,
+      id: 'world', name: 'World Calendar', since: 'at the United Nations, 1953–56', start: gStart, needsCommon: true,
       segments: [...Array(4).fill({ len: 91, kind: 'm' }), { len: 1, kind: 'x' }],
       read: (ud) => {
         if (!inYear(ud, gStart, gLen) || leap) return null;

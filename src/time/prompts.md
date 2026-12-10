@@ -146,3 +146,160 @@ land, on an indigo starry ground, lit from one side by a single amber lamp so th
 day and half in night. Around it floats an empty circular ring of thin gold thread, without numerals or
 hands, and a little more than half of the ring is filling with soft amber light, clockwise, like a
 glass filling. Tiny silhouettes of people of many lands stand on the globe's rim looking up.
+
+## Quirk cards
+
+Pictures for the quirk cards at `/time/quirks/`, same style block and exclusion line. Cards about a
+story the timeline already illustrates reuse that era's picture.
+
+### q_sweden — thirty days hath February
+An almanac page for one month, cut from bone paper with a blank engraved grid of squares, growing one
+extra square off its edge like a paper tab; beside it a bewildered king in a tricorne hat, in
+silhouette, counting on his fingers. Indigo night window behind, amber candle light.
+
+### q_invasion — the fleet that landed before it sailed
+A fleet of small paper sailing ships arriving at a chalk-cliffed shore in amber dawn light, while
+across the sea at a far harbour the same ships' wakes have not yet left the quay. The gold thread runs
+along the wakes in a loop.
+
+### q_riots — the riots that never were
+A crowd of silhouettes in eighteenth-century hats and coats under a large blank cloth banner; the
+banner is peeling away like paper to reveal a single landlord behind it, holding out an open hand for
+rent. Amber street lamps, indigo sky.
+
+### q_quills — two writers, one date
+Two goose quills falling side by side through an indigo sky toward two open blank calendars on a desk,
+the calendars' pages fanned so that one is ten leaves behind the other. A candle, a gold thread linking
+the two quills.
+
+### q_philippines — the Tuesday the Philippines skipped
+An engraved sea chart of the Pacific on bone paper: a dotted galleon route east toward the Americas
+fading away, a bright route west toward the Asian coast glowing amber, and one small blank day-card
+falling off the chart's edge into the indigo.
+
+### q_alaska — the same Friday twice
+A snowy northern harbour cut from indigo and bone paper with wooden houses and a ship at anchor; two
+identical small amber suns rise one after the other on the same gold thread above the hills.
+
+### q_diomede — tomorrow island
+Two small rocky islands facing each other across a narrow strait like two shadow puppets, sea of
+layered paper waves; over the left island a low sun, over the right the same sun a little further
+along its arc, a gold thread strung between the two.
+
+### q_kiribati — the country in two days
+A long string of small atolls across an indigo ocean, with a seam of amber light running through the
+middle of the string; a large gentle hand in silhouette lifts the seam and lays it round the outside of
+the atolls.
+
+### q_magellan — the day the sailors lost
+A battered ship's log book lying open beside a harbour master's ledger on a quay, both with blank
+pages, the two pages not lining up; behind them a paper globe wound once round with the gold thread,
+and a weathered ship in a sunlit harbour.
+
+### q_bristol — two minute hands
+The front of a classical stone exchange building cut from bone paper, with a large clock on its
+pediment bearing two minute hands, one dark and one gilt, a little apart on a blank engraved face.
+Market people in silhouette below, amber afternoon light.
+
+### q_kashgar — two clocks, one street
+One narrow street of mud-brick houses with two clock towers facing each other, their blank faces set
+two hours apart; between them a guide in silhouette holds up two fingers to one small crowd and four
+fingers to another. Amber evening light.
+
+### q_eucla — a time zone with a road sign
+An empty flat plain to the horizon at sunset, a single straight road, one lone roadhouse with an amber
+window and one blank road sign, each throwing a very long indigo shadow. A gold thread runs along the
+road.
+
+### q_pole — the South Pole keeps a far-away clock
+The meridians drawn as engraved lines converging on a small lit hut at the South Pole like the ribs of
+an umbrella, on a field of bone-white snow under an indigo sky; through the hut's window a round clock.
+The gold thread runs from the hut away over the horizon toward a distant city glow.
+
+### q_twentyfive — twenty-five o'clock
+A clock dial on a wall in a lantern-lit narrow alley at night, whose blank engraved divisions spill
+over its rim and continue down the wall like a staircase of extra segments; small bar fronts with
+amber noren curtains (no lettering), a late figure walking home.
+
+### q_nepal — a quarter of an hour from everyone
+A Himalayan summit cut from layered bone and indigo paper under stars; the gold thread drops straight
+from one star through the very peak. Below, a small clock face is turned a quarter-turn out of true
+against a row of upright clock faces.
+
+### q_mars — living on Mars time
+An engineer in silhouette at a night desk beside a small model of a wheeled rover, a wristwatch with a
+tiny red planet on its blank dial on her wrist; behind her a wall clock and a large red planet in the
+window, the two clocks' hands drifting apart. Oxblood for the planet.
+
+### q_twins — older on paper
+A small hospital window lit amber in a dark seaside town; inside, in silhouette, two cradles side by
+side under a large round wall clock whose blank-faced hour hand springs backward like a paper lever.
+The gold thread leads from the clock out of the window to the stars.
+
+### q_lebanon — two times for a week
+A small coastal city at dusk, its towers and buildings each split down the middle by a seam of light,
+the blank clock faces on the left halves an hour ahead of those on the right halves. Mountains behind,
+sea in front.
+
+### q_dark — the winter America went dark in the morning
+Children in silhouette with satchels and small lanterns walking to school along a lane under a starry
+indigo sky with no sign of dawn; a schoolhouse ahead with one blank clock face lit amber.
+
+### q_bus — seven time changes in thirty-five miles
+A small bus on a winding river road through hills, passing seven little church towers in a row, each
+with a blank clock face whose hands point to a different hour. Amber afternoon light, indigo river.
+
+### q_zune — the morning the music players froze
+A small music box with its lid open, its pinned cylinder turning and turning on a single note, beside
+a blank calendar page with one extra square at the end of its grid glowing amber. Indigo night room.
+
+### q_weekyear — the letter that logged everyone out
+A row of hanging blank calendar pages along the gold thread; one page has flipped over to a new year
+three leaves too early, and a flock of small paper birds perched on the thread has fallen silent and
+still.
+
+### q_excel — the leap day that never was
+An old ledger on a desk with a blank engraved grid of squares; one extra square that does not belong
+sits in the row, and every later square is stacked on top of it like bricks in a wall leaning slightly.
+
+### q_azure — the date that does not exist
+A hand in silhouette holding a quill over a blank bone-paper certificate with a wax seal; the ink from
+the quill curls back up into the air instead of forming a mark. Lamp light, indigo study.
+
+### q_gps — the week counter that rolls over
+A ring of small paper satellites with wing panels orbiting a paper globe in an indigo starry sky,
+passing a small engraved counter wheel from one to the next like a relay baton; the gold thread is
+their orbit.
+
+### q_genes — names that became dates
+A scholar's desk at night with a long blank page of handwritten-looking lines rendered as abstract
+strokes; a few of the strokes are lifting off the page and folding into tiny calendar leaves. Microscope
+in engraved line, amber lamp.
+
+### q_belville — the woman who sold the time
+A small woman in a long coat and little hat walking through London fog of translucent tissue paper, a
+pocket watch glowing in her raised hand like a lantern; clock towers of the city lean down gently to
+look at it. The gold thread is the watch chain.
+
+### q_willett — the waste of daylight
+A rider on horseback at sunrise passing along a street of terraced houses whose windows all have their
+blinds drawn, the sun already high and amber behind the chimneys; long indigo shadows.
+
+### q_eastman — thirteen months
+A factory office cut from paper with a large wall calendar of thirteen identical blank pages fanned
+out; through the window, the windows of other buildings each show a calendar of twelve pages.
+
+### q_fleming — the missed train
+A bearded man in a long coat alone on a night railway platform under a station clock with a blank
+face, holding a timetable sheet; the train's tail lights vanishing into the dark; behind him, faintly
+in the sky, a ring of twenty-four small blank discs around a paper globe.
+
+### q_astronomer — the date that changed at lunchtime
+An astronomer in silhouette at a large telescope inside an observatory dome at night; a narrow slit of
+the dome open to the stars; on a small slate by the telescope a blank date card. The gold thread
+runs from the slit to a noon sun drawn on the other side of the paper sky.
+
+### q_iceland — a year of weeks
+A turf-roofed farmhouse in endless midsummer light on a green hillside, amber sky; by the door a long
+wooden tally stick notched in even groups, with one extra notch freshly carved, a knife beside it.
+Verdigris on the turf.
