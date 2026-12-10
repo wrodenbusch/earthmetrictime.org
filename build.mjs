@@ -217,7 +217,16 @@ function layout({ slug, title, desc, body, script, preload = [], navSlug }) {
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${path}">
 <link rel="canonical" href="${SITE}${path}">
+<meta property="og:site_name" content="Earth Metric Time">
+<meta property="og:image" content="${SITE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dial showing .534: the Sun as a clock hand over the Earth seen from above the North Pole, beside the stamp for year 2026, day 346.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -291,10 +300,16 @@ docs.forEach((d, i) => {
 const pagePaths = [...out.keys()].filter((p) => p !== '404.html').map((p) => '/' + p.replace(/index\.html$/, ''));
 out.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   pagePaths.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n') + `\n</urlset>\n`);
+out.set('site.webmanifest', JSON.stringify({
+  name: 'Earth Metric Time', short_name: 'EMT', start_url: '/', display: 'standalone',
+  background_color: '#0d1017', theme_color: '#0d1017',
+  icons: [{ src: '/assets/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' },
+    { src: '/assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }],
+}, null, 1) + '\n');
 out.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
 const walk = (dir) => readdirSync(join(ROOT, dir)).flatMap((f) => statSync(join(ROOT, dir, f)).isDirectory() ? walk(`${dir}/${f}`) : [`${dir}/${f}`]);
-const assets = walk('assets').filter((f) => !/\/charts\/|LICENSE|\.txt$/.test(f)).map((f) => '/' + f);
+const assets = walk('assets').filter((f) => !/\/charts\/|LICENSE|\.txt$|og\.png$/.test(f)).map((f) => '/' + f);
 const hash = createHash('sha256');
 for (const [p, c] of out) hash.update(p).update(c);
 for (const a of walk('assets')) hash.update(a).update(readFileSync(join(ROOT, a)));
