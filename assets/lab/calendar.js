@@ -263,7 +263,10 @@ if (typeof document !== 'undefined') {
   }
 
   // ---------- drawing ----------
-  const W = 640, H = 360, L = 52, R = 14, T = 22, B = 40;
+  // Charts are drawn in CSS pixels: the viewBox follows the element's width, so text set at
+  // 12–13 px in calendar.css is that size on screen, on a phone or a desktop.
+  const L = 58, R = 16, T = 30, B = 42;
+  const widthOf = (svg) => Math.max(280, Math.round(svg.getBoundingClientRect().width) || 640);
   const fmtDays = (d) => {
     const a = Math.abs(d);
     return a < 10 ? a.toFixed(1) : Math.round(a).toLocaleString('en-US');
@@ -286,22 +289,24 @@ if (typeof document !== 'undefined') {
     }
     return out;
   }
-  // The line follows a moving average over the rule's own short cycle (4 years for leap days,
-  // about 6 for leap weeks), so it shows the drift and not the year-to-year swing.
-  function smooth(arr, w) {
+  // The trend is a moving average over the rule's own cycle (4 years for the Julian, 400 for
+  // the Gregorian and the ISO week-year, 900 for the Revised Julian…), never wider than a
+  // quarter of the span shown. Near the ends the window slides inside the data rather than
+  // shrinking, so the line carries no leftover saw-tooth at its edges.
+  function smooth(arr, cycle) {
+    const n = arr.length, w = Math.min(cycle, Math.max(4, Math.floor(n / 4)), n);
     if (w <= 1) return arr;
-    const out = new Float64Array(arr.length), h = Math.floor(w / 2);
-    const pre = new Float64Array(arr.length + 1);
-    for (let i = 0; i < arr.length; i++) pre[i + 1] = pre[i] + arr[i];
-    for (let i = 0; i < arr.length; i++) {
-      const a = Math.max(0, i - h), b = Math.min(arr.length, i - h + w);
-      out[i] = (pre[b] - pre[a]) / (b - a);
+    const out = new Float64Array(n), pre = new Float64Array(n + 1);
+    for (let i = 0; i < n; i++) pre[i + 1] = pre[i] + arr[i];
+    for (let i = 0; i < n; i++) {
+      const a0 = Math.min(Math.max(0, i - Math.floor(w / 2)), n - w);
+      out[i] = (pre[a0 + w] - pre[a0]) / w;
     }
     return out;
   }
   const lineOf = (cols, x, y, key = 'mid') => cols.map((c, j) => `${j ? 'L' : 'M'}${x(c.i).toFixed(1)} ${y(c[key]).toFixed(1)}`).join('');
   const bandOf = (cols, x, y) => lineOf(cols, x, y, 'hi') + cols.slice().reverse().map((c) => `L${x(c.i).toFixed(1)} ${y(c.lo).toFixed(1)}`).join('') + 'Z';
-  const windowFor = (r) => (r.week ? 6 : r.cycle === 1 ? 1 : 4);
+  const windowFor = (r) => Math.min(r.cycle || 1, 1000);
   const ahead = (v) => (v > 0.05 ? 'earlier' : v < -0.05 ? 'later' : null);
 
   function render() {
@@ -342,62 +347,84 @@ if (typeof document !== 'undefined') {
     history.replaceState(null, '', `?${p}`);
   }
 
+  let lastChart = null;
   function drawChart(drifts, rule, span) {
+    lastChart = [drifts, rule, span];
     const svg = $('chart');
     svg.replaceChildren();
+    const W = widthOf(svg), H = Math.round(Math.min(420, Math.max(280, W * 0.6)));
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const x = (i) => L + (i / span) * (W - L - R);
-    let lo = -3, hi = 3;
+    // The y-axis fits the chosen rule, swing included; other calendars may run off it.
+    let lo = -1, hi = 1;
     for (const v of drifts) { lo = Math.min(lo, -v); hi = Math.max(hi, -v); }
-    const padY = (hi - lo) * 0.06; lo -= padY; hi += padY;
+    const padY = (hi - lo) * 0.08; lo -= padY; hi += padY;
     const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
     const defs = svgEl('defs', {}, svg);
     const cp = svgEl('clipPath', { id: 'cal-clip' }, defs);
-    svgEl('rect', { x: L, y: T - 2, width: W - L - R, height: H - T - B + 4 }, cp);
-    const ys = niceStep(hi - lo, 6);
+    svgEl('rect', { x: L, y: T, width: W - L - R, height: H - T - B }, cp);
+    const ys = niceStep(hi - lo, Math.max(3, Math.round((H - T - B) / 55)));
     for (let v = Math.ceil(lo / ys) * ys; v <= hi; v += ys) {
       const zero = Math.abs(v) < ys / 1000;
       svgEl('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: zero ? 'zero' : 'grid' }, svg);
       const t = svgEl('text', { x: L - 8, y: y(v), class: 'ylab' }, svg);
       t.textContent = zero ? '0' : `${v > 0 ? '+' : '−'}${Math.abs(+v.toFixed(2)).toLocaleString('en-US')}`;
     }
-    const xs = niceStep(span, 5);
+    const xs = niceStep(span, Math.max(2, Math.floor((W - L - R) / 90)));
     for (let yr = Math.ceil(state.start / xs) * xs; yr <= state.start + span; yr += xs) {
       const i = yr - state.start;
       svgEl('line', { x1: x(i), x2: x(i), y1: H - B, y2: H - B + 5, class: 'tick' }, svg);
-      const t = svgEl('text', { x: x(i), y: H - B + 19, class: 'xlab' }, svg);
+      const t = svgEl('text', { x: x(i), y: H - B + 21, class: 'xlab' }, svg);
       t.textContent = yr <= 0 ? `${1 - yr} BC` : String(yr);
     }
-    const yt = svgEl('text', { x: L, y: T - 9, class: 'axis-name' }, svg);
-    yt.textContent = 'Equinox, days later (up) or earlier (down) by the calendar';
+    const yt = svgEl('text', { x: L - 8, y: T - 12, class: 'axis-name' }, svg);
+    yt.textContent = W < 480 ? 'Equinox: days later ↑ earlier ↓' : 'Equinox, days later (up) or earlier (down) by the calendar';
     const g = svgEl('g', { 'clip-path': 'url(#cal-clip)' }, svg);
-    const cmpEnds = {};
     // Compare like with like: leap-day rules against leap-day rules, leap weeks against leap
-    // weeks (plus the Gregorian), so a week calendar's saw-tooth does not drown a day calendar.
+    // weeks (plus the Gregorian), so a week calendar's swing does not drown a day calendar.
     const isWeek = !!rule.week;
+    const cmps = [];
     for (const key of PRESET_ORDER) {
       if (key === rule.key) continue;
       if (!!PRESETS[key].week !== isWeek && key !== 'gregorian') continue;
-      const d = drift(PRESETS[key].len, state.start, span);
-      cmpEnds[key] = d[span];
-      svgEl('path', { d: lineOf(columns(smooth(d, windowFor(PRESETS[key]))), x, y), class: `cmp cmp-${key}` }, g);
+      const cols = columns(smooth(drift(PRESETS[key].len, state.start, span), windowFor(PRESETS[key])));
+      cmps.push({ key, cols });
+      svgEl('path', { d: lineOf(cols, x, y), class: `cmp cmp-${key}` }, g);
     }
-    svgEl('path', { d: bandOf(columns(drifts), x, y), class: 'band' }, g);
-    svgEl('path', { d: lineOf(columns(smooth(drifts, windowFor(rule))), x, y), class: 'main', id: 'main-line' }, g);
+    const mainCols = columns(drifts);
+    svgEl('path', { d: bandOf(mainCols, x, y), class: 'band' }, g);
+    const trend = columns(smooth(drifts, windowFor(rule)));
+    svgEl('path', { d: lineOf(trend, x, y), class: 'main', id: 'main-line' }, g);
     const ey = y(-drifts[span]);
     svgEl('circle', { cx: x(span), cy: ey, r: 4.5, class: 'end', id: 'end-dot' }, svg);
-    const used = [ey];
-    for (const key of ['julian', 'gregorian', 'egyptian', 'revised', 'iso']) {
-      if (!(key in cmpEnds)) continue;
-      const ly = y(-cmpEnds[key]);
-      if (ly < T + 8 || ly > H - B - 6 || used.some((u) => Math.abs(u - ly) < 14)) continue;
-      used.push(ly);
-      const t = svgEl('text', { x: W - R - 4, y: ly - 6, class: 'cmp-label' }, svg);
-      t.textContent = PRESETS[key].name;
+    // Label each comparison line where it leaves the frame, or at its end if it never does.
+    const placed = [{ x: x(span), y: ey }];
+    const clash = (px, py) => placed.some((q) => Math.abs(q.y - py) < 15 && Math.abs(q.x - px) < 95);
+    for (const { key, cols } of cmps) {
+      const name = PRESETS[key].name.replace(' (EMT)', '');
+      const exit = cols.findIndex((c) => c.mid > hi || c.mid < lo);
+      let px, py, anchor, text = name;
+      if (exit >= 0) {
+        const up = cols[exit].mid > hi;
+        px = Math.min(W - R - 4, Math.max(L + 4, x(cols[exit].i)));
+        py = up ? T + 14 : H - B - 8;
+        anchor = px > W - R - 90 ? 'end' : px < L + 90 ? 'start' : 'middle';
+        text = `${up ? '↑' : '↓'} ${name}`;
+        let tries = 0;
+        while (clash(px, py) && tries++ < 3) py += up ? 15 : -15;
+      } else {
+        px = W - R - 4; py = y(cols[cols.length - 1].mid) - 7; anchor = 'end';
+        if (clash(px, py)) continue;
+      }
+      placed.push({ x: px, y: py });
+      const t = svgEl('text', { x: px, y: py, class: 'cmp-label', 'text-anchor': anchor }, svg);
+      t.textContent = text;
     }
     const dir = ahead(drifts[span]);
-    svg.setAttribute('aria-label', `Chart of the March equinox drifting against the calendar from ${yearLabel(state.start)} over ${span} years under ${rule.key === 'custom' ? 'your rule' : rule.name}. At the end it falls ${dir ? fmtDays(drifts[span]) + ' days ' + dir : 'on its starting date'}. Faint lines show the other calendars. The table below gives the same numbers.`);
+    svg.setAttribute('aria-label', `Chart of the March equinox drifting against the calendar from ${yearLabel(state.start)} over ${span} years under ${rule.key === 'custom' ? 'your rule' : rule.name}. At the end it falls ${dir ? fmtDays(drifts[span]) + ' days ' + dir : 'on its starting date'}. Faint lines show other calendars. The table below gives the same numbers.`);
   }
 
+  let lastWobble = null;
   function renderTable(drifts, span) {
     const body = $('drift-table');
     body.replaceChildren();
@@ -413,24 +440,26 @@ if (typeof document !== 'undefined') {
   }
 
   function renderWobble(rule) {
+    lastWobble = rule;
     const w = equinoxWindow(rule.len, rule.key === 'iso');
     $('wobble').textContent = `day ${String(w.lo).padStart(3, '0')} to ${String(w.hi).padStart(3, '0')}: ${w.spread + 1} different days`;
     $('wobble').dataset.spread = w.spread;
     $('wobble-rule').textContent = rule.key === 'custom' ? 'your rule' : rule.name;
     const svg = $('wobble-chart');
     svg.replaceChildren();
-    const WW = 640, HH = 150, l = 44, r = 12, t = 10, b = 26;
+    const WW = widthOf(svg), HH = 190, l = 46, r = 14, t = 12, b = 32;
+    svg.setAttribute('viewBox', `0 0 ${WW} ${HH}`);
     let lo = Math.min(w.lo, 75) - 1, hi = Math.max(w.hi, 81) + 1;
     const big = hi - lo > 40;
     const x = (i) => l + i / 400 * (WW - l - r);
     const y = (d) => t + (hi - d) / (hi - lo) * (HH - t - b);
-    const step = big ? niceStep(hi - lo, 5) : (hi - lo > 14 ? 2 : 1);
+    const step = big ? niceStep(hi - lo, 5) : (hi - lo > 8 ? 2 : 1);
     for (let d = Math.ceil((lo + 1) / step) * step; d < hi; d += step) {
       svgEl('line', { x1: l, x2: WW - r, y1: y(d), y2: y(d), class: 'grid' }, svg);
       const tx = svgEl('text', { x: l - 6, y: y(d), class: 'ylab' }, svg); tx.textContent = String(d).padStart(3, '0');
     }
-    for (const yr of [2000, 2100, 2200, 2300, 2400]) {
-      const tx = svgEl('text', { x: x(yr - 2000), y: HH - 7, class: 'xlab' }, svg); tx.textContent = yr;
+    for (const yr of WW < 420 ? [2000, 2200, 2400] : [2000, 2100, 2200, 2300, 2400]) {
+      const tx = svgEl('text', { x: x(yr - 2000), y: HH - 8, class: 'xlab', 'text-anchor': yr === 2000 ? 'start' : yr === 2400 ? 'end' : 'middle' }, svg); tx.textContent = yr;
     }
     let d = '';
     w.days.forEach((v, i) => { d += `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; });
@@ -464,6 +493,16 @@ if (typeof document !== 'undefined') {
       ? 'In these 25 years your calendar puts its leap years exactly where the Gregorian does.'
       : `In these 25 years ${rule.key === 'custom' ? 'your rule' : 'this calendar'} and the Gregorian disagree about ${diff} year${diff === 1 ? '' : 's'} (outlined).`;
   }
+
+  // Redraw the charts at their new size when the layout changes width.
+  let lastW = 0;
+  new ResizeObserver(() => {
+    const w = widthOf($('chart'));
+    if (w === lastW) return;
+    lastW = w;
+    if (lastChart) drawChart(...lastChart);
+    if (lastWobble) renderWobble(lastWobble);
+  }).observe($('chart'));
 
   syncInputs();
   render();

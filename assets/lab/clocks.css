@@ -8,7 +8,9 @@
 .clk-master .field { margin-bottom: 1rem; }
 .clk-master #place-err:empty { display: none; }
 
-.clk-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: start; }
+/* Cards flow down balanced columns, so cards of different heights leave no holes. */
+.clk-grid { columns: 3 20rem; column-gap: 1.2rem; }
+.clk-grid > .clk { break-inside: avoid; margin: 0 0 1.2rem; display: block; width: 100%; }
 .clk { border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 4px; padding: 1rem 1.1rem 0.9rem; min-width: 0; background: var(--paper); }
 .clk h3 { font-size: 1.22rem; font-weight: 500; margin: 0 0 0.6rem; }
 .clk .field { margin-bottom: 0.8rem; }
@@ -29,7 +31,6 @@
 .clk-seas, .clk-ital, .clk-bab { border-top-color: var(--gold); }
 .clk-shi { border-top-color: #5e9c8f; }
 .clk-jd { border-top-color: var(--muted); }
-@media (min-width: 44rem) { .clk-emt { grid-row: span 2; } }
 
 /* the small "where in its own day" bar */
 .mini { display: block; width: 100%; height: auto; margin: 0.4rem 0; overflow: visible; }

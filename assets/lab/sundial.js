@@ -54,7 +54,8 @@ const wrap720 = (m) => mod(m + 720, 1440) - 720;
 
 // ---------- the sky ----------
 const sky = $('sky'), dial = $('dial'), eotSvg = $('eot');
-const W = 720, HZ = 210, K = 190 / 90;
+const W = 720, HZ = 210;
+let TOP = 90, K = 190 / 90; // the altitude axis is scaled to the day's highest Sun (see scaleSky)
 const centreAz = () => (S.lat >= 0 ? 180 : 0);
 const skyX = (az) => 360 + mod(az - centreAz() + 180, 360) * 2 - 360; // 2 px per degree of azimuth
 const skyY = (alt) => HZ - alt * K;
@@ -75,7 +76,8 @@ const nightNote = svgEl('text', { x: W / 2, y: 268, class: 'sd-skynote' }, sky);
 
 function drawGrid() {
   gGrid.replaceChildren(); gLabels.replaceChildren();
-  for (const a of [30, 60]) {
+  const step = TOP <= 40 ? 10 : TOP <= 70 ? 15 : 30;
+  for (let a = step; a <= TOP; a += step) {
     svgEl('line', { x1: 0, x2: W, y1: skyY(a), y2: skyY(a), class: 'sd-alt' }, gGrid);
     svgEl('text', { x: 6, y: skyY(a) - 5, class: 'sd-altlab' }, gGrid).textContent = `${a}°`;
   }
@@ -96,6 +98,7 @@ function drawPath() {
   const key = `${S.key}|${S.lat}|${S.year}|${S.doy}`;
   if (key === pathKey) return;
   pathKey = key;
+  scaleSky();
   drawGrid();
   const start = dayStart(), off = offset();
   samples = [];
@@ -112,6 +115,15 @@ function drawPath() {
   }
   pathAbove.setAttribute('d', dA); pathBelow.setAttribute('d', dB); pathHit.setAttribute('d', dB);
   drawDial();
+}
+
+// Fit the altitude axis to the day: highest altitude plus a margin, never less than 30°.
+function scaleSky() {
+  const start = dayStart(), off = offset();
+  let max = -90;
+  for (let m = 0; m <= 1440; m += 10) max = Math.max(max, position(start + (m - off) * 60000, S.lat, S.place.lon).alt);
+  TOP = Math.min(90, Math.max(30, Math.ceil((max + 6) / 10) * 10));
+  K = 190 / TOP;
 }
 
 function drawAnalemma() {
