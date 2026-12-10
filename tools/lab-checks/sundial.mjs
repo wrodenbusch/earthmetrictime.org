@@ -2,6 +2,7 @@
 const minutesOf = (s) => { const m = /(\d{1,2}):(\d{2})/.exec(s); return m ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
 
 export default async function ({ open, ok }) {
+  await dst({ open, ok });
   // Solar noon in Chicago on 10 December 2026: the dial reads 12:00 while clocks read 11:43 (USNO: transit 11:43 CST).
   let p = await open('/lab/sundial/?place=chicago&date=2026-12-10&t=09:00');
   await p.locator('#go-noon').click();
@@ -39,4 +40,25 @@ export default async function ({ open, ok }) {
   await p.locator('#go-noon').click();
   ok('sundial: Madrid solar noon in July is after 14:00 on the clock', minutesOf(await p.locator('#r-clock').innerText()) > 840, await p.locator('#r-clock').innerText());
   await p.close();
+}
+
+// Daylight saving: Chicago, Sunday 8 March 2026 — 01:59 CST is followed by 03:00 CDT (08:00 UTC).
+export async function dst({ open, ok }) {
+  const read = async (q) => {
+    const p = await open(`/lab/sundial/?place=chicago&${q}`);
+    const r = { utc: await p.locator('#r-utc').innerText(), clock: await p.locator('#r-clock').innerText(),
+      hint: await p.locator('#dst-hint').isVisible() ? await p.locator('#dst-hint').innerText() : '' };
+    await p.close();
+    return r;
+  };
+  let r = await read('date=2026-03-08&t=01:59');
+  ok('sundial DST: 01:59 CST on 8 March 2026 is 07:59 UTC', r.utc === '07:59' && r.clock === '01:59 CST', `${r.utc} ${r.clock}`);
+  r = await read('date=2026-03-08&t=03:00');
+  ok('sundial DST: 03:00 CDT on 8 March 2026 is 08:00 UTC', r.utc === '08:00' && r.clock === '03:00 CDT', `${r.utc} ${r.clock}`);
+  r = await read('date=2026-03-08&t=02:30');
+  ok('sundial DST: the skipped 02:30 is read as 03:30 CDT, with a hint', r.utc === '08:30' && r.clock === '03:30 CDT' && /spring forward/.test(r.hint), `${r.utc} ${r.clock} ${r.hint}`);
+  r = await read('date=2026-11-01&t=01:30');
+  ok('sundial DST: the repeated 01:30 on 1 November is the first one (CDT, 06:30 UTC), with a hint', r.utc === '06:30' && r.clock === '01:30 CDT' && /twice/.test(r.hint), `${r.utc} ${r.clock} ${r.hint}`);
+  r = await read('date=2026-11-01&t=03:00');
+  ok('sundial DST: 03:00 CST on 1 November is 09:00 UTC', r.utc === '09:00' && r.clock === '03:00 CST', `${r.utc} ${r.clock}`);
 }

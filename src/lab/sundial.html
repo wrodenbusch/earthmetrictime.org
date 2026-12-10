@@ -41,7 +41,8 @@
 
       <div class="lab-control">
         <label for="time">Clock time <output id="time-out" for="time">11:43</output></label>
-        <input type="range" id="time" min="0" max="1439" step="1" value="703">
+        <input type="range" id="time" min="0" max="1439" step="1" value="703" aria-describedby="dst-hint">
+        <p class="hint" id="dst-hint" hidden></p>
       </div>
       <div class="lab-control">
         <label for="day">Day of the year <output id="day-out" for="day">10 December</output></label>

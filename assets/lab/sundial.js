@@ -35,10 +35,37 @@ const S = { key: 'chicago', place: PLACES.chicago, lat: 41.9, year: 2026, doy: 3
 // ---------- time arithmetic ----------
 const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const dayStart = () => Date.UTC(S.year, 0, S.doy);
-const offsetOn = (start) => tzOffsetMin(S.place.zone, new Date(start + 12 * 3600_000));
-const offset = () => offsetOn(dayStart());
-const instant = () => dayStart() + (S.clockMin - offset()) * 60000;
-function setInstant(ms) { S.clockMin = clamp((ms - dayStart()) / 60000 + offset(), 0, 1439.99); }
+const offsetOn = (start) => tzOffsetMin(S.place.zone, new Date(start + 12 * 3600_000)); // noon offset: analemma only
+
+// The zone on the chosen local day: the offset before and after a daylight-saving switch, and the
+// UTC instant of the switch (minutes after dayStart), found once per day by bisection. Offsets come
+// from the browser's zone rules at the actual instant, so both sides of a switch are right.
+let zoneDay = { key: '' };
+function zoneModel() {
+  const key = `${S.place.zone}|${S.year}|${S.doy}`;
+  if (zoneDay.key === key) return zoneDay;
+  const start = dayStart(), at = (min) => tzOffsetMin(S.place.zone, new Date(start + min * 60000));
+  const noon = at(720);
+  let a = -noon, b = 1440 - noon; // local midnight to local midnight, in UTC minutes after dayStart
+  const o0 = at(a), o1 = at(b);
+  if (o0 !== o1) { while (b - a > 0.5) { const m = (a + b) / 2; if (at(m) === o0) a = m; else b = m; } b = Math.round(b); }
+  zoneDay = { key, o0, o1, sw: o0 === o1 ? Infinity : b };
+  return zoneDay;
+}
+/** Wall-clock minutes on the chosen day -> { utc: minutes after dayStart, kind: 'ok' | 'skipped' | 'repeated' }. */
+function wallToUtc(wall) {
+  const { o0, o1, sw } = zoneModel();
+  const t0 = wall - o0, t1 = wall - o1, v0 = t0 < sw, v1 = t1 >= sw;
+  if (v0 && v1) return { utc: t0, kind: 'repeated' }; // the hour that happens twice: take the first
+  if (v0) return { utc: t0, kind: 'ok' };
+  if (v1) return { utc: t1, kind: 'ok' };
+  return { utc: t0, kind: 'skipped' }; // a clock time that never happens: read it on the old offset (02:30 → 03:30)
+}
+const utcToWall = (utcMin) => { const { o0, o1, sw } = zoneModel(); return utcMin + (utcMin < sw ? o0 : o1); };
+const offsetAt = (ms) => { const { o0, o1, sw } = zoneModel(); return (ms - dayStart()) / 60000 < sw ? o0 : o1; };
+const instant = () => dayStart() + wallToUtc(S.clockMin).utc * 60000;
+const atWall = (wall) => dayStart() + wallToUtc(wall).utc * 60000;
+function setInstant(ms) { S.clockMin = clamp(utcToWall((ms - dayStart()) / 60000), 0, 1439.99); }
 const dayLabel = (y, d) => new Date(Date.UTC(y, 0, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const zoneName = (ms) => {
   try {
@@ -100,11 +127,11 @@ function drawPath() {
   pathKey = key;
   scaleSky();
   drawGrid();
-  const start = dayStart(), off = offset();
   samples = [];
   let dA = '', dB = '', prev = null;
   for (let m = 0; m <= 1440; m += 2) {
-    const p = position(start + (m - off) * 60000, S.lat, S.place.lon);
+    if (wallToUtc(m).kind === 'skipped') continue; // clock times that never happen today
+    const p = position(atWall(m), S.lat, S.place.lon);
     const x = skyX(p.az), y = skyY(p.alt);
     samples.push({ m, x, y, alt: p.alt });
     const jump = !prev || Math.abs(x - prev.x) > 300;
@@ -119,9 +146,8 @@ function drawPath() {
 
 // Fit the altitude axis to the day: highest altitude plus a margin, never less than 30°.
 function scaleSky() {
-  const start = dayStart(), off = offset();
   let max = -90;
-  for (let m = 0; m <= 1440; m += 10) max = Math.max(max, position(start + (m - off) * 60000, S.lat, S.place.lon).alt);
+  for (let m = 0; m <= 1440; m += 10) max = Math.max(max, position(atWall(m), S.lat, S.place.lon).alt);
   TOP = Math.min(90, Math.max(30, Math.ceil((max + 6) / 10) * 10));
   K = 190 / TOP;
 }
@@ -271,7 +297,7 @@ function render() {
   drawPath();
   const ms = instant();
   const p = position(ms, S.lat, S.place.lon);
-  const off = offset();
+  const off = offsetAt(ms);
   const { standard } = zoneOffsets(S.place.zone, S.year);
   const mean = mod(mod(ms, DAY) / 60000 + 4 * S.place.lon, 1440);
   const utcMin = mod(ms, DAY) / 60000;
@@ -291,6 +317,10 @@ function render() {
   // Controls
   $('time').value = String(Math.round(S.clockMin));
   $('time-out').textContent = hms(S.clockMin);
+  const wk = wallToUtc(S.clockMin).kind, hint = $('dst-hint');
+  hint.hidden = wk === 'ok';
+  if (wk === 'skipped') hint.textContent = `Clocks spring forward today: ${hms(S.clockMin)} never happens here, so it is read as ${hms(utcToWall(wallToUtc(S.clockMin).utc))}, an hour later on the new offset.`;
+  else if (wk === 'repeated') hint.textContent = `Clocks fall back today: ${hms(S.clockMin)} happens twice. This is the first time, before the change; the second comes an hour later.`;
   $('time').setAttribute('aria-valuetext', `${hms(S.clockMin)} ${zoneName(ms)}`);
   $('day').max = String(isLeap(S.year) ? 366 : 365);
   $('day').value = String(S.doy);
@@ -307,7 +337,7 @@ function render() {
   const sundial = p.tst;
   $('r-sundial').textContent = p.alt > 0 ? hms(sundial) : `no shadow (would read ${hms(sundial)})`;
   $('r-mean').textContent = hms(mean);
-  $('r-clock').textContent = `${hms(S.clockMin)} ${zoneName(ms)}`;
+  $('r-clock').textContent = `${hms(utcToWall((ms - dayStart()) / 60000))} ${zoneName(ms)}`;
   $('r-utc').textContent = hms(utcMin);
   const ns = emt.fromUnixMs(Math.round(ms));
   const emtEl = $('r-emt');
@@ -317,8 +347,8 @@ function render() {
   setStamp($('r-stamp'), ns, 3);
   $('r-alt').textContent = `${p.alt.toFixed(1)}° · ${compass(p.az)} (${p.az.toFixed(0)}°)`;
 
-  const t = sunTimes(dayStart() + (720 - off) * 60000, S.lat, S.place.lon);
-  const toClock = (u) => (u - dayStart()) / 60000 + off;
+  const t = sunTimes(atWall(720), S.lat, S.place.lon);
+  const toClock = (u) => utcToWall((u - dayStart()) / 60000);
   if (t.polar) {
     $('r-rise').textContent = t.polar === 'night' ? 'The Sun does not rise today' : 'The Sun does not set today';
     $('r-daylen').textContent = t.polar === 'night' ? 'Polar night: no daylight at all.' : 'Midnight sun: daylight all day and all night.';
@@ -377,7 +407,7 @@ function pick(key) {
   if (Math.abs(S.lat) < 0.2) S.lat = S.place.lat < 0 ? -0.2 : 0.2; // a flat dial is undefined exactly on the equator
 }
 const sunEvent = (which) => {
-  const u = sunTimes(dayStart() + (720 - offset()) * 60000, S.lat, S.place.lon)[which];
+  const u = sunTimes(atWall(720), S.lat, S.place.lon)[which];
   if (u != null) { setInstant(u); render(); }
 };
 $('go-noon').addEventListener('click', () => sunEvent('noon'));
