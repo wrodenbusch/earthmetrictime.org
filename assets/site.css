@@ -393,7 +393,7 @@ table.libs .more { font-size: 0.88rem; color: var(--muted); margin-left: 0.5rem;
 /* ---------- timeline (/time/) ----------
    The pictures are lantern-lit cut paper in indigo and amber; one gold thread runs down the page
    and fills as you read. Gold is used for the thread and nothing structural. */
-.tl { --gold: #a77d1c; --gold-soft: rgba(167, 125, 28, 0.28); --lamp-night: #1b2440; --lamp: #f2a93b; }
+.tl { --gold: #7d5b10; --gold-soft: rgba(125, 91, 16, 0.25); --lamp-night: #1b2440; --lamp: #f2a93b; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tl { --gold: #d9b24c; --gold-soft: rgba(217, 178, 76, 0.25); } }
 :root[data-theme="dark"] .tl { --gold: #d9b24c; --gold-soft: rgba(217, 178, 76, 0.25); }
 .tl section { padding: 0; }
