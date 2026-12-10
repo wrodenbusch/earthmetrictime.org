@@ -79,15 +79,18 @@ No. It is a proposal, with a published specification and working tools (see [Get
 No, and you could not if you wanted to: the rest of the world runs on it. Earth Metric Time is an exact conversion of UTC, so the two always agree. Use it alongside.
 
 **Can I change the clock on my phone to this?**
-Not the built-in one. Phone and computer makers do not let other software replace the system clock. What is possible is a clock beside the usual one, and those now exist as source code you can build yourself: an Android app with home-screen widgets, a Wear OS app and watch face, a browser extension for Chrome and Firefox, and a command-line tool for Linux and macOS. iPhone, Apple Watch and Mac apps are written but have not yet been run on a real device. Nothing has been published to an app store or a package registry. [Get it](/get/) says exactly what has been tested.
+Not the built-in one. Phone and computer makers do not let other software replace the system clock. What is possible is a clock beside the usual one, and those now exist as source code you can build yourself: an Android app with home-screen widgets, a Wear OS app and watch face, all run on Android emulators, automatically on every change; iPhone, Apple Watch, widget and Mac apps, which compile with Apple's tools but have not yet run on a physical iPhone or Watch; a browser extension for Chrome and Firefox; and a command-line tool for Linux, macOS and Windows. On a computer you can go one step further and set the system clock itself from a metric stamp: on throwaway Linux, macOS and Windows machines hosted by GitHub, the `emt` tool (and on Windows, its PowerShell module and tray app) set the clock, read the change back and put it back as it was. Nothing has been published to an app store or a package registry. [Get it](/get/) says exactly what has been tested, and where.
 
 **I write software. Is there a library?**
-There are libraries for twenty-one programming languages, and for SQL databases, all passing the same shared test suite. They are in the public repository and have not yet been published to any package registry. See [Get it](/get/).
+There are libraries for twenty-one programming languages, for SQL databases (PostgreSQL, MySQL, MariaDB, SQL Server and SQLite) and for spreadsheets (LibreOffice and Excel formulas, and Google Sheets), all passing the same shared test suite. Passing a fixed list of cases is not the same as being right, so twenty-two of the implementations were also checked against the reference answer by answer, on hundreds of thousands of random cases each. That found twelve real bugs, all at the extreme edges — durations near the limit of what 64-bit storage can hold, Unix times before 1970 in the command-line tool, dates very far in the future in PostgreSQL — and all twelve are fixed, each with a test to keep it fixed. None of it has been published to any package registry yet; it is source code in the public repository. See [Get it](/get/).
 
 ## For the technically minded
 
 **How is it defined exactly?**
 As a function of Unix time. Every day is exactly 86,400 seconds; the day number comes from the ISO 8601 week date; the fraction is seconds since 00:00 UTC divided by 86,400, truncated and never rounded. The [specification](/spec/) and a reference implementation are published with the project.
+
+**What is a second, then?**
+No longer a fraction of the day. Since the atomic definition, a second is a fixed count of the vibrations of a caesium atom, which is why the second and the Earth's turning slowly drift apart. Earth Metric Time is built on the day, so it inherits the day's 86,400 seconds and leaves the second to physics. [The science of time](/science/) explains [what a second is](/science/second/), why the Earth is a slowing clock and how the world's time scales are kept.
 
 **What about leap seconds?**
 From 20 May 2027 UTC will no longer have them; the world's metrology conference decided in 2026 that UTC will run continuously. The 27 leap seconds inserted between 1972 and 2016 cannot be represented, which is the same limitation Unix time has.

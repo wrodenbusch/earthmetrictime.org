@@ -7,7 +7,7 @@ summary: Decimal clocks, a single world time and a calendar of whole weeks have 
 
 # The people who tried before
 
-Nothing on this site is a new idea. Each piece of Earth Metric Time has been proposed before by serious people, and most of those attempts failed. They deserve to be named, both because they got there first and because the reasons they failed are the best guide to whether this can work.
+Nothing on this site is a new idea. Each piece of Earth Metric Time has been proposed before by serious people, and most of those attempts failed. They deserve to be named, both because they got there first and because the reasons they failed are the best guide to whether this can work. For the longer story, from Egyptian star clocks to the end of the leap second, with pictures and things to try, see [the illustrated timeline](/time/).
 
 ## The decimal day
 

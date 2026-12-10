@@ -355,19 +355,24 @@
    "qualifier": "on Ubuntu 24.04"
   },
   "os/cli": {
-   "qualifier": "on Linux; macOS untested"
+   "qualifier": "on Linux and macOS, on GitHub's hosted machines",
+   "line": "Tested on GitHub's hosted machines on 2026-12-10: on throwaway Linux (Ubuntu 24.04) and macOS (15, Intel) machines it set the system clock from a metric stamp, the change was read back, and the clock was restored."
   },
   "os/macos": {
    "qualifier": "never compiled or run on macOS"
   },
   "os/windows": {
-   "qualifier": "logic checked on Linux; never run on Windows"
+   "qualifier": "on GitHub's hosted Windows Server 2025",
+   "status": "tested",
+   "line": "Tested on a throwaway Windows Server 2025 machine hosted by GitHub on 2026-12-10: the PowerShell module and the tray app each set the system clock from a metric stamp, the change was read back, and the clock was restored."
   },
   "apps/apple": {
-   "qualifier": "never compiled"
+   "qualifier": "compiled on GitHub's hosted Macs; no physical device",
+   "status": "tested",
+   "line": "The iPhone, Apple Watch, widget and Mac apps compile with Apple's tools (Xcode, on a macOS 15 machine hosted by GitHub), and the Swift library's tests pass there. **They have not yet run on a physical iPhone or Apple Watch.**"
   },
   "apps/android": {
-   "qualifier": "built on Linux, run in emulators; no physical device"
+   "qualifier": "run in emulators, automatically on every change; no physical device"
   },
   "apps/browser-extension": {
    "qualifier": "in headless Chromium on Linux; Firefox only as far as installing"

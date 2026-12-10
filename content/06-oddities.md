@@ -7,7 +7,7 @@ summary: Fourteen true stories about what happens when clocks, calendars and hum
 
 # Oddities
 
-The system we use to tell time mostly works. These are stories from the edges, where it does not. All of them are true; where a famous version of a story is doubtful, we say so.
+The system we use to tell time mostly works. These are stories from the edges, where it does not. All of them are true; where a famous version of a story is doubtful, we say so. There are more, with things to try, on the [quirks of time](/time/quirks/) page.
 
 ## The twin who is older on paper
 

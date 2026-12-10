@@ -57,7 +57,7 @@ That is the claim, and it is a large one. It deserves three honest caveats strai
 
 **It has real costs.** With one worldwide date, the date changes at breakfast time in Asia and in the early evening in the Americas. [The objections page](/objections/) puts that and four other problems at full strength.
 
-**It does not have to replace anything to be useful.** Earth Metric Time is an exact conversion of the international time standard, UTC. Every instant has one EMT reading and every EMT reading has one instant, with no tables to look up. You can use it today, next to the clock you already have: on this site, or with the apps, command-line tool, browser extension and programming libraries whose source is in the public repository. None of them is in an app store yet; they are code you can build. [What exists and what state it is in](/get/).
+**It does not have to replace anything to be useful.** Earth Metric Time is an exact conversion of the international time standard, UTC. Every instant has one EMT reading and every EMT reading has one instant, with no tables to look up. You can use it today, next to the clock you already have: on this site, or with the apps, command-line tool, browser extension and programming libraries whose source is in the public repository. None of them is in an app store or package registry yet; they are code you can build. Some have been tested further than others — the Android apps run on emulators, the Apple apps compile but have not yet run on a physical iPhone or Watch — and [what exists and what state it is in](/get/) says exactly how far each has got.
 
 ## What is different this time
 
@@ -68,6 +68,8 @@ Three things, and they are the reason to try again.
 **Nothing here is invented.** The day is the international standard day. The year is the week-based year already defined in the international date standard and already used by large retailers, by tax law, and wherever people plan by week number. There is no new meridian, no new starting date and no new rule for leap years. Earth Metric Time is only a different way of writing numbers the world has already agreed on.
 
 **The week is never broken.** Every twentieth-century attempt to tidy the calendar wanted a "blank day" outside the week, and every one was stopped by people for whom an unbroken seven-day cycle is sacred. This calendar adds a whole week instead, every five or six years. Monday always follows Sunday.
+
+If you would rather see all this than read it, [the time lab](/lab/) has nine small experiments to play with, and [the timeline](/time/) follows the story from Egyptian star clocks to now.
 
 [How it works →](/how-it-works/)
 

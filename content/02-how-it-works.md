@@ -26,6 +26,8 @@ Three digits are enough for daily life. The last digit ticks over every 86.4 sec
 
 Clocks never round up. `.534` means "somewhere in the 535th thousandth of the day", exactly as 12:48 on a digital clock means some time before 12:49.
 
+The time lab has two experiments for getting a feel for this: [one moment, many clocks](/lab/clocks/) turns a single instant and shows it on the old clocks and the decimal one together, and [the day in other bases](/lab/bases/) counts the same day in base sixty, ten, twelve or sixteen, so you can see what the choice of base actually changes.
+
 ### One clock, everywhere
 
 The day begins at midnight on the international time standard, UTC, and the same reading is showing all over the world at the same instant. There are no time zones and no daylight saving time.
@@ -69,7 +71,7 @@ Durations are plain decimal days, with the ordinary metric prefixes.
 
 A ninety-minute film is `62.5 md`. A meeting from `.600` to `.650` lasts fifty millidays, and you did that sum without thinking about it. That is the point.
 
-Going the other way is less tidy: one hour is 41⅔ millidays, and one second is about 11.6 microdays. Physics keeps the second. Earth Metric Time is for people, not for laboratories.
+Going the other way is less tidy: one hour is 41⅔ millidays, and one second is about 11.6 microdays. Physics keeps the second — [what a second is](/science/second/) is its own story. Earth Metric Time is for people, not for laboratories.
 
 ## The calendar
 
@@ -148,6 +150,8 @@ Earth Metric Time is not a new count of time. It is a way of writing the count t
 Every day is exactly 86,400 seconds. From 20 May 2027 the world's timekeepers will stop inserting leap seconds into UTC, so there will be no exceptions; the 27 leap seconds inserted between 1972 and 2016 are simply not representable.
 
 The full definition, with a reference implementation and test cases, is in [the specification](/spec/). To convert any date and time, use the [converter](/convert/).
+
+Because the conversion is exact, it can be checked exactly. Libraries for twenty-one programming languages, for SQL databases and for spreadsheet formulas all pass one shared test suite. A randomised cross-check went further, comparing twenty-two independent implementations with the reference answer by answer, over hundreds of thousands of random cases each. It found twelve real bugs. All of them were at the extreme edges — durations near the limit of what 64-bit storage can hold, Unix times before 1970 in the command-line tool, dates very far in the future in PostgreSQL — and all twelve were fixed, each with a test so that it stays fixed. "Exact" is a claim, and this is how it is kept honest.
 
 [The history →](/history/)
 

@@ -84,6 +84,7 @@
 </tbody></table></div>
 <p>Three digits are enough for daily life. The last digit ticks over every 86.4 seconds, a little under a minute and a half. Where an ordinary clock would have a seconds hand, use five digits: <code>.53412</code>. The fifth digit changes a little faster than once a second.</p>
 <p>Clocks never round up. <code><span aria-hidden="true">.534</span><span class="vh">five thirty-four E M T</span></code> means &quot;somewhere in the 535th thousandth of the day&quot;, exactly as 12:48 on a digital clock means some time before 12:49.</p>
+<p>The time lab has two experiments for getting a feel for this: <a href="/lab/clocks/">one moment, many clocks</a> turns a single instant and shows it on the old clocks and the decimal one together, and <a href="/lab/bases/">the day in other bases</a> counts the same day in base sixty, ten, twelve or sixteen, so you can see what the choice of base actually changes.</p>
 <h3 id="one-clock-everywhere">One clock, everywhere</h3>
 <p>The day begins at midnight on the international time standard, UTC, and the same reading is showing all over the world at the same instant. There are no time zones and no daylight saving time.</p>
 <p>What differs from place to place is what people are doing. Here is the same working day, nine to five, in six cities:</p>
@@ -183,7 +184,7 @@
 </tr>
 </tbody></table></div>
 <p>A ninety-minute film is <code>62.5 md</code>. A meeting from <code><span aria-hidden="true">.600</span><span class="vh">six hundred E M T</span></code> to <code><span aria-hidden="true">.650</span><span class="vh">six fifty E M T</span></code> lasts fifty millidays, and you did that sum without thinking about it. That is the point.</p>
-<p>Going the other way is less tidy: one hour is 41⅔ millidays, and one second is about 11.6 microdays. Physics keeps the second. Earth Metric Time is for people, not for laboratories.</p>
+<p>Going the other way is less tidy: one hour is 41⅔ millidays, and one second is about 11.6 microdays. Physics keeps the second — <a href="/science/second/">what a second is</a> is its own story. Earth Metric Time is for people, not for laboratories.</p>
 <h2 id="the-calendar">The calendar</h2>
 <p>A date is a year and a day number: <time class="stamp" datetime="2026-12-10T00:00:00Z"><code>2026@346</code></time>.</p>
 <p><strong>Days count from zero.</strong> Day 0 is the first day of the year. The number says how many whole days have gone by, so that a date and a time join into a single decimal: <time class="stamp" datetime="2026-12-10T12:48:57.600Z"><code>2026@346.534</code></time> is 346.534 days into 2026.</p>
@@ -309,6 +310,7 @@
 </ol>
 <p>Every day is exactly 86,400 seconds. From 20 May 2027 the world&#39;s timekeepers will stop inserting leap seconds into UTC, so there will be no exceptions; the 27 leap seconds inserted between 1972 and 2016 are simply not representable.</p>
 <p>The full definition, with a reference implementation and test cases, is in <a href="/spec/">the specification</a>. To convert any date and time, use the <a href="/convert/">converter</a>.</p>
+<p>Because the conversion is exact, it can be checked exactly. Libraries for twenty-one programming languages, for SQL databases and for spreadsheet formulas all pass one shared test suite. A randomised cross-check went further, comparing twenty-two independent implementations with the reference answer by answer, over hundreds of thousands of random cases each. It found twelve real bugs. All of them were at the extreme edges — durations near the limit of what 64-bit storage can hold, Unix times before 1970 in the command-line tool, dates very far in the future in PostgreSQL — and all twelve were fixed, each with a test so that it stays fixed. &quot;Exact&quot; is a claim, and this is how it is kept honest.</p>
 <p><a href="/history/">The history →</a></p>
 <hr>
 <p>Sources</p>
