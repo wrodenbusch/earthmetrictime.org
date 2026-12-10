@@ -53,9 +53,9 @@ Life does not change; the label does. People still get up with the light and go 
 
 That is the claim, and it is a large one. It deserves three honest caveats straight away.
 
-**It is not new.** Almost every part of this has been proposed before, some of it more than two centuries ago, by people including Lagrange, Poincaré and the inventor of time zones. Most of those attempts failed. [The history](history) names them and says what is different now.
+**It is not new.** Almost every part of this has been proposed before, some of it more than two centuries ago, by people including Lagrange, Poincaré and the inventor of time zones. Most of those attempts failed. [The history](/history/) names them and says what is different now.
 
-**It has real costs.** With one worldwide date, the date changes at breakfast time in Asia and in the early evening in the Americas. [The objections page](objections) puts that and four other problems at full strength.
+**It has real costs.** With one worldwide date, the date changes at breakfast time in Asia and in the early evening in the Americas. [The objections page](/objections/) puts that and four other problems at full strength.
 
 **It does not have to replace anything to be useful.** Earth Metric Time is an exact conversion of the international time standard, UTC. Every instant has one EMT reading and every EMT reading has one instant, with no tables to look up. You can put it on your wrist tomorrow next to the clock you already have.
 
@@ -65,11 +65,11 @@ Three things, and they are the reason to try again.
 
 **A clock now costs nothing.** In 1795 France abandoned its ten-hour day partly because replacing every clock in the country would have been ruinously expensive. A clock today is a few lines of software on a device you already own. Trying a new one is free and takes a minute to undo.
 
-**Nothing here is invented.** The day is the international standard day. The year is the week-based year already defined in the international date standard and used every day in business and across northern Europe. There is no new meridian, no new starting date and no new rule for leap years. Earth Metric Time is only a different way of writing numbers the world has already agreed on.
+**Nothing here is invented.** The day is the international standard day. The year is the week-based year already defined in the international date standard and already used by large retailers, by tax law, and wherever people plan by week number. There is no new meridian, no new starting date and no new rule for leap years. Earth Metric Time is only a different way of writing numbers the world has already agreed on.
 
 **The week is never broken.** Every twentieth-century attempt to tidy the calendar wanted a "blank day" outside the week, and every one was stopped by people for whom an unbroken seven-day cycle is sacred. This calendar adds a whole week instead, every five or six years. Monday always follows Sunday.
 
-[How it works →](how-it-works)
+[How it works →](/how-it-works/)
 
 ---
 

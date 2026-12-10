@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works — Earth Metric Time</title>
+<meta name="description" content="The clock is the fraction of the day elapsed, the date is a year and a day number, and both are exact conversions of the time standard the world already keeps.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="How it works — Earth Metric Time">
+<meta property="og:description" content="The clock is the fraction of the day elapsed, the date is a year and a day number, and both are exact conversions of the time standard the world already keeps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/how-it-works/">
+<link rel="canonical" href="https://earthmetrictime.com/how-it-works/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<script type="module" src="/assets/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/" aria-current="page">Read</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<article class="prose">
+<h1>How it works</h1>
+<p>Everything on this page follows from two ideas. The time is the fraction of the day that has passed. The date is a year and a count of days.</p>
+<h2 id="the-clock">The clock</h2>
+<p>A day runs from <code>.000</code> to <code>.999</code>. The reading is how much of the day is gone.</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Reading</th>
+<th>How much of the day</th>
+<th>On an ordinary clock (UTC)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.000</code></td>
+<td>none</td>
+<td>00:00</td>
+</tr>
+<tr>
+<td><code>.250</code></td>
+<td>a quarter</td>
+<td>06:00</td>
+</tr>
+<tr>
+<td><code>.500</code></td>
+<td>half</td>
+<td>12:00</td>
+</tr>
+<tr>
+<td><code>.534</code></td>
+<td>53.4%</td>
+<td>12:48</td>
+</tr>
+<tr>
+<td><code>.750</code></td>
+<td>three quarters</td>
+<td>18:00</td>
+</tr>
+<tr>
+<td><code>.999</code></td>
+<td>all but a moment</td>
+<td>23:58</td>
+</tr>
+</tbody></table></div>
+<p>Three digits are enough for daily life. The last digit ticks over every 86.4 seconds, a little under a minute and a half. Where an ordinary clock would have a seconds hand, use five digits: <code>.53412</code>. The fifth digit changes a little faster than once a second.</p>
+<p>Clocks never round up. <code>.534</code> means &quot;somewhere in the 535th thousandth of the day&quot;, exactly as 12:48 on a digital clock means some time before 12:49.</p>
+<h3 id="one-clock-everywhere">One clock, everywhere</h3>
+<p>The day begins at midnight on the international time standard, UTC, and the same reading is showing all over the world at the same instant. There are no time zones and no daylight saving time.</p>
+<p>What differs from place to place is what people are doing. Here is the same working day, nine to five, in six cities:</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>City</th>
+<th>Starts</th>
+<th>Ends</th>
+<th>The date changes at</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>London (winter)</td>
+<td><code>.375</code></td>
+<td><code>.708</code></td>
+<td>midnight</td>
+</tr>
+<tr>
+<td>Lagos</td>
+<td><code>.333</code></td>
+<td><code>.666</code></td>
+<td>1 am</td>
+</tr>
+<tr>
+<td>Delhi</td>
+<td><code>.145</code></td>
+<td><code>.479</code></td>
+<td>5:30 am</td>
+</tr>
+<tr>
+<td>Tokyo</td>
+<td><code>.000</code></td>
+<td><code>.333</code></td>
+<td>9 am</td>
+</tr>
+<tr>
+<td>Sydney (summer)</td>
+<td><code>.916</code></td>
+<td><code>.250</code> the next day</td>
+<td>11 am</td>
+</tr>
+<tr>
+<td>Chicago (winter)</td>
+<td><code>.625</code></td>
+<td><code>.958</code></td>
+<td>6 pm</td>
+</tr>
+</tbody></table></div>
+<p>Two things in that table deserve a second look, because they are the awkward part of the system and there is no point hiding them.</p>
+<p>First, most of those numbers are not round. One hour is <code>.041666…</code> of a day, and a quarter of an hour is <code>.0104166…</code>. A decimal day does not divide neatly into the hours, half-hours and eight-hour shifts we are used to. In practice people on this clock would not open at <code>.375</code>; they would open at <code>.380</code>, or <code>.400</code>, and the working day would settle on round decimal numbers the way it once settled on round hours. But during any period when the two systems are used side by side, every conversion is approximate.</p>
+<p>Second, look at Sydney and Chicago. With one date for the whole world, the date does not change at everyone&#39;s midnight. In Sydney the working day begins on one date and ends on the next. In Chicago, Friday evening is already Saturday. This is the most serious objection to the whole idea, and it has <a href="/objections/">its own section</a>.</p>
+<h3 id="saying-it">Saying it</h3>
+<p><code>534emt</code> is said <strong>&quot;five thirty-four E-M-T&quot;</strong>.</p>
+<p>The suffix matters. Without it, &quot;five thirty-four&quot; is a perfectly good time on the old clock, and the two are hours apart. So when a time is written on its own it carries the suffix — <code>534emt</code>, or <code>534 EMT</code> in a sentence — and when it is spoken the letters are always said. It works the way &quot;five thirty-four Eastern&quot; works today.</p>
+<p>On a clock face, where nothing else could be meant, the reading is shown as <code>.534</code>.</p>
+<h3 id="lengths-of-time">Lengths of time</h3>
+<p>Durations are plain decimal days, with the ordinary metric prefixes.</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Written</th>
+<th>Is</th>
+<th>In old units</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>day</td>
+<td><code>1 d</code></td>
+<td>the whole day</td>
+<td>24 hours</td>
+</tr>
+<tr>
+<td>deciday</td>
+<td>(written out)</td>
+<td>a tenth</td>
+<td>2 h 24 min</td>
+</tr>
+<tr>
+<td>centiday</td>
+<td>(written out)</td>
+<td>a hundredth</td>
+<td>14 min 24 s</td>
+</tr>
+<tr>
+<td>milliday</td>
+<td><code>1 md</code></td>
+<td>a thousandth</td>
+<td>1 min 26.4 s</td>
+</tr>
+<tr>
+<td>microday</td>
+<td><code>1 µd</code> or <code>1 ud</code></td>
+<td>a millionth</td>
+<td>86.4 milliseconds</td>
+</tr>
+</tbody></table></div>
+<p>A ninety-minute film is <code>62.5 md</code>. A meeting from <code>.600</code> to <code>.650</code> lasts fifty millidays, and you did that sum without thinking about it. That is the point.</p>
+<p>Going the other way is less tidy: one hour is 41⅔ millidays, and one second is about 11.6 microdays. Physics keeps the second. Earth Metric Time is for people, not for laboratories.</p>
+<h2 id="the-calendar">The calendar</h2>
+<p>A date is a year and a day number: <time class="stamp" datetime="2026-12-10T00:00:00Z"><code>2026@346</code></time>.</p>
+<p><strong>Days count from zero.</strong> Day 0 is the first day of the year. The number says how many whole days have gone by, so that a date and a time join into a single decimal: <time class="stamp" datetime="2026-12-10T12:48:57.600Z"><code>2026@346.534</code></time> is 346.534 days into 2026.</p>
+<p><strong>Every year starts on a Monday.</strong> That makes the day number tell you the weekday, forever:</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Day number divided by 7 leaves</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td>Monday</td>
+<td>Tuesday</td>
+<td>Wednesday</td>
+<td>Thursday</td>
+<td>Friday</td>
+<td>Saturday</td>
+<td>Sunday</td>
+</tr>
+</tbody></table></div>
+<p>Day 346 is a Thursday. It was last year and it will be next year. A birthday on day 200 is always a Friday.</p>
+<p><strong>The week is untouched.</strong> Weeks run exactly as they do now, Monday to Sunday, with no break and no extra days. Week 0 is days 0 to 6.</p>
+<p><strong>A year is 364 days: exactly 52 weeks, in four equal quarters of 13 weeks.</strong> Every quarter is 91 days and starts on a Monday.</p>
+<p><strong>There are no months.</strong> The month is a leftover from trying to follow the moon, and it fits neither the week nor the year. If you want a period between the week and the quarter, four weeks is always 28 days.</p>
+<h3 id="the-leap-week">The leap week</h3>
+<p>The Earth takes about 365¼ days to go round the sun, not 364. Instead of adding a stray day here and there, which would break the weeks, Earth Metric Time lets the difference build up and then adds a whole extra week: days 364 to 370. This happens in 71 years out of every 400, at gaps of five or six years. The leap week belongs to no quarter, so the quarters are the same length in every year.</p>
+<p>2026 is one of the long years. Its leap week begins on Monday 28 December 2026, which is <time class="stamp" datetime="2026-12-28T00:00:00Z"><code>2026@364</code></time>.</p>
+<p>This is not a new rule. It is the week-numbering year of the international date standard, ISO 8601, which already decides which years have 53 weeks. If your calendar app shows week numbers, it is already doing this arithmetic.</p>
+<h3 id="the-awkward-cases">The awkward cases</h3>
+<p><strong>The new year does not start on 1 January.</strong> It starts on the Monday nearest to it, somewhere between 29 December and 4 January. So for a few days around most New Years, the Earth Metric Time year and the ordinary calendar year have different numbers.</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Ordinary date</th>
+<th>Earth Metric Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Friday 25 December 2026</td>
+<td><time class="stamp" datetime="2026-12-25T00:00:00Z"><code>2026@361</code></time></td>
+</tr>
+<tr>
+<td>Monday 28 December 2026</td>
+<td><time class="stamp" datetime="2026-12-28T00:00:00Z"><code>2026@364</code></time> (leap week begins)</td>
+</tr>
+<tr>
+<td>Thursday 31 December 2026, one second before midnight UTC</td>
+<td><time class="stamp" datetime="2026-12-31T23:59:58.272Z"><code>2026@367.99998</code></time></td>
+</tr>
+<tr>
+<td>Friday 1 January 2027</td>
+<td><time class="stamp" datetime="2027-01-01T00:00:00Z"><code>2026@368</code></time> — still 2026</td>
+</tr>
+<tr>
+<td>Monday 4 January 2027</td>
+<td><time class="stamp" datetime="2027-01-04T00:00:00Z"><code>2027@000</code></time></td>
+</tr>
+<tr>
+<td>Monday 30 December 2024</td>
+<td><time class="stamp" datetime="2024-12-30T00:00:00Z"><code>2025@000</code></time> — already 2025</td>
+</tr>
+<tr>
+<td>Saturday 1 January 2000</td>
+<td><time class="stamp" datetime="2000-01-01T00:00:00Z"><code>1999@362</code></time></td>
+</tr>
+</tbody></table></div>
+<p><strong>The day number is not the ordinary &quot;day of the year&quot;.</strong> People who work with day-of-year dates — the number stamped on an egg carton, for instance — count from 1 January, starting at 1. Earth Metric Time counts from the first Monday, starting at 0. The two are usually a few days apart.</p>
+<p><strong>A birthday in the leap week comes round every five or six years.</strong> One day in every 294 falls in a leap week. The rule for &quot;the same day next year&quot; is to keep the day number, and if that day does not exist, to use the last day of the year.</p>
+<p><strong>The seasons wander a little.</strong> Because the year is sometimes a week longer, the June solstice falls anywhere within a nine-day range of day numbers, where in the ordinary calendar it stays within three.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Ordinary reckoning</th>
+<th>Earth Metric Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The moment used on this site</td>
+<td>Thursday 10 December 2026, 12:48:58 UTC</td>
+<td><time class="stamp" datetime="2026-12-10T12:48:57.600Z"><code>2026@346.534</code></time></td>
+</tr>
+<tr>
+<td>The first Moon landing</td>
+<td>Sunday 20 July 1969, 20:17:40 UTC</td>
+<td><time class="stamp" datetime="1969-07-20T20:17:39.840Z"><code>1969@202.84560</code></time></td>
+</tr>
+<tr>
+<td>The Unix computer clock starts</td>
+<td>Thursday 1 January 1970, 00:00 UTC</td>
+<td><time class="stamp" datetime="1970-01-01T00:00:00Z"><code>1970@003.000</code></time></td>
+</tr>
+<tr>
+<td>UTC stops adding leap seconds</td>
+<td>Thursday 20 May 2027</td>
+<td><time class="stamp" datetime="2027-05-20T00:00:00Z"><code>2027@136</code></time></td>
+</tr>
+<tr>
+<td>Old 32-bit computer clocks run out</td>
+<td>Tuesday 19 January 2038, 03:14:07 UTC</td>
+<td><time class="stamp" datetime="2038-01-19T03:14:06.720Z"><code>2038@015.13480</code></time></td>
+</tr>
+</tbody></table></div>
+<h2 id="one-number-for-computers">One number, for computers</h2>
+<p>Sometimes you want a single number with no year in it at all. Astronomers have had one since 1957: the Modified Julian Date, a count of days from a fixed starting point, with the time as a decimal. Earth Metric Time uses it unchanged.</p>
+<p><code>MJD 61384.534</code></p>
+<p>is the same instant as <time class="stamp" datetime="2026-12-10T12:48:57.600Z"><code>2026@346.534</code></time>. The part after the point is the same clock reading. The bodies that keep the world&#39;s official time already publish their bulletins this way.</p>
+<h2 id="an-exact-conversion">An exact conversion</h2>
+<p>Earth Metric Time is not a new count of time. It is a way of writing the count the world already keeps.</p>
+<ol>
+<li>Take the instant in UTC.</li>
+<li>The year and week are the ISO 8601 week-year and week number. The day is (week − 1) × 7, plus the number of days since Monday.</li>
+<li>The fraction is the seconds since midnight UTC, divided by 86,400.</li>
+</ol>
+<p>Every day is exactly 86,400 seconds. From 20 May 2027 the world&#39;s timekeepers will stop inserting leap seconds into UTC, so there will be no exceptions; the 27 leap seconds inserted between 1972 and 2016 are simply not representable.</p>
+<p>The full definition, with a reference implementation and test cases, is in <a href="/spec/">the specification</a>. To convert any date and time, use the <a href="/convert/">converter</a>.</p>
+<p><a href="/history/">The history →</a></p>
+<hr>
+<p>Sources</p>
+<ul>
+<li>ISO 8601 week-numbering year (freely available working draft): <a href="https://www.loc.gov/standards/datetime/iso-tc154-wg5_n0038_iso_wd_8601-1_2016-02-16.pdf">https://www.loc.gov/standards/datetime/iso-tc154-wg5_n0038_iso_wd_8601-1_2016-02-16.pdf</a></li>
+<li>Modified Julian Date, International Astronomical Union resolution B1 (1997): <a href="https://www.iau.org/static/resolutions/IAU1997_French.pdf">https://www.iau.org/static/resolutions/IAU1997_French.pdf</a></li>
+<li>The decision to make UTC continuous from 20 May 2027 (General Conference on Weights and Measures, 2026, Resolution 5): <a href="https://www.bipm.org/en/cgpm-2026/resolution-5">https://www.bipm.org/en/cgpm-2026/resolution-5</a></li>
+<li>The day as a unit of 86,400 seconds, in the SI Brochure: <a href="https://www.bipm.org/en/publications/si-brochure">https://www.bipm.org/en/publications/si-brochure</a></li>
+</ul>
+
+<nav class="pager" aria-label="More reading"><a class="prev" href="/why/"><small>Before</small>What time is it?</a><a class="next" href="/history/"><small>Next</small>The people who tried before</a></nav>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>

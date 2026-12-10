@@ -87,7 +87,7 @@ In 2011 two professors at Johns Hopkins University, the economist Steve Hanke an
 
 It is the same two ideas as Earth Metric Time, with months and hours kept. It has had fifteen years of press attention and distinguished backing. Its launch date has been set for 2017, then 2018, then 2024. No country, company or standards body has adopted it.
 
-That fact belongs on this page, and it gets a full answer under [objections](objections).
+That fact belongs on this page, and it gets a full answer under [objections](/objections/).
 
 ## What is different this time
 
@@ -101,7 +101,7 @@ Reading this history, three causes of failure come up again and again. Earth Met
 
 Two causes of failure remain, and no design can remove them: most people have no need to calculate with time, and the system we have is the one everybody else is using. Those are taken up next.
 
-[The objections →](objections)
+[The objections →](/objections/)
 
 ---
 

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specification — Earth Metric Time</title>
+<meta name="description" content="The Earth Metric Time specification: time scale, calendar, written forms, interoperability hazards and library conformance.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Specification — Earth Metric Time">
+<meta property="og:description" content="The Earth Metric Time specification: time scale, calendar, written forms, interoperability hazards and library conformance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/spec/">
+<link rel="canonical" href="https://earthmetrictime.com/spec/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<script type="module" src="/assets/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/get/" aria-current="page">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<article class="prose">
+<h1>Earth Metric Time — Specification 1.0 (draft 2)</h1>
+<p>Earth Metric Time (EMT) writes any instant as plain decimal numbers that every person on
+Earth reads the same way: a year, a day number, and the fraction of the day elapsed.</p>
+<pre><code>2026@346.534        &quot;2026 at day 346.534&quot;
+</code></pre>
+<p><code>reference/emt_ref.py</code> is the executable form of this document and <code>vectors/vectors.json</code>
+is its test suite. Where prose and reference disagree, the reference wins and the prose is a bug.
+The reasoning behind each choice is in <code>VISION.md</code> and <code>research/</code>.</p>
+<h2 id="1-time-scale">1. Time scale</h2>
+<ol>
+<li>EMT is an exact function of POSIX time (Unix time): every day is exactly 86 400 SI seconds.
+The canonical instant is an integer count of nanoseconds since 1970-01-01T00:00:00Z (<code>unix_ns</code>).</li>
+<li>There is one clock and one date for the whole Earth. The day begins at 00:00 UTC. There are
+no time zones and no daylight saving. EMT never takes a location as input.</li>
+<li>Leap seconds are whatever POSIX time does with them. From 20 May 2027 UTC is continuous and
+the question does not arise; the 27 historical leap seconds are not representable in EMT.</li>
+</ol>
+<h2 id="2-calendar">2. Calendar</h2>
+<p>All divisions are <strong>floor</strong> divisions (toward minus infinity). Languages whose <code>/</code> and <code>%</code>
+truncate toward zero must use their floor forms; this is the most likely porting bug.</p>
+<ol>
+<li><code>unix_day = floor(unix_ns / 86_400_000_000_000)</code>; <code>ns_of_day</code> is the remainder, <code>0 ≤ ns_of_day &lt; 86.4e12</code>.</li>
+<li><code>weekday = (unix_day + 3) mod 7</code>, where <strong>0 = Monday … 6 = Sunday</strong>.</li>
+<li>The <strong>week-year</strong> is the ISO 8601 week-numbering year: the proleptic-Gregorian year of the
+Thursday of the instant&#39;s week (<code>unix_day − weekday + 3</code>).</li>
+<li>Day 0 of week-year Y is the Monday of the week containing 4 January of Gregorian year Y.
+<code>day = unix_day − year_start(Y)</code>. <strong>Days count from 0.</strong></li>
+<li>A week-year has 364 days (days 0–363) or 371 days (0–370); 71 years in every 400 are long.</li>
+<li>Derived fields: <code>week = floor(day / 7)</code> (0–51, or 0–52 in a long year);
+<code>quarter = floor(day / 91)</code> (0–3; the value 4 means the <strong>leap week</strong>, days 364–370, which
+belongs to no quarter). ISO week number = <code>week + 1</code>; ISO weekday = <code>weekday + 1</code>.</li>
+<li>There are no months.</li>
+<li><code>MJD day = unix_day + 40587</code>. Weekday is also <code>(MJD day + 2) mod 7</code>.</li>
+</ol>
+<h3 id="the-year-number-is-not-the-gregorian-year">The year number is not the Gregorian year</h3>
+<p>The week-year differs from the Gregorian year on a few days around most New Years
+(1 January 2027 is <time class="stamp" datetime="2027-01-01T00:00:00Z"><code>2026@368</code></time>). APIs must therefore <strong>never expose a field or accessor called
+plain <code>year</code></strong>; call it <code>week_year</code> (<code>weekYear</code>, <code>WeekYear</code>, …). Conversions to and from other
+calendars always go through the instant, never by copying the year number.</p>
+<h3 id="year-arithmetic">Year arithmetic</h3>
+<p>&quot;N years later&quot; keeps the day number. A leap-week day (364–370) that lands in a short year
+clamps to day 363 by default; implementations also offer a mode that raises an error instead.
+Day and week arithmetic is plain addition on the instant. There is no year-length duration unit.</p>
+<h2 id="3-written-forms">3. Written forms</h2>
+<p>The decimal marker is always a full stop, in every locale. Digits are ASCII <code>0-9</code> only.
+Fractions are <strong>truncated, never rounded</strong>: a reading names the interval that contains the instant.</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Example</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stamp</td>
+<td><time class="stamp" datetime="2026-12-10T12:48:57.600Z"><code>2026@346.534</code></time>, <time class="stamp" datetime="2026-12-10T12:49:07.968Z"><code>2026@346.53412</code></time></td>
+<td>The canonical date and time. Any number of fraction digits (1–18).</td>
+</tr>
+<tr>
+<td>Date</td>
+<td><time class="stamp" datetime="2026-12-10T00:00:00Z"><code>2026@346</code></time></td>
+<td>A whole day.</td>
+</tr>
+<tr>
+<td>Time alone</td>
+<td><code>534emt</code>, <code>534.12emt</code>; prose <code>534 EMT</code></td>
+<td>Millidays, then decimals of a milliday. At least three digits.</td>
+</tr>
+<tr>
+<td>Clock face</td>
+<td><code>.534</code>, <code>.53412</code></td>
+<td>Displays only. Never stored or exchanged.</td>
+</tr>
+<tr>
+<td>Short stamp</td>
+<td><code>@346.534</code></td>
+<td>Displays and running prose only (&quot;this year&quot;). Never stored, exchanged or parsed.</td>
+</tr>
+<tr>
+<td>Day count</td>
+<td><code>mjd61384.534</code>; prose <code>MJD 61384.534</code></td>
+<td>The Modified Julian Date, a real number, always labelled.</td>
+</tr>
+<tr>
+<td>Restricted</td>
+<td><code>2026emt346.534</code></td>
+<td>The <strong>only</strong> fallback where <code>@</code> is not allowed (container tags, DNS labels, …).</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>2026%40346.534</code></td>
+<td>Inside a URL path or query, via the library&#39;s URL helper.</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td><code>0.0625d</code>, <code>62.5md</code>, <code>10ud</code> (<code>µd</code>)</td>
+<td>Decimal days, millidays, microdays. Deciday and centiday are always written as words.</td>
+</tr>
+</tbody></table></div>
+<p>Rules:</p>
+<ul>
+<li>A stamp has an <code>@</code> and no suffix; a time alone has the suffix <code>emt</code> and no <code>@</code>; nothing that is
+stored or parsed begins with <code>@</code>; a bare <code>534</code> is never a time.</li>
+<li>In a stamp, the first three digits after the point are the millidays and any further digits are
+decimals of a milliday: <time class="stamp" datetime="2026-12-10T12:49:07.968Z"><code>2026@346.53412</code></time> is <code>534.12emt</code> on day 346.</li>
+<li>Year: exactly four digits, zero-padded, for 0000–9999; a leading <code>-</code> for negative years
+(<code>-0001@000</code>; <code>-0000</code> is invalid); more digits, without leading zeros, beyond 9999. Only
+0000–9999 sort correctly as text. Day: exactly three digits.</li>
+<li>Default precision: <strong>3</strong> fraction digits for everyday display, <strong>5</strong> where a seconds hand would
+be; library formatters default to 5 for stamps and day counts and 3 for a time alone.</li>
+<li>A day count is the true MJD, a signed real number truncated toward minus infinity
+(<code>mjd-0.750</code> is 06:00 on 1858-11-16).</li>
+<li>Parsing is strict: the whole string must match, with no surrounding whitespace, no other
+separators, no sign on non-negative years, and the day must exist in that year
+(<code>2025@364</code> is an error: 2025 is a short year).</li>
+<li>A written value names an interval, <code>[U, U+1) × 10^-p</code> day. <strong>Parsing returns the earliest
+representable instant inside that interval</strong>; only if the interval is narrower than the
+platform&#39;s resolution and contains no representable instant does it return the floor of the
+interval&#39;s start. Consequences: <code>format(parse(s), p) = s</code> for every string <code>format</code> can produce;
+<code>parse(format(t, p)) ≤ t</code>; and because a day is 8.64 × 10^13 ns, <strong>14 or more fraction digits
+carry a nanosecond instant exactly</strong> (<code>parse(format(t, 14)) = t</code>). Up to 11 digits the interval
+start is itself a whole nanosecond, so the rule only matters from 12 digits on.</li>
+<li>A stamp of fewer than 14 digits is a <em>reading</em>, not a lossless encoding. Serialisers that must
+not lose precision either write 14+ digits (18 is the maximum) or store the native instant and
+carry the stamp beside it (§4.3).</li>
+<li>Spoken English: <code>534emt</code> is &quot;five thirty-four E-M-T&quot;; the suffix is always said.</li>
+</ul>
+<h2 id="4-interoperability-hazards-normative-guards">4. Interoperability hazards (normative guards)</h2>
+<p>A stamp has the shape of an e-mail address and of <code>user@host</code>. Implementations and documents must:</p>
+<ol>
+<li>Never auto-link a stamp or validate it as an e-mail address; in Markdown and HTML show stamps
+in code formatting (<code>&lt;time&gt;</code>/<code>&lt;code&gt;</code>); tests assert that the project&#39;s own validators do not
+classify <time class="stamp" datetime="2026-12-10T12:48:57.600Z"><code>2026@346.534</code></time>, <time class="stamp" datetime="2026-02-13T12:48:57.600Z"><code>2026@046.534</code></time> or <time class="stamp" datetime="2026-04-08T12:00:00Z"><code>2026@100.5</code></time> as an e-mail, URL, host or mention.</li>
+<li>Never place a stamp directly after <code>//</code> in a URL, nor pass one as a bare argument to a tool
+that takes <code>user@host</code> (<code>http://2026@046.534/</code> is user 2026 at IP 38.0.2.22). In URLs use the
+path or query with <code>%40</code>.</li>
+<li>Keep machine logs on ISO 8601 UTC timestamps and carry the EMT stamp as an additional field:
+e-mail-redacting log scrubbers will otherwise delete it.</li>
+<li>Use the restricted form, and no other invention, where <code>@</code> is forbidden.</li>
+<li>Never represent an EMT instant as a binary floating-point day count in an API. Use integers
+(nanoseconds or the platform&#39;s native instant type) or decimal strings.</li>
+</ol>
+<h2 id="5-library-conformance">5. Library conformance</h2>
+<p>A conforming library:</p>
+<ol>
+<li>Converts between the platform&#39;s native instant type(s) and EMT fields, and exposes
+<code>week_year</code>, <code>day</code>, <code>ns_of_day</code> (or the native resolution), <code>weekday</code>, <code>week</code>, <code>quarter</code>,
+<code>leap_week</code>, <code>long_year</code>, <code>mjd_day</code>.</li>
+<li>Formats every form in §3 and parses stamp, restricted, URL, day-count and time-alone forms.</li>
+<li>Passes every case in <code>vectors/vectors.json</code>: all <code>instants</code> rows field-for-field (to the
+platform&#39;s instant resolution — a platform with microsecond instants tests the vectors it can
+represent and states so), all <code>parse_ok</code>, <code>parse_url_ok</code>, <code>time_ok</code>, <code>years</code>, <code>plus_years</code>,
+<code>durations</code>, and rejects every string in <code>parse_bad</code> and <code>time_bad</code>.</li>
+<li>Obeys the naming rule (no bare <code>year</code>) and the no-float rule.</li>
+<li>Provides adapters to the platform&#39;s major date/time libraries that go through the instant.</li>
+</ol>
+<p><code>vectors.json</code> stores 64-bit-overflowing integers as decimal strings. Its instants span years
+−5000 to 20000; a platform whose native type cannot represent some of them skips those rows
+explicitly and reports how many.</p>
+
+<nav class="pager" aria-label="More"><a class="prev" href="/get/"><small>Back</small>Get it</a><a class="next" href="https://github.com/wrodenbusch/metric-time/blob/main/SPEC.md"><small>Source</small>SPEC.md in the repository</a></nav>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<div class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">Converter</p>
+    <h1>Any moment, both ways</h1>
+    <p class="lede">Change either side. The other follows, exactly: digits are cut off, never rounded.</p>
+  </header>
+  <div class="convert-grid">
+    <div>
+      <div class="field">
+        <label for="emt">Earth Metric Time</label>
+        <input class="big-input" id="emt" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="emt-hint emt-error" data-1p-ignore data-lpignore="true">
+        <p class="hint" id="emt-hint">A stamp (<code>2026@346.534</code>), a time alone (<code>534emt</code>, taken on the day shown), or a day count (<code>mjd61384.534</code>).</p>
+        <p class="hint error" id="emt-error" role="alert"></p>
+      </div>
+      <p class="swap" aria-hidden="true">⇅</p>
+      <div class="field">
+        <label for="local">Ordinary date and time</label>
+        <input class="big-input" id="local" type="datetime-local" step="1" min="0001-01-01T00:00" max="9999-12-31T23:59:59">
+      </div>
+      <div class="field">
+        <label for="zone">in the time zone</label>
+        <select id="zone"></select>
+        <p class="hint" id="zone-note"></p>
+      </div>
+      <p class="row"><button class="btn solid" type="button" id="now">Back to now</button> <span class="muted" id="following">Following the clock.</span></p>
+    </div>
+    <div>
+      <dl class="results">
+        <div><dt>Stamp</dt><dd><code id="o-stamp"></code></dd><button class="btn small" type="button" data-copy="o-stamp" aria-label="Copy stamp">Copy</button></div>
+        <div><dt>Stamp, everyday</dt><dd><code id="o-stamp3"></code></dd><button class="btn small" type="button" data-copy="o-stamp3" aria-label="Copy everyday stamp">Copy</button></div>
+        <div><dt>Date</dt><dd><code id="o-date"></code></dd><button class="btn small" type="button" data-copy="o-date" aria-label="Copy date">Copy</button></div>
+        <div><dt>Time alone</dt><dd><code id="o-time"></code> <span class="muted">·</span> <code id="o-time5"></code></dd><button class="btn small" type="button" data-copy="o-time" aria-label="Copy time alone">Copy</button></div>
+        <div><dt>Said aloud</dt><dd class="words" id="o-spoken"></dd><span></span></div>
+        <div><dt>Modified Julian Date</dt><dd><code id="o-mjd"></code></dd><button class="btn small" type="button" data-copy="o-mjd" aria-label="Copy Modified Julian Date">Copy</button></div>
+        <div><dt>From the day number</dt><dd class="words" id="o-derived"></dd><span></span></div>
+        <div><dt>Where @ is not allowed</dt><dd><code id="o-restricted"></code></dd><button class="btn small" type="button" data-copy="o-restricted" aria-label="Copy restricted form">Copy</button></div>
+        <div><dt>ISO 8601, UTC</dt><dd><code id="o-iso"></code></dd><button class="btn small" type="button" data-copy="o-iso" aria-label="Copy ISO 8601 time">Copy</button></div>
+        <div><dt>Unix seconds</dt><dd><code id="o-unix"></code></dd><button class="btn small" type="button" data-copy="o-unix" aria-label="Copy Unix seconds">Copy</button></div>
+        <div><dt>In that time zone</dt><dd class="words" id="o-local"></dd><span></span></div>
+      </dl>
+      <div class="share">
+        <span class="label" id="share-label">A link to this moment</span>
+        <output id="share-url" aria-labelledby="share-label"></output>
+        <button class="btn" type="button" data-copy="share-url">Copy link</button>
+        <p class="hint">In a link the <code>@</code> is written <code>%40</code>, and the stamp never comes straight after <code>//</code>, where software would read it as a user name at an address.</p>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="callout">The converter needs JavaScript. By hand: the time is the seconds since midnight UTC divided by 86&nbsp;400; the day is counted from the Monday of ISO week 1.</p></noscript>
+</div>

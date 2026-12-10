@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get it — Earth Metric Time</title>
+<meta name="description" content="The Earth Metric Time specification, reference implementation and test vectors, and the libraries, apps and system tools in progress.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Get it — Earth Metric Time">
+<meta property="og:description" content="The Earth Metric Time specification, reference implementation and test vectors, and the libraries, apps and system tools in progress.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/get/">
+<link rel="canonical" href="https://earthmetrictime.com/get/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<script type="module" src="/assets/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/get/" aria-current="page">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">Get it</p>
+    <h1>The definition, and the code so far</h1>
+    <p class="lede">Earth Metric Time is a first draft. The specification and its test suite exist; the libraries, apps and system tools are being built in the open and are not ready to rely on.</p>
+  </header>
+
+  <section aria-labelledby="def-h">
+    <h2 id="def-h">The definition</h2>
+    <ul class="get-list">
+      <li><h3><a href="/spec/">Specification 1.0 (draft)</a></h3><span class="status ready">Draft</span><p>Two pages: the time scale, the calendar, the written forms, and the hazards of a stamp that looks like an e-mail address.</p></li>
+      <li><h3><a href="https://github.com/wrodenbusch/metric-time/blob/main/reference/emt_ref.py">Reference implementation</a></h3><span class="status ready">Draft</span><p>About two hundred lines of Python, integer arithmetic only. Where it and the prose disagree, it wins.</p></li>
+      <li><h3><a href="https://github.com/wrodenbusch/metric-time/tree/main/vectors">Conformance vectors</a></h3><span class="status ready">Draft</span><p>Several thousand instants from year −5000 to 20000, plus parsing and arithmetic cases. A library conforms when it passes all of them.</p></li>
+      <li><h3><a href="/assets/emt.js">This site’s JavaScript module</a></h3><span class="status ready">Passes the vectors</span><p>One dependency-free file, the one running the clock on these pages. <code>import * as emt from './emt.js'</code>, then <code>emt.formatStamp(emt.fromUnixMs(Date.now()))</code>.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="code-h">
+    <h2 id="code-h">Being built</h2>
+    <p class="honest">Everything below lives in <a href="https://github.com/wrodenbusch/metric-time">the code repository</a>. Nothing has been published to a package registry or an app store, and some of it has never been run on the platform it is written for. Each directory carries a <code>STATUS.md</code> saying exactly what was tested. If a link below leads nowhere yet, that part has not landed.</p>
+    <ul class="get-list">
+      <li><h3><a href="https://github.com/wrodenbusch/metric-time/tree/main/libs">Libraries</a></h3><span class="status">In progress</span><p><code>libs/</code> — one per language, each converting to and from the platform’s own date types and each required to pass the same vectors.</p></li>
+      <li><h3><a href="https://github.com/wrodenbusch/metric-time/tree/main/apps">Apps</a></h3><span class="status">In progress</span><p><code>apps/</code> — phone, watch and widget clocks.</p></li>
+      <li><h3><a href="https://github.com/wrodenbusch/metric-time/tree/main/os">Operating-system tools</a></h3><span class="status">In progress</span><p><code>os/</code> — command-line tools and hooks for showing EMT in a shell prompt, a status bar or a log line beside the ordinary timestamp.</p></li>
+      <li><h3><a href="https://github.com/wrodenbusch/metric-time/tree/main/research">Research</a></h3><span class="status ready">Written</span><p><code>research/</code> — the history, the population study of when the date should change, and the adversarial review the design was tested against.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="rules-h">
+    <h2 id="rules-h">If you implement it</h2>
+    <div class="cols">
+      <div><h3>Floor, and truncate</h3><p>Every division rounds toward minus infinity, and fractions are cut off, never rounded. In languages whose <code>/</code> and <code>%</code> truncate toward zero this is the likeliest bug.</p></div>
+      <div><h3>Never say “year”</h3><p>The year is a week-year and differs from the Gregorian year around New Year. Call the field <code>week_year</code> so nobody copies it across.</p></div>
+      <div><h3>A stamp is not an address</h3><p><code>2026@346.534</code> has the shape of an e-mail address. Never auto-link it, never put it after <code>//</code> in a URL, and keep ISO 8601 in machine logs alongside it.</p></div>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>

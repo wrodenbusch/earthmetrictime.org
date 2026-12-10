@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What time is it? — Earth Metric Time</title>
+<meta name="description" content="The way we tell time runs on five number bases at once; Earth Metric Time replaces it with one decimal number that everyone on Earth reads the same way.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="What time is it? — Earth Metric Time">
+<meta property="og:description" content="The way we tell time runs on five number bases at once; Earth Metric Time replaces it with one decimal number that everyone on Earth reads the same way.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/why/">
+<link rel="canonical" href="https://earthmetrictime.com/why/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<script type="module" src="/assets/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/" aria-current="page">Read</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<article class="prose">
+<h1>What time is it?</h1>
+<p>It is one of the most often asked questions anywhere, and it seems simple to answer. You look at your phone and read &quot;12:50&quot;.</p>
+<p>Twelve fifty is not a number. It is two numbers, and they do not share a base.</p>
+<h2 id="five-bases-at-once">Five bases at once</h2>
+<p>Take the whole system we use to say when something happens, and count how it counts.</p>
+<ul>
+<li><strong>Base 24</strong> for the hours of the day, in much of the world.</li>
+<li><strong>Base 12</strong> for the hours everywhere else, where the count runs 12, 1, 2 … 11, so that &quot;12&quot; is doing the job of zero. The months of the year are counted in twelves as well.</li>
+<li><strong>Base 2</strong> for AM and PM, which the twelve-hour clock needs in order to say which half of the day it means.</li>
+<li><strong>Base 60</strong> for minutes, and again for seconds.</li>
+<li><strong>Base 10</strong> for fractions of a second, and for counting the years.</li>
+</ul>
+<p>Then there are two counts with no fixed base at all. The days in a month may be 28, 29, 30 or 31. The days in a year may be 365 or 366. And running through all of it is the week, a cycle of seven that fits neither the month nor the year, so that your birthday falls on a different weekday every time.</p>
+<p>All of this is written in ordinary decimal digits and spoken as if it were an ordinary number. To say exactly when something happened takes six numbers, and then you have to add where you were standing, because the answer is different in the next country.</p>
+<p>We are so used to it that the strangeness is hard to see. A child learning to tell the time sees it clearly. So does anyone who has tried to work out how long it is from 10:45 to 2:10, or what the date will be in 45 days, or what time a call at &quot;three o&#39;clock&quot; means for the person at the other end.</p>
+<p>None of this was designed. Twenty-four comes from the Egyptians, who divided the night by the rising of stars and the day by a sundial, twelve parts each. Sixty comes from Babylonian arithmetic, borrowed by Greek astronomers for fractions. The months are what is left of a Roman calendar that once tried to follow the moon. Each layer was added underneath the last, and nothing was ever taken away.</p>
+<h2 id="one-number">One number</h2>
+<p>Earth Metric Time starts again from the one unit that nature gives us for free: the day.</p>
+<p>The time is simply how much of the day has gone, written as a decimal.</p>
+<p><code>.534</code> means 53.4 per cent of the day is behind us. That is the whole clock. There are no hours, no minutes and no AM or PM, and nothing to convert, because it is already a plain number. Half past the day is <code>.500</code>. A quarter of the way through is <code>.250</code>.</p>
+<p>The date works the same way. A year is a count of days, starting from zero. Today is day 346, so this moment is</p>
+<p><time class="stamp" datetime="2026-12-10T12:48:57.600Z"><code>2026@346.534</code></time></p>
+<p>which reads &quot;2026 at day 346.534&quot; — a year, and one decimal number saying how many days of it have passed. Want to know how long until day 360? Subtract. Want to know what day it will be in 45 days? Add. Want the day of the week? Every year begins on a Monday and there are no months to get in the way, so day 346 is a Thursday this year, next year, and every year.</p>
+<h2 id="one-clock">One clock</h2>
+<p>And there is only one of them.</p>
+<p>Earth Metric Time has a single clock for the whole planet. When it reads <code>.534</code> in Chicago it reads <code>.534</code> in Lagos, in Delhi and in Tokyo. There are no time zones and no daylight saving. Nobody&#39;s clock ever jumps forward or back. A meeting at <code>.600</code> is at <code>.600</code> for everyone invited.</p>
+<p>Life does not change; the label does. People still get up with the light and go to bed in the dark. A baker in Chicago still opens at dawn. She simply calls it <code>.520</code> in winter, where today she calls it 6:30.</p>
+<p>That is the claim, and it is a large one. It deserves three honest caveats straight away.</p>
+<p><strong>It is not new.</strong> Almost every part of this has been proposed before, some of it more than two centuries ago, by people including Lagrange, Poincaré and the inventor of time zones. Most of those attempts failed. <a href="/history/">The history</a> names them and says what is different now.</p>
+<p><strong>It has real costs.</strong> With one worldwide date, the date changes at breakfast time in Asia and in the early evening in the Americas. <a href="/objections/">The objections page</a> puts that and four other problems at full strength.</p>
+<p><strong>It does not have to replace anything to be useful.</strong> Earth Metric Time is an exact conversion of the international time standard, UTC. Every instant has one EMT reading and every EMT reading has one instant, with no tables to look up. You can put it on your wrist tomorrow next to the clock you already have.</p>
+<h2 id="what-is-different-this-time">What is different this time</h2>
+<p>Three things, and they are the reason to try again.</p>
+<p><strong>A clock now costs nothing.</strong> In 1795 France abandoned its ten-hour day partly because replacing every clock in the country would have been ruinously expensive. A clock today is a few lines of software on a device you already own. Trying a new one is free and takes a minute to undo.</p>
+<p><strong>Nothing here is invented.</strong> The day is the international standard day. The year is the week-based year already defined in the international date standard and already used by large retailers, by tax law, and wherever people plan by week number. There is no new meridian, no new starting date and no new rule for leap years. Earth Metric Time is only a different way of writing numbers the world has already agreed on.</p>
+<p><strong>The week is never broken.</strong> Every twentieth-century attempt to tidy the calendar wanted a &quot;blank day&quot; outside the week, and every one was stopped by people for whom an unbroken seven-day cycle is sacred. This calendar adds a whole week instead, every five or six years. Monday always follows Sunday.</p>
+<p><a href="/how-it-works/">How it works →</a></p>
+<hr>
+<p>Sources</p>
+<ul>
+<li>Origins of the 24-hour day and base-60 minutes: <a href="https://en.wikipedia.org/wiki/Hour">https://en.wikipedia.org/wiki/Hour</a> and <a href="https://en.wikipedia.org/wiki/Minute">https://en.wikipedia.org/wiki/Minute</a></li>
+<li>France&#39;s 1795 reasons for suspending decimal time (Prieur&#39;s note to the Convention), in <em>Procès-verbaux du Comité d&#39;instruction publique</em>, vol. 5: <a href="https://archive.org/details/procsverbauxdu05fran">https://archive.org/details/procsverbauxdu05fran</a></li>
+<li>The international date standard&#39;s week-based year (ISO 8601 working draft): <a href="https://www.loc.gov/standards/datetime/iso-tc154-wg5_n0038_iso_wd_8601-1_2016-02-16.pdf">https://www.loc.gov/standards/datetime/iso-tc154-wg5_n0038_iso_wd_8601-1_2016-02-16.pdf</a></li>
+<li>The fate of &quot;blank day&quot; calendars at the League of Nations: <a href="https://deriv.nls.uk/dcn23/1939/8435/193984356.23.pdf">https://deriv.nls.uk/dcn23/1939/8435/193984356.23.pdf</a></li>
+</ul>
+
+<nav class="pager" aria-label="More reading"><a class="next" href="/how-it-works/"><small>Next</small>How it works</a></nav>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>

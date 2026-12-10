@@ -45,7 +45,7 @@ Two things in that table deserve a second look, because they are the awkward par
 
 First, most of those numbers are not round. One hour is `.041666…` of a day, and a quarter of an hour is `.0104166…`. A decimal day does not divide neatly into the hours, half-hours and eight-hour shifts we are used to. In practice people on this clock would not open at `.375`; they would open at `.380`, or `.400`, and the working day would settle on round decimal numbers the way it once settled on round hours. But during any period when the two systems are used side by side, every conversion is approximate.
 
-Second, look at Sydney and Chicago. With one date for the whole world, the date does not change at everyone's midnight. In Sydney the working day begins on one date and ends on the next. In Chicago, Friday evening is already Saturday. This is the most serious objection to the whole idea, and it has [its own section](objections).
+Second, look at Sydney and Chicago. With one date for the whole world, the date does not change at everyone's midnight. In Sydney the working day begins on one date and ends on the next. In Chicago, Friday evening is already Saturday. This is the most serious objection to the whole idea, and it has [its own section](/objections/).
 
 ### Saying it
 
@@ -147,9 +147,9 @@ Earth Metric Time is not a new count of time. It is a way of writing the count t
 
 Every day is exactly 86,400 seconds. From 20 May 2027 the world's timekeepers will stop inserting leap seconds into UTC, so there will be no exceptions; the 27 leap seconds inserted between 1972 and 2016 are simply not representable.
 
-The full definition, with a reference implementation and test cases, is in the specification.
+The full definition, with a reference implementation and test cases, is in [the specification](/spec/). To convert any date and time, use the [converter](/convert/).
 
-[The history →](history)
+[The history →](/history/)
 
 ---
 

@@ -13,7 +13,7 @@ A proposal to change how people tell time should be met with suspicion. Plenty o
 
 **The objection.** With one date for the whole world, the date turns over at the same instant everywhere. For London that instant is midnight. For Tokyo it is nine in the morning. For Chicago it is six in the evening. A Sydney office would open on one date and close on the next. Friday night in New York would already be Saturday. "See you on Tuesday" would no longer be enough.
 
-This objection is very old. In 1884, when astronomers were being asked to give up their habit of starting the day at noon, a letter from the astronomer Wilhelm Valentiner was read to the international conference in Washington:
+This objection is very old. In 1884, when astronomers were being asked to give up their habit of starting the day at noon, a letter from a Professor Valentiner was read to the international conference in Washington:
 
 > "For all purposes of civil life one cannot begin the day in the middle of the day-light — that is to say, in the middle of that interval during which work is prosecuted."
 
@@ -30,6 +30,10 @@ The results:
 - The best instant on Earth is 23:00 UTC. Midnight UTC, which is what Earth Metric Time uses, is **six minutes per person** worse — about 2 per cent of the gap between the best choice and the worst.
 - At midnight UTC, about **one person in thirty** is in the nine-to-five part of their day. One hour later it would be nearly one in four, because China's working day would have begun.
 - The *worst* region of the day is the one the present date line is built on. If the world's date changed when it is midnight in the mid-Pacific, 96 per cent of humanity would be awake and more than a third would be at work.
+
+![Share of the world awake, at work and in daylight at each candidate instant](/assets/charts/01_shares_by_instant.png)
+
+You can see where the change falls in your own day with the [Your day](/your-day/) tool.
 
 What midnight UTC gives the world is three of the oldest ways of starting the day, one for each part of the globe:
 
@@ -63,7 +67,7 @@ It gets worse. Daylight saving does not go away either: an office that wants lig
 
 **The answer.** This is correct, and the pitch should never have said otherwise in so many words. The sun does not go away. What people in a place are doing still depends on where the sun is, and you will still want to know it.
 
-What changes is where the information lives and what can go wrong with it. Today the offset is baked into the clock itself, so that the same instant has several dozen different names, and every arrangement between two places involves a conversion that someone can get wrong. The rules behind those names are set by governments, change with little notice, and have to be distributed to every computer on Earth; the database that tracks them has been revised about 185 times. In March 2023 Lebanon changed its mind about daylight saving twice within a week, and for a few days the country had two times at once.
+What changes is where the information lives and what can go wrong with it. Today the offset is baked into the clock itself, so that the same instant has several dozen different names, and every arrangement between two places involves a conversion that someone can get wrong. The rules behind those names are set by governments, change with little notice, and have to be distributed to every computer on Earth; the database that tracks them has been revised about 185 times. In March 2023 Lebanon changed its plans for daylight saving at a few days' notice; the volunteers who maintain the database issued one update to follow the decision and, five days later, another to undo it.
 
 With one clock, an instant has one name. "Local hours" become an ordinary fact about a place, like its opening times or its weather — something you look up when you care, not something you must apply before you can read a clock. A meeting time needs no conversion. A timestamp needs no zone.
 
@@ -111,7 +115,7 @@ And the people who do calculate with time already have what they need. Astronome
 
 The case for a decimal day rests on the moments when you *do* have to work something out: how long until, how long since, what date it will be, what a time means for the person you are talking to. Those moments are a small part of anyone's life. They are also where every mistake with time is made. And they are becoming more common: more people than ever work, play and keep in touch across many time zones, and more of the clocks around us are read by machines, which calculate with time and do nothing else.
 
-**What has to be conceded.** That is an argument for Earth Metric Time as a tool for coordination and calculation. It is not an argument that it is easier for telling the time over breakfast. Whether a three-digit decimal is harder or easier to read at a glance than hours and minutes is not known: nobody has ever published a study of how people read a decimal clock, not even in the quarter-century since Swatch put one on thousands of wrists.
+**What has to be conceded.** That is an argument for Earth Metric Time as a tool for coordination and calculation. It is not an argument that it is easier for telling the time over breakfast. Whether a three-digit decimal is harder or easier to read at a glance than hours and minutes is not known: nobody has ever published a study of how people read a decimal clock, not even in the years since Swatch put one in the shops.
 
 ## Where that leaves it
 
@@ -119,7 +123,7 @@ Stated plainly: Earth Metric Time is a clean, exact, unambiguous way to write an
 
 That is enough to make it worth building, and worth being honest about.
 
-[Questions and answers →](faq)
+[Questions and answers →](/faq/)
 
 ---
 
@@ -127,7 +131,7 @@ Sources
 
 - Valentiner's letter and the 1884 conference: https://www.gutenberg.org/cache/epub/17759/pg17759.txt
 - Samoa crosses the date line (BBC, 2011): https://www.bbc.com/news/world-asia-16351377
-- The population study of the date-change instant: published with this project (method, data and charts on the study page). Population data: European Commission Global Human Settlement Layer; projections: UN World Population Prospects 2024.
+- The population study of the date-change instant: carried out for this project; its charts are reproduced on this site. Population data: European Commission Global Human Settlement Layer; projections: UN World Population Prospects 2024.
 - qntm, "So You Want To Abolish Time Zones": https://qntm.org/abolish
 - Sleep and schooling under India's single time zone: Maulik Jagnani, "Children's Sleep and Human Capital Production", *Review of Economics and Statistics*: https://gwern.net/doc/zeo/2024-jagnani.pdf
 - The time-zone database's change log, including Lebanon in 2023: https://data.iana.org/time-zones/tzdb/NEWS

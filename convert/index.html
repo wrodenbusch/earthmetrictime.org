@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converter — Earth Metric Time</title>
+<meta name="description" content="Convert any local date and time to an Earth Metric Time stamp and back, with the Modified Julian Date and a shareable link.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Converter — Earth Metric Time">
+<meta property="og:description" content="Convert any local date and time to an Earth Metric Time stamp and back, with the Modified Julian Date and a shareable link.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/convert/">
+<link rel="canonical" href="https://earthmetrictime.com/convert/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<script type="module" src="/assets/convert.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/" aria-current="page">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">Converter</p>
+    <h1>Any moment, both ways</h1>
+    <p class="lede">Change either side. The other follows, exactly: digits are cut off, never rounded.</p>
+  </header>
+  <div class="convert-grid">
+    <div>
+      <div class="field">
+        <label for="emt">Earth Metric Time</label>
+        <input class="big-input" id="emt" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="emt-hint emt-error" data-1p-ignore data-lpignore="true">
+        <p class="hint" id="emt-hint">A stamp (<code>2026@346.534</code>), a time alone (<code>534emt</code>, taken on the day shown), or a day count (<code>mjd61384.534</code>).</p>
+        <p class="hint error" id="emt-error" role="alert"></p>
+      </div>
+      <p class="swap" aria-hidden="true">⇅</p>
+      <div class="field">
+        <label for="local">Ordinary date and time</label>
+        <input class="big-input" id="local" type="datetime-local" step="1" min="0001-01-01T00:00" max="9999-12-31T23:59:59">
+      </div>
+      <div class="field">
+        <label for="zone">in the time zone</label>
+        <select id="zone"></select>
+        <p class="hint" id="zone-note"></p>
+      </div>
+      <p class="row"><button class="btn solid" type="button" id="now">Back to now</button> <span class="muted" id="following">Following the clock.</span></p>
+    </div>
+    <div>
+      <dl class="results">
+        <div><dt>Stamp</dt><dd><code id="o-stamp"></code></dd><button class="btn small" type="button" data-copy="o-stamp" aria-label="Copy stamp">Copy</button></div>
+        <div><dt>Stamp, everyday</dt><dd><code id="o-stamp3"></code></dd><button class="btn small" type="button" data-copy="o-stamp3" aria-label="Copy everyday stamp">Copy</button></div>
+        <div><dt>Date</dt><dd><code id="o-date"></code></dd><button class="btn small" type="button" data-copy="o-date" aria-label="Copy date">Copy</button></div>
+        <div><dt>Time alone</dt><dd><code id="o-time"></code> <span class="muted">·</span> <code id="o-time5"></code></dd><button class="btn small" type="button" data-copy="o-time" aria-label="Copy time alone">Copy</button></div>
+        <div><dt>Said aloud</dt><dd class="words" id="o-spoken"></dd><span></span></div>
+        <div><dt>Modified Julian Date</dt><dd><code id="o-mjd"></code></dd><button class="btn small" type="button" data-copy="o-mjd" aria-label="Copy Modified Julian Date">Copy</button></div>
+        <div><dt>From the day number</dt><dd class="words" id="o-derived"></dd><span></span></div>
+        <div><dt>Where @ is not allowed</dt><dd><code id="o-restricted"></code></dd><button class="btn small" type="button" data-copy="o-restricted" aria-label="Copy restricted form">Copy</button></div>
+        <div><dt>ISO 8601, UTC</dt><dd><code id="o-iso"></code></dd><button class="btn small" type="button" data-copy="o-iso" aria-label="Copy ISO 8601 time">Copy</button></div>
+        <div><dt>Unix seconds</dt><dd><code id="o-unix"></code></dd><button class="btn small" type="button" data-copy="o-unix" aria-label="Copy Unix seconds">Copy</button></div>
+        <div><dt>In that time zone</dt><dd class="words" id="o-local"></dd><span></span></div>
+      </dl>
+      <div class="share">
+        <span class="label" id="share-label">A link to this moment</span>
+        <output id="share-url" aria-labelledby="share-label"></output>
+        <button class="btn" type="button" data-copy="share-url">Copy link</button>
+        <p class="hint">In a link the <code>@</code> is written <code>%40</code>, and the stamp never comes straight after <code>//</code>, where software would read it as a user name at an address.</p>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="callout">The converter needs JavaScript. By hand: the time is the seconds since midnight UTC divided by 86&nbsp;400; the day is counted from the Monday of ISO week 1.</p></noscript>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>

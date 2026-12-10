@@ -1,0 +1,78 @@
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-dial">
+      <svg id="dial" aria-label="A dial showing the fraction of the day that has passed."></svg>
+      <p class="dial-caption"><span class="key-sun"></span>The hand is the Sun: where it points, it is midday. Its tip reads the time on the inner ring; the outer ring is this year, one stroke a day. The Earth is seen from above the North Pole. <span class="key-you"></span>&nbsp;marks roughly where your own clock puts you.</p>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">The time on Earth is</p>
+      <h1 class="face" id="face" role="img" aria-label="Earth Metric Time"><span class="dot" aria-hidden="true">.</span><span class="d" aria-hidden="true">–</span><span class="d" aria-hidden="true">–</span><span class="d" aria-hidden="true">–</span><span class="fine" aria-hidden="true"><span class="d"></span><span class="d"></span></span></h1>
+      <p class="hero-stamp"><time class="stamp" id="stamp"><code>–</code></time> <button class="btn small" type="button" data-copy="stamp">Copy</button> <span class="muted">or just <code id="time-alone">emt</code></span></p>
+      <p class="derived">Day <b id="d-day">–</b> is a <b id="d-weekday">–</b> in <b id="d-week">–</b>, <b id="d-quarter">–</b>. <span class="muted">(<span id="d-sum"></span>; <span id="d-left">–</span> days left in the year.)</span></p>
+      <p class="calibrate">Your own clock says <strong id="local-time">–</strong> on <strong id="local-date">–</strong> <span>(<span id="local-zone">your zone</span>)</span>. That is a local reading. The number above is not: it is the share of the day that has passed, and it is the same on every clock on Earth. Your midday is <code id="noon-emt">emt</code>; the date changes for you at <strong id="flip-local">–</strong>.</p>
+      <noscript><p class="callout">The clock needs JavaScript to tick. Everything it does is a short calculation on the UTC time: divide the seconds since midnight UTC by 86&nbsp;400.</p></noscript>
+    </div>
+  </div>
+</div>
+
+<section aria-labelledby="same-h">
+  <div class="wrap">
+    <h2 id="same-h">Seven clocks, one number</h2>
+    <p class="lede narrow-text">Local clocks describe where the Sun is for you. The worldwide clock describes when. A call at <code>600emt</code> is at <code>600emt</code> for everyone invited.</p>
+    <ul class="same" id="same" aria-label="Local clock times in seven cities, all at the same Earth Metric Time"></ul>
+  </div>
+</section>
+
+<section aria-labelledby="read-h">
+  <div class="wrap">
+    <h2 id="read-h">How to read a stamp</h2>
+    <div class="anatomy">
+      <div class="part p1"><span class="glyphs">2026</span><span class="what"><b><code>2026</code>The year</b>Counted in whole weeks, so it always starts on a Monday.</span></div>
+      <div class="part at"><span class="glyphs">@</span></div>
+      <div class="part p3"><span class="glyphs">346</span><span class="what"><b><code>346</code>The day</b>000 to 363. No months. The remainder after dividing by 7 is the weekday.</span></div>
+      <div class="part p4"><span class="glyphs">.534</span><span class="what"><b><code>.534</code>The time</b>53.4% of the day has passed. Said “five thirty-four E-M-T”.</span></div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Sizes worth knowing</h3>
+        <table class="units">
+          <thead><tr><th scope="col">Step</th><th scope="col">Called</th><th scope="col">In old units</th></tr></thead>
+          <tbody>
+            <tr><td><code>.1</code></td><td>a tenth of a day</td><td>2 h 24 min</td></tr>
+            <tr><td><code>.01</code></td><td>a hundredth</td><td>14 min 24 s</td></tr>
+            <tr><td><code>.001</code></td><td>a milliday</td><td>86.4 s</td></tr>
+            <tr><td><code>.00001</code></td><td>the tick above</td><td>0.864 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>What it is made of</h3>
+        <p>Nothing new. The time is ordinary UTC, divided by ten instead of by 24 and 60. The year and week are the ISO 8601 week calendar that payrolls and factories already use. Every reading converts exactly to the clock you have now, and back.</p>
+        <p>Digits are cut off, never rounded: <code>.534</code> means the instant lies somewhere inside that milliday.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="try-h">
+  <div class="wrap">
+    <h2 id="try-h">Try it on your own life</h2>
+    <div class="cards">
+      <a class="card" href="/convert/"><h3>Convert</h3><p>Any date and time to a stamp and back, with a link you can send.</p></a>
+      <a class="card" href="/your-day/"><h3>Your day</h3><p>Your waking and working hours on the worldwide clock, and when the date changes for you.</p></a>
+      <a class="card" href="/calendar/"><h3>Calendar</h3><p>The year as four quarters of thirteen weeks, with the leap week set apart.</p></a>
+      <a class="card" href="/get/"><h3>Get it</h3><p>The specification, the test suite, and the libraries and apps in progress.</p></a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="honest-h">
+  <div class="wrap">
+    <h2 id="honest-h">A proposal, with ancestors</h2>
+    <div class="honest">
+      <p>This is not a product and nobody is asked to switch. It is a carefully specified answer to an old question, and most of it has been tried: France ran decimal clocks in the 1790s, Swatch sold a single world time in 1998, and the Hanke–Henry calendar and Iceland’s old leap-week calendar both keep the year in whole weeks. All of them lost to habit, and this one may too.</p>
+      <p>It also has real costs. The hardest: with one date for the whole planet, the day number changes at about 6 pm in Chicago and 9 am in Tokyo. <a href="/your-day/">See when it changes for you</a>, then read <a href="{{objections}}">the objections, answered without spin</a>.</p>
+    </div>
+    {{read-list}}
+  </div>
+</section>

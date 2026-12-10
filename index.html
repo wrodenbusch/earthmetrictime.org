@@ -1,12 +1,133 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Earth Metric Time</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth Metric Time — one clock and one calendar for the whole Earth</title>
+<meta name="description" content="A proposal: one decimal clock and one calendar for the whole Earth. See the time everyone on the planet shares, right now.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Earth Metric Time — one clock and one calendar for the whole Earth">
+<meta property="og:description" content="A proposal: one decimal clock and one calendar for the whole Earth. See the time everyone on the planet shares, right now.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/">
+<link rel="canonical" href="https://earthmetrictime.com/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<link rel="modulepreload" href="/assets/dial.js">
+<link rel="modulepreload" href="/assets/earth.js">
+<script type="module" src="/assets/home.js"></script>
 </head>
 <body>
-  <h1>Earth Metric Time</h1>
-  <p>Coming soon.</p>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/" aria-current="page">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-dial">
+      <svg id="dial" aria-label="A dial showing the fraction of the day that has passed."></svg>
+      <p class="dial-caption"><span class="key-sun"></span>The hand is the Sun: where it points, it is midday. Its tip reads the time on the inner ring; the outer ring is this year, one stroke a day. The Earth is seen from above the North Pole. <span class="key-you"></span>&nbsp;marks roughly where your own clock puts you.</p>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">The time on Earth is</p>
+      <h1 class="face" id="face" role="img" aria-label="Earth Metric Time"><span class="dot" aria-hidden="true">.</span><span class="d" aria-hidden="true">–</span><span class="d" aria-hidden="true">–</span><span class="d" aria-hidden="true">–</span><span class="fine" aria-hidden="true"><span class="d"></span><span class="d"></span></span></h1>
+      <p class="hero-stamp"><time class="stamp" id="stamp"><code>–</code></time> <button class="btn small" type="button" data-copy="stamp">Copy</button> <span class="muted">or just <code id="time-alone">emt</code></span></p>
+      <p class="derived">Day <b id="d-day">–</b> is a <b id="d-weekday">–</b> in <b id="d-week">–</b>, <b id="d-quarter">–</b>. <span class="muted">(<span id="d-sum"></span>; <span id="d-left">–</span> days left in the year.)</span></p>
+      <p class="calibrate">Your own clock says <strong id="local-time">–</strong> on <strong id="local-date">–</strong> <span>(<span id="local-zone">your zone</span>)</span>. That is a local reading. The number above is not: it is the share of the day that has passed, and it is the same on every clock on Earth. Your midday is <code id="noon-emt">emt</code>; the date changes for you at <strong id="flip-local">–</strong>.</p>
+      <noscript><p class="callout">The clock needs JavaScript to tick. Everything it does is a short calculation on the UTC time: divide the seconds since midnight UTC by 86&nbsp;400.</p></noscript>
+    </div>
+  </div>
+</div>
+
+<section aria-labelledby="same-h">
+  <div class="wrap">
+    <h2 id="same-h">Seven clocks, one number</h2>
+    <p class="lede narrow-text">Local clocks describe where the Sun is for you. The worldwide clock describes when. A call at <code>600emt</code> is at <code>600emt</code> for everyone invited.</p>
+    <ul class="same" id="same" aria-label="Local clock times in seven cities, all at the same Earth Metric Time"></ul>
+  </div>
+</section>
+
+<section aria-labelledby="read-h">
+  <div class="wrap">
+    <h2 id="read-h">How to read a stamp</h2>
+    <div class="anatomy">
+      <div class="part p1"><span class="glyphs">2026</span><span class="what"><b><code>2026</code>The year</b>Counted in whole weeks, so it always starts on a Monday.</span></div>
+      <div class="part at"><span class="glyphs">@</span></div>
+      <div class="part p3"><span class="glyphs">346</span><span class="what"><b><code>346</code>The day</b>000 to 363. No months. The remainder after dividing by 7 is the weekday.</span></div>
+      <div class="part p4"><span class="glyphs">.534</span><span class="what"><b><code>.534</code>The time</b>53.4% of the day has passed. Said “five thirty-four E-M-T”.</span></div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Sizes worth knowing</h3>
+        <table class="units">
+          <thead><tr><th scope="col">Step</th><th scope="col">Called</th><th scope="col">In old units</th></tr></thead>
+          <tbody>
+            <tr><td><code>.1</code></td><td>a tenth of a day</td><td>2 h 24 min</td></tr>
+            <tr><td><code>.01</code></td><td>a hundredth</td><td>14 min 24 s</td></tr>
+            <tr><td><code>.001</code></td><td>a milliday</td><td>86.4 s</td></tr>
+            <tr><td><code>.00001</code></td><td>the tick above</td><td>0.864 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>What it is made of</h3>
+        <p>Nothing new. The time is ordinary UTC, divided by ten instead of by 24 and 60. The year and week are the ISO 8601 week calendar that payrolls and factories already use. Every reading converts exactly to the clock you have now, and back.</p>
+        <p>Digits are cut off, never rounded: <code>.534</code> means the instant lies somewhere inside that milliday.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="try-h">
+  <div class="wrap">
+    <h2 id="try-h">Try it on your own life</h2>
+    <div class="cards">
+      <a class="card" href="/convert/"><h3>Convert</h3><p>Any date and time to a stamp and back, with a link you can send.</p></a>
+      <a class="card" href="/your-day/"><h3>Your day</h3><p>Your waking and working hours on the worldwide clock, and when the date changes for you.</p></a>
+      <a class="card" href="/calendar/"><h3>Calendar</h3><p>The year as four quarters of thirteen weeks, with the leap week set apart.</p></a>
+      <a class="card" href="/get/"><h3>Get it</h3><p>The specification, the test suite, and the libraries and apps in progress.</p></a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="honest-h">
+  <div class="wrap">
+    <h2 id="honest-h">A proposal, with ancestors</h2>
+    <div class="honest">
+      <p>This is not a product and nobody is asked to switch. It is a carefully specified answer to an old question, and most of it has been tried: France ran decimal clocks in the 1790s, Swatch sold a single world time in 1998, and the Hanke–Henry calendar and Iceland’s old leap-week calendar both keep the year in whole weeks. All of them lost to habit, and this one may too.</p>
+      <p>It also has real costs. The hardest: with one date for the whole planet, the day number changes at about 6 pm in Chicago and 9 am in Tokyo. <a href="/your-day/">See when it changes for you</a>, then read <a href="/objections/">the objections, answered without spin</a>.</p>
+    </div>
+    <ol class="read-list"><li><a href="/why/"><span class="t">What time is it?</span><span class="s">The way we tell time runs on five number bases at once; Earth Metric Time replaces it with one decimal number that everyone on Earth reads the same way.</span></a></li><li><a href="/how-it-works/"><span class="t">How it works</span><span class="s">The clock is the fraction of the day elapsed, the date is a year and a day number, and both are exact conversions of the time standard the world already keeps.</span></a></li><li><a href="/history/"><span class="t">The people who tried before</span><span class="s">Decimal clocks, a single world time and a calendar of whole weeks have each been proposed, built and abandoned before; this is who tried, why they stopped, and what is different now.</span></a></li><li><a href="/objections/"><span class="t">The objections, honestly</span><span class="s">Five serious objections to Earth Metric Time, each stated at full strength and answered without spin, including what has to be conceded.</span></a></li><li><a href="/faq/"><span class="t">Questions and answers</span><span class="s">Short answers to the questions people ask first about Earth Metric Time.</span></a></li><li><a href="/oddities/"><span class="t">Oddities</span><span class="s">Fourteen true stories about what happens when clocks, calendars and human beings disagree.</span></a></li></ol>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
 </body>
 </html>

@@ -1,0 +1,122 @@
+// Behaviour checks in a real browser. Needs the site served on localhost:
+//   npm run serve   (in another shell)   then   node tools/check.mjs
+import { chromium } from 'playwright';
+import * as emt from '../assets/emt.js';
+const BASE = process.env.BASE || 'http://localhost:8377';
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+const results = [];
+const ok = (name, cond, extra = '') => { results.push([!!cond, name, extra]); };
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'America/Chicago', locale: 'en-US', permissions: ['clipboard-read', 'clipboard-write'] });
+const errors = [];
+const open = async (path) => {
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => errors.push(`${path}: ${e.message}`));
+  p.on('console', (m) => { if (m.type() === 'error') errors.push(`${path}: ${m.text()}`); });
+  await p.goto(BASE + path, { waitUntil: 'networkidle' });
+  return p;
+};
+
+// Home: the face agrees with the core, and is labelled the way it is spoken.
+let p = await open('/');
+await p.waitForTimeout(300);
+const before = emt.formatClock(emt.fromUnixMs(Date.now()), 3);
+const face = await p.locator('#face').innerText();
+const after = emt.formatClock(emt.fromUnixMs(Date.now()), 3);
+ok('home face shows the current milliday', face.replace(/\s/g, '').startsWith(before) || face.replace(/\s/g, '').startsWith(after), face);
+ok('home face is labelled as spoken', /E M T$/.test(await p.locator('#face').getAttribute('aria-label')));
+ok('home stamp is a <time> with a datetime, not a link', await p.locator('time#stamp[datetime] code').count() === 1 && await p.locator('a time, a code').count() === 0);
+ok('home shows the visitor’s zone and date change', (await p.locator('#flip-local').innerText()).includes('6:00') && (await p.locator('#local-zone').innerText()).includes('Chicago'));
+ok('seven city clocks', await p.locator('#same li').count() === 7);
+ok('dial drew a year ring with a leap week', await p.locator('#dial .yd').count() === 371 && await p.locator('#dial .yd.today').count() === 1);
+const t0 = await p.locator('#face').innerText();
+await p.waitForTimeout(1900);
+ok('the face ticks', t0 !== await p.locator('#face').innerText());
+await p.keyboard.press('Tab');
+ok('first Tab lands on the skip link', await p.evaluate(() => document.activeElement.className) === 'skip');
+await p.locator('.theme-toggle').click();
+ok('theme toggle switches and is remembered', await p.evaluate(() => document.documentElement.dataset.theme === localStorage.getItem('theme')));
+await p.evaluate(() => localStorage.removeItem('theme'));
+await p.close();
+
+// Converter.
+p = await open('/convert/?t=2026%40346.534');
+ok('shared link fills the stamp', await p.locator('#emt').inputValue() === '2026@346.53400');
+ok('shared link fills the local time', await p.locator('#local').inputValue() === '2026-12-10T06:48:57', await p.locator('#local').inputValue());
+ok('MJD shown', await p.locator('#o-mjd').innerText() === 'mjd61384.53400');
+ok('time alone shown', await p.locator('#o-time').innerText() === '534emt');
+ok('spoken form', (await p.locator('#o-spoken').innerText()) === 'five thirty-four E-M-T');
+await p.locator('#emt').fill('2027@000.5');
+ok('stamp -> local', (await p.locator('#local').inputValue()).startsWith('2027-01-04T06:00'), await p.locator('#local').inputValue());
+ok('share URL uses %40', (await p.locator('#share-url').innerText()).endsWith('/convert/?t=2027%40000.50000') && p.url().endsWith('?t=2027%40000.50000'), p.url());
+await p.locator('#local').fill('2027-01-01T00:00:00');
+ok('local -> stamp (1 Jan 2027 in Chicago is still week-year 2026)', await p.locator('#emt').inputValue() === '2026@368.25000', await p.locator('#emt').inputValue());
+await p.locator('#zone').selectOption('Asia/Tokyo');
+ok('zone change re-reads the instant', (await p.locator('#local').inputValue()).startsWith('2027-01-01T15:00'), await p.locator('#local').inputValue());
+await p.locator('#emt').fill('2025@364');
+ok('invalid stamp is refused politely', (await p.locator('#emt-error').innerText()).length > 10 && await p.locator('#emt').getAttribute('aria-invalid') === 'true');
+await p.locator('#emt').fill('mjd61384.534');
+ok('MJD accepted', await p.locator('#o-stamp3').innerText() === '2026@346.534');
+await p.locator('#emt').fill('250emt');
+ok('time alone accepted on the day shown', await p.locator('#o-stamp3').innerText() === '2026@346.250');
+await p.locator('[data-copy="o-stamp3"]').click();
+ok('copy button copies', await p.evaluate(() => navigator.clipboard.readText()) === '2026@346.250');
+await p.locator('#now').click();
+ok('back to now clears the query', !p.url().includes('?'));
+await p.close();
+
+// Your day.
+p = await open('/your-day/');
+ok('Chicago verdict', (await p.locator('#verdict').innerText()).includes('6:00 PM'), await p.locator('#verdict').innerText());
+await p.locator('[data-zone="Asia/Tokyo"]').click();
+ok('Tokyo: changes as work begins, at 9', /9:00 AM, just as your working day begins/.test(await p.locator('#verdict').innerText()), await p.locator('#verdict').innerText());
+await p.locator('[data-zone="Europe/London"]').click();
+ok('London: asleep', /asleep/.test(await p.locator('#verdict').innerText()));
+ok('schedule has six rows and one date-change row', await p.locator('#schedule tr').count() === 6 && await p.locator('#schedule tr.flip').count() === 1);
+ok('links to the objections page and shows the study charts', await p.locator('a[href="/objections/"]').count() >= 1 && await p.locator('figure img').count() === 3);
+await p.close();
+
+// Calendar.
+p = await open('/calendar/?y=2026');
+ok('2026: four quarters of 91 days and a leap week', await p.locator('#quarters .cal td').count() === 364 && await p.locator('#leap .cal td').count() === 7 && await p.locator('#leap').isVisible());
+const today = emt.fromUnixNs(emt.fromUnixMs(Date.now()));
+if (today.weekYear === 2026) ok('today is marked', (await p.locator('td.today a').innerText()).startsWith(String(today.day).padStart(3, '0')));
+ok('day cells link with %40', (await p.locator('#quarters .cal td a').first().getAttribute('href')) === '/convert/?t=2026%40000');
+await p.locator('#next').click();
+ok('2027 is a short year: no leap week', await p.locator('#leap').isHidden() && (await p.locator('#cal-year').innerText()) === '2027');
+await p.close();
+
+// Nothing anywhere is a mailto: link, even after scripts have run.
+for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/get/', '/read/', '/objections/', '/how-it-works/', '/spec/']) {
+  p = await open(path);
+  ok(`${path} has no mailto links and one h1`, await p.locator('a[href^="mailto:"]').count() === 0 && await p.locator('h1').count() === 1);
+  await p.close();
+}
+
+// Reduced motion: the hand does not animate.
+const calm = await browser.newContext({ reducedMotion: 'reduce' });
+p = await calm.newPage();
+await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+ok('reduced motion: no transition on the hand', await p.evaluate(() => getComputedStyle(document.querySelector('.dial .hand')).transitionDuration) === '0s');
+await calm.close();
+
+// Offline: once loaded, the clock still opens and ticks with the network gone.
+p = await open('/');
+await p.evaluate(() => navigator.serviceWorker.ready);
+await p.waitForTimeout(2500);
+await ctx.setOffline(true);
+try {
+  await p.reload({ waitUntil: 'load' });
+  await p.waitForTimeout(1200);
+  ok('offline: the clock reloads and shows the time', /^\.\d{3}/.test((await p.locator('#face').innerText()).replace(/\s/g, '')));
+  await p.goto(BASE + '/convert/', { waitUntil: 'load' });
+  await p.waitForTimeout(600);
+  ok('offline: the converter opens', /^\d{4}@\d{3}\.\d{5}$/.test(await p.locator('#emt').inputValue()));
+} catch (e) { ok('offline reload', false, e.message); }
+await ctx.setOffline(false);
+
+await browser.close();
+ok('no console or page errors', errors.length === 0, errors.join(' | '));
+for (const [pass, name, extra] of results) console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${pass || !extra ? '' : `  [${extra}]`}`);
+const failed = results.filter((r) => !r[0]).length;
+console.log(`${results.length - failed} of ${results.length} browser checks passed`);
+process.exit(failed ? 1 : 0);

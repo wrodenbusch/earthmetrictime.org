@@ -1,0 +1,73 @@
+<div class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">Your day in EMT</p>
+    <h1>Your hours on the world’s clock</h1>
+    <p class="lede">Nobody would get up at a different moment. The numbers on it change, and so does the moment the date turns over. Put in your usual hours and see both.</p>
+  </header>
+  <div class="day-grid">
+    <div>
+      <div class="field">
+        <label for="zone">Where you keep your clock</label>
+        <select id="zone"></select>
+        <p class="hint" id="zone-note"></p>
+      </div>
+      <div class="places" role="group" aria-label="Try another place">
+        <button class="btn small" type="button" data-zone="America/Chicago">Chicago</button>
+        <button class="btn small" type="button" data-zone="America/Sao_Paulo">São Paulo</button>
+        <button class="btn small" type="button" data-zone="Europe/London">London</button>
+        <button class="btn small" type="button" data-zone="Africa/Lagos">Lagos</button>
+        <button class="btn small" type="button" data-zone="Asia/Kolkata">Delhi</button>
+        <button class="btn small" type="button" data-zone="Asia/Tokyo">Tokyo</button>
+        <button class="btn small" type="button" data-zone="Australia/Sydney">Sydney</button>
+      </div>
+      <div class="hours">
+        <div class="field"><label for="wake">Wake</label><input id="wake" type="time" value="07:00"></div>
+        <div class="field"><label for="start">Work starts</label><input id="start" type="time" value="09:00"></div>
+        <div class="field"><label for="lunch">Lunch</label><input id="lunch" type="time" value="12:30"></div>
+        <div class="field"><label for="end">Work ends</label><input id="end" type="time" value="17:00"></div>
+        <div class="field"><label for="sleep">Sleep</label><input id="sleep" type="time" value="23:00"></div>
+      </div>
+      <div aria-live="polite">
+        <p class="verdict" id="verdict"></p>
+        <p id="verdict-detail"></p>
+      </div>
+      <table class="schedule">
+        <caption class="vh">Your day on your own clock and on the worldwide clock</caption>
+        <thead><tr><th scope="col">Your day</th><th scope="col">Your clock</th><th scope="col">Everyone’s clock</th></tr></thead>
+        <tbody id="schedule"></tbody>
+      </table>
+      <p class="muted" id="dst"></p>
+      <span id="ex-day" hidden>347</span>
+    </div>
+    <div class="day-dial">
+      <svg id="dial" aria-label="The worldwide day as a dial with your hours marked."></svg>
+      <p class="dial-caption">The whole ring is one worldwide day, starting at the top, where the date changes. The thick arc is your work, the thin line your waking hours, the dotted line your sleep. <span class="key-you"></span>&nbsp;is roughly where you are; the Sun is overhead where the hand points.</p>
+    </div>
+  </div>
+  <noscript><p class="callout">This page needs JavaScript. By hand: subtract your UTC offset from your clock time, then divide the hours by 24.</p></noscript>
+</div>
+
+<section aria-labelledby="cost-h">
+  <div class="wrap">
+    <h2 id="cost-h">The cost, stated plainly</h2>
+    <div class="honest">
+      <p>One date for the whole planet has to change at one instant, and for most people that instant is not in the night. In Chicago the day number turns over at about 6 pm; in Tokyo at 9 am, as work starts; in Sydney late in the morning. “Tuesday” stops meaning one stretch of daylight. This is the most serious objection to the proposal, and it does not go away with better software.</p>
+      <p>What can be said for midnight UTC is that every other instant is worse. A study of where people actually live found that the change at midnight UTC catches about 42% of humanity awake and under 4% at work, close to the best any single instant can do. One hour later, China is at its desks and the share at work jumps to 23%.</p>
+      <p><a href="{{objections}}">Read the objection at full strength, and what has to be conceded</a>.</p>
+    </div>
+    <div class="figs">
+      <figure>
+        <img src="/assets/charts/01_shares_by_instant.png" width="1540" height="784" loading="lazy" alt="Line chart: for each possible instant of a worldwide date change, the share of world population that would be awake, in daylight, or at work. All curves are lowest between 20:00 and 00:00 UTC. At midnight UTC about 42% are awake and under 4% are at work; at 12:00 UTC 96% are awake.">
+        <figcaption>Who is caught mid-day by the date change, for every instant it could be put at. Lower is better. Midnight UTC, the dashed line, sits at the edge of the good window.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/charts/03_split_depth.png" width="1540" height="784" loading="lazy" alt="Line chart: mean hours from the date change to the nearer end of a person's waking day, by instant. The minimum, about 0.6 to 0.8 hours, is at 23:00 UTC; midnight UTC is nearly as low; the worst instants, around 09:00 to 10:00 UTC, reach about 5 hours.">
+        <figcaption>How deep into the waking day the change cuts, averaged over everyone. Midnight UTC costs about six minutes per person more than the best possible instant.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/charts/06_future_population.png" width="1540" height="784" loading="lazy" alt="Chart of the share of world population awake at each candidate instant for the populations of 2025, 2050 and 2100. The share awake at midnight UTC falls from 42% to 35% to 26% as population shifts toward Africa.">
+        <figcaption>The same question for the populations projected for 2050 and 2100. As more of humanity lives in Africa, asleep at midnight UTC, the choice gets better rather than worse.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

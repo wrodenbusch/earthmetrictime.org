@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar — Earth Metric Time</title>
+<meta name="description" content="The Earth Metric Time year: four quarters of thirteen weeks, with a leap week in long years.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Calendar — Earth Metric Time">
+<meta property="og:description" content="The Earth Metric Time year: four quarters of thirteen weeks, with a leap week in long years.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/calendar/">
+<link rel="canonical" href="https://earthmetrictime.com/calendar/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<script type="module" src="/assets/calendar.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/" aria-current="page">Calendar</a><a href="/read/">Read</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">Calendar</p>
+    <div class="cal-head">
+      <h1 class="cal-year" id="cal-year">Year</h1>
+      <div class="row">
+        <button class="btn" type="button" id="prev">←</button>
+        <button class="btn" type="button" id="next">→</button>
+        <button class="btn" type="button" id="this-year" hidden>This year</button>
+        <button class="btn" type="button" id="greg" aria-pressed="true">Old-calendar dates</button>
+      </div>
+    </div>
+    <p class="cal-facts" id="cal-facts"></p>
+  </header>
+  <div class="quarters" id="quarters"></div>
+  <div class="leap" id="leap" role="group" aria-labelledby="leap-h" hidden>
+    <h3 id="leap-h"><span>Leap week</span><span>days 364–370</span></h3>
+    <p>A week, not a day, is what gets added: it keeps every year starting on a Monday. It belongs to no quarter. The next long years after this one: <span id="next-long"></span>.</p>
+  </div>
+  <noscript><p class="callout">The calendar is drawn by JavaScript. Its rule: day 000 is the Monday of the week containing 4 January; a year has 364 days, or 371 in 71 years out of every 400.</p></noscript>
+</div>
+
+<section aria-labelledby="cal-read-h">
+  <div class="wrap">
+    <h2 id="cal-read-h">Reading it</h2>
+    <div class="cols">
+      <div><h3>Every year is the same page</h3><p>Day 000 is always a Monday, day 346 always a Thursday. Each quarter is exactly thirteen weeks, so a quarter’s figures compare like with like. Counting starts at zero: weeks 00 to 51, quarters 0 to 3.</p></div>
+      <div><h3>The year number can differ</h3><p>The year is the ISO 8601 week-year, so around most New Years it disagrees with the old calendar for a few days: 1 January 2027 is <code>2026@368</code>. Convert through the instant, never by copying the year.</p></div>
+      <div><h3>What is given up</h3><p>Months, and with them “the 1st” and “the 15th”, which rents, salaries and laws are written in. The leap week also makes some years 2% longer than others. <a href="/objections/">Both are argued out here</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>
