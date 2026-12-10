@@ -37,7 +37,7 @@
       <dt>TAI, International Atomic Time</dt>
       <dd>The pure count of SI seconds. Computed after the fact by the International Bureau of Weights and Measures (BIPM) near Paris, as a weighted average of about 450 atomic clocks in some 80 laboratories, steered by the few caesium fountains and optical clocks that realise the second best. It has no leap seconds and is not broadcast directly.</dd>
       <dt>UTC, Coordinated Universal Time</dt>
-      <dd>TAI minus a whole number of seconds — 37 since the start of 2017 — so that civil time stayed within 0.9 seconds of the Earth’s rotation. It is what every country’s legal time is based on, offset by time zones. Each national laboratory keeps its own real-time copy, such as UTC(NIST) or UTC(NPL), within a few nanoseconds of the BIPM’s monthly calculation.</dd>
+      <dd>TAI minus a whole number of seconds — 37 since the start of 2017 — so that civil time stayed within 0.9 seconds of the Earth’s rotation. It is what every country’s legal time is based on, offset by time zones. Each national laboratory keeps its own real-time copy, such as UTC(NIST) or UTC(NPL), the best of them within a few nanoseconds of the BIPM’s monthly calculation.</dd>
       <dt>UT1</dt>
       <dd>Not an atomic scale at all: the Earth’s rotation angle, expressed as time. The International Earth Rotation and Reference Systems Service measures it with radio telescopes watching distant quasars. In December 2026 it is about 0.14 seconds behind UTC.</dd>
       <dt>GPS time</dt>
@@ -95,10 +95,10 @@
   <section class="sources" aria-labelledby="src-h">
     <h2 id="src-h">Sources</h2>
     <ol>
-      <li>BIPM, <a href="https://www.bipm.org/en/time-ref/tai">International Atomic Time</a> and <a href="https://www.bipm.org/en/time-ref/utc">Coordinated Universal Time</a>; <a href="https://www.bipm.org/en/time-ftp/circular-t">Circular T</a>.</li>
+      <li>BIPM, <a href="https://www.bipm.org/en/time-department/utc">Coordinated Universal Time (UTC)</a>: about 450 atomic clocks in some 80 laboratories; <a href="https://www.bipm.org/en/time-ftp/circular-t">Circular T</a>.</li>
       <li>IERS, <a href="https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat">Bulletin C</a> (UTC − TAI = −37&nbsp;s from 1 January 2017) and <a href="https://datacenter.iers.org/data/latestVersion/bulletinA.txt">Bulletin A</a> (UT1 − UTC).</li>
-      <li>GPS.gov, <a href="https://www.gps.gov/technical/icwg/IS-GPS-200N.pdf">IS-GPS-200</a>: GPS time, its 1980 epoch, and the UTC parameters broadcast to receivers.</li>
-      <li>IAU, <a href="https://www.iau.org/static/resolutions/IAU1991_French.pdf">Resolutions of 1991</a> (Recommendation IV): TT = TAI + 32.184&nbsp;s.</li>
+      <li>US Coast Guard Navigation Center, <a href="https://www.navcen.uscg.gov/sites/default/files/pdf/gps/IS-GPS-200N.pdf">IS-GPS-200</a>: GPS time, its 1980 epoch, and the UTC parameters broadcast to receivers.</li>
+      <li><a href="https://iers-conventions.obspm.fr/">IERS Conventions (2010)</a>, chapter 10, following IAU 1991 Resolution A4: TT = TAI + 32.184&nbsp;s.</li>
       <li>The Open Group, <a href="https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html#tag_04_16">POSIX Base Definitions, §4.16 Seconds Since the Epoch</a>.</li>
       <li>Google, <a href="https://developers.google.com/time/smear">Leap smear</a>: the 24-hour linear smear, noon to noon UTC.</li>
       <li>Cloudflare, <a href="https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/">How and why the leap second affected Cloudflare DNS</a> (2017).</li>

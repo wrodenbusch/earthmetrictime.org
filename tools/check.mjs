@@ -109,7 +109,7 @@ await p.keyboard.press('End');
 ok('science/second: End on the slider slows the wave to one a second', (await p.locator('#w-freq').innerText()).startsWith('1.00'), await p.locator('#w-freq').innerText());
 await p.locator('#detune').focus();
 await p.keyboard.press('Home');
-for (let i = 0; i < 100; i++) await p.keyboard.press('ArrowRight');
+for (let i = 0; i < 150; i++) await p.keyboard.press('ArrowRight');
 ok('science/second: tuned to the centre, nearly all atoms flip', (await p.locator('#r-frac').innerText()) === '100%', await p.locator('#r-frac').innerText());
 await p.locator('[data-step="2"]').focus();
 await p.keyboard.press('Enter');

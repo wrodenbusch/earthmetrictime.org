@@ -136,25 +136,25 @@ const CS = 9192631770;
   const slider = document.getElementById('detune');
   if (fig && slider) {
     fig.closest('.toy').dataset.ready = '';
-    const T = 0.5;          // seconds between the two passes through the cavity (illustrative)
+    const T = 1;            // seconds between the two passes through the cavity (about 1 s in NIST-F1)
     const W = 600, H = 220, L = 40, R = 16, Tp = 16, B = 40;
-    const X = (d) => L + (d + 5) / 10 * (W - L - R);
+    const X = (d) => L + (d + 3) / 6 * (W - L - R);
     const Y = (p) => Tp + (1 - p) * (H - Tp - B);
     // Ramsey pattern for two short pi/2 pulses: an envelope set by the pulse length,
     // fringes of spacing 1/T set by the time between them.
-    // (The pulse-length envelope, nearly flat over ±5 Hz for short pulses, is left out.)
+    // (The pulse-length envelope, nearly flat over ±3 Hz for short pulses, is left out.)
     const P = (d) => 0.5 * (1 + Math.cos(2 * Math.PI * d * T));
     fig.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const axis = el('g', {});
     axis.append(el('line', { x1: L, y1: Y(0), x2: W - R, y2: Y(0), class: 'hair-ink' }));
-    for (let d = -5; d <= 5; d++) {
+    for (let d = -3; d <= 3; d++) {
       axis.append(el('line', { x1: X(d), y1: Y(0), x2: X(d), y2: Y(0) + 4, class: 'hair-ink' }));
       axis.append(el('text', { x: X(d), y: Y(0) + 17, 'text-anchor': 'middle' }, d === 0 ? '0' : (d > 0 ? '+' : '−') + Math.abs(d)));
     }
     axis.append(el('text', { x: (L + W - R) / 2, y: H - 4, 'text-anchor': 'middle', class: 'serif' }, 'microwave frequency minus 9 192 631 770 Hz (hertz)'));
     axis.append(el('text', { x: 4, y: Y(1) + 4 }, '100%'), el('text', { x: 4, y: Y(0) + 4 }, '0%'));
     let d = '';
-    for (let i = 0; i <= 600; i++) { const x = -5 + i / 60; d += `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(P(x)).toFixed(1)}`; }
+    for (let i = 0; i <= 600; i++) { const x = -3 + i / 100; d += `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(P(x)).toFixed(1)}`; }
     const curve = el('path', { d, class: 'ink', 'stroke-width': 1.6 });
     const mark = el('g', {});
     const vline = el('line', { y1: Tp, y2: Y(0), class: 'accent-ink', 'stroke-dasharray': '3 3' });
@@ -169,9 +169,9 @@ const CS = 9192631770;
       dot.setAttribute('cx', X(det)); dot.setAttribute('cy', Y(p));
       $('r-det').textContent = `${det >= 0 ? '+' : '−'}${Math.abs(det).toFixed(2)} Hz`;
       $('r-frac').textContent = `${Math.round(p * 100)}%`;
-      $('r-say').textContent = Math.abs(det) < 0.05
+      $('r-say').textContent = Math.abs(det) < 0.03
         ? 'On the central peak: nearly every atom has flipped. The clock’s electronics keep the microwaves here, and count their oscillations.'
-        : Math.abs(det) > 0.95 && p > 0.9
+        : Math.abs(det) > 0.9 && p > 0.9
           ? 'A side peak looks almost as good — the clock tells them apart by the slowly fading envelope, which this sketch leaves out.'
           : 'Off the peak, fewer atoms flip. The clock nudges the frequency back towards the top.';
     }

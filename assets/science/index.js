@@ -2,7 +2,7 @@
 import '../common.js';
 
 const CS = 9192631770n;              // Hz, exact by definition (SI Brochure §2.3.1)
-const SR = 429228004229873n;         // Hz, CIPM recommended value for 87Sr (rounded to the hertz)
+const SR_mHz = 429228004229872992n;  // millihertz: CIPM recommended value for 87Sr (2025 update), 429 228 004 229 872.992 Hz
 const group = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
 const box = document.getElementById('counter');
@@ -15,7 +15,7 @@ if (box) {
   const paint = () => {
     const us = BigInt(Math.floor((performance.now() - t0) * 1000)); // microseconds since start
     $('cs-count').textContent = group((us * CS) / 1000000n);
-    $('sr-count').textContent = group((us * SR) / 1000000n);
+    $('sr-count').textContent = group((us * SR_mHz) / 1000000000n);
     $('s-count').textContent = (Number(us) / 1e6).toFixed(1);
     $('md-count').textContent = (Number(us) / 86.4e6).toFixed(3);
   };
