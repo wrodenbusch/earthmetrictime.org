@@ -164,8 +164,65 @@ await p.close();
   await plain.close();
 }
 
+// Science pages: each toy draws, and its controls work from the keyboard.
+p = await open('/science/');
+await p.waitForTimeout(400);
+ok('science: the caesium counter counts', Number((await p.locator('#cs-count').innerText()).replace(/\s/g, '')) > 1e9);
+await p.close();
+p = await open('/science/second/');
+await p.locator('#slow').focus();
+await p.keyboard.press('End');
+ok('science/second: End on the slider slows the wave to one a second', (await p.locator('#w-freq').innerText()).startsWith('1.00'), await p.locator('#w-freq').innerText());
+await p.locator('#detune').focus();
+await p.keyboard.press('Home');
+for (let i = 0; i < 150; i++) await p.keyboard.press('ArrowRight');
+ok('science/second: tuned to the centre, nearly all atoms flip', (await p.locator('#r-frac').innerText()) === '100%', await p.locator('#r-frac').innerText());
+await p.locator('[data-step="2"]').focus();
+await p.keyboard.press('Enter');
+ok('science/second: fountain stepper works by keyboard', await p.locator('[data-step="2"]').getAttribute('aria-pressed') === 'true' && await p.locator('#fountain-texts > p:not([hidden])').count() === 1);
+ok('science/second: accuracy chart drawn from its table', await p.locator('#acc-chart .acc-row').count() === await p.locator('#acc-table tbody tr').count());
+await p.close();
+p = await open('/science/earth/');
+await p.locator('#sid-sun').click();
+ok('science/earth: noon again at 24 h', (await p.locator('#sid-clock').innerText()) === '24 h 00 min 00 s');
+await p.locator('#eot-day').fill('307');
+ok('science/earth: early November, sundial about 16 minutes ahead', /ahead by 16 min/.test(await p.locator('#eot-val').innerText()), await p.locator('#eot-val').innerText());
+await p.locator('[data-lon="-87.63"]').click();
+ok('science/earth: Chicago noon in EMT, early November, is near 731emt', /^7[23][0-9]emt$/.test(await p.locator('#lon-emt [aria-hidden]').innerText()), await p.locator('#lon-emt').innerText());
+ok('science/earth: leap-second staircase drawn', await p.locator('#leap-fig path').count() >= 2);
+await p.close();
+p = await open('/science/relativity/');
+await p.locator('button[data-alt="20184"]').click();
+ok('science/relativity: GPS clock gains about 38.6 µs a day', (await p.locator('#o-net').innerText()) === '+38.6 µs a day', await p.locator('#o-net').innerText());
+await p.locator('button[data-alt="420"]').click();
+ok('science/relativity: space-station clock runs slow', (await p.locator('#o-net').innerText()).startsWith('−'));
+await p.locator('#height').focus();
+await p.keyboard.press('PageUp');
+ok('science/relativity: height slider responds to the keyboard', (await p.locator('#h-val').innerText()) !== '1.0 m');
+await p.close();
+p = await open('/science/scales/');
+await p.waitForTimeout(300);
+ok('science/scales: the board ticks with POSIX seconds and an EMT stamp', (await p.locator('#b-posix').innerText()).length >= 10 && /^\d{4}@\d{3}\.\d{5}$/.test(await p.locator('#b-emt').innerText()));
+await p.locator('#leap-t').fill('250');
+ok('science/scales: the leap second reads 23:59:60', (await p.locator('#l-utc').innerText()).includes('23:59:60'));
+await p.close();
+
+p = await open('/science/body/');
+await p.locator('#zone-pos').fill('100');
+await p.locator('#zone-day').fill('355');
+ok('science/body: west India in December, sunset about two hours later than the east edge', /^1 h [45]\d min$/.test(await p.locator('#z-later').innerText()), await p.locator('#z-later').innerText());
+ok('science/body: India uses the Jagnani estimate', /schoolchild/.test(await p.locator('#z-sleep').innerText()));
+await p.locator('[data-place="china"]').click();
+ok('science/body: China shows no invented figure', /no per-hour figure/.test(await p.locator('#z-sleep').innerText()));
+await p.locator('#work-wake').focus();
+await p.keyboard.press('Home');
+ok('science/body: chronotype sliders work from the keyboard, and social jetlag is shown', (await p.locator('#work-wake-out').innerText()) === '04:00' && /h|min/.test(await p.locator('#c-sjl').innerText()), await p.locator('#work-wake-out').innerText());
+ok('science/body: links to the objections and the study', await p.locator('a[href="/objections/"]').count() >= 1 && await p.locator('a[href="/study/"]').count() >= 1);
+await p.close();
+
 // Nothing anywhere is a mailto: link, even after scripts have run.
-for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/time/quirks/', '/get/', '/read/', '/objections/', '/how-it-works/', '/spec/']) {
+for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/time/quirks/', '/get/', '/read/', '/objections/', '/how-it-works/', '/spec/',
+  '/science/', '/science/second/', '/science/earth/', '/science/relativity/', '/science/scales/', '/science/body/']) {
   p = await open(path);
   ok(`${path} has no mailto links and one h1`, await p.locator('a[href^="mailto:"]').count() === 0 && await p.locator('h1').count() === 1);
   await p.close();
@@ -173,7 +230,8 @@ for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/ti
 
 // No page scrolls sideways on a phone.
 const ALL_PAGES = ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/time/quirks/', '/read/', '/get/', '/spec/', '/study/', '/why/', '/how-it-works/',
-  '/history/', '/objections/', '/faq/', '/oddities/', '/404.html', ...LAB_PATHS];
+  '/history/', '/objections/', '/faq/', '/oddities/', '/404.html', ...LAB_PATHS,
+  '/science/', '/science/second/', '/science/earth/', '/science/relativity/', '/science/scales/', '/science/body/'];
 for (const width of [360, 390]) {
   const phone = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'America/Chicago', locale: 'en-US' });
   const wide = [];

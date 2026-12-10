@@ -1,0 +1,155 @@
+<link rel="stylesheet" href="/assets/science/science.css">
+<div class="wrap">
+  <header class="sci-head">
+    <p class="eyebrow"><a href="/science/">Science</a> · <span class="sci-chapter-no">1</span></p>
+    <h1>What a second is</h1>
+    <p class="lede">For most of history the second was a slice of the day. Since 1967 it has been the other way round: the second comes from an atom, and the day is merely 86&nbsp;400 of them.</p>
+  </header>
+  <figure class="sci-hero">
+    <picture>
+      <source type="image/webp" srcset="/assets/science/fountain-800.webp 800w, /assets/science/fountain-1600.webp 1600w" sizes="(min-width: 75rem) 69rem, 100vw">
+      <img src="/assets/science/fountain-1600.webp" width="1600" height="900" alt="Cut-paper illustration: a slender tower in a moonlit observatory, with a fountain of glowing sparks rising inside it from where beams of light cross." fetchpriority="high">
+    </picture>
+    <figcaption class="muted">An impression of a caesium fountain, not a diagram of one. The diagram is further down.</figcaption>
+  </figure>
+</div>
+
+<div class="sci">
+  <section aria-labelledby="def-h">
+    <h2 id="def-h">The definition</h2>
+    <p>The current wording, in the international reference for units, is:</p>
+    <blockquote><p>The second, symbol s, is the SI unit of time. It is defined by taking the fixed numerical value of the caesium frequency Δ<i>ν</i><sub>Cs</sub>, the unperturbed ground-state hyperfine transition frequency of the caesium 133 atom, to be 9&nbsp;192&nbsp;631&nbsp;770 when expressed in the unit Hz, which is equal to s<sup>−1</sup>.</p></blockquote>
+    <p>In plain words: the outermost electron of a caesium atom can sit in one of two energy levels that differ by a tiny amount, set by how the electron’s magnetism lines up with that of the nucleus. Microwaves of exactly the right frequency flip the atom from one level to the other. Every caesium-133 atom in the universe, undisturbed, has the same flip frequency — and one second is 9&nbsp;192&nbsp;631&nbsp;770 cycles of that wave.</p>
+    <p>The number looks arbitrary because it was chosen to match the second already in use. When the atomic definition was adopted in 1967, the second was a fraction of the year 1900, measured by astronomers; caesium was counted against that, and the count was frozen.</p>
+
+    <div class="toy" id="wave-toy" aria-labelledby="wave-h">
+      <h3 id="wave-h">Slow it down until you can count it</h3>
+      <canvas id="wave" width="600" height="190" role="img" aria-label="A wave, drawn at the speed chosen with the slider."></canvas>
+      <div class="controls">
+        <div class="control">
+          <label for="slow">Slow the wave down</label>
+          <input type="range" id="slow" min="0" max="1000" step="1" value="0" aria-describedby="w-say">
+        </div>
+      </div>
+      <dl class="readouts">
+        <div><dt>Slowed by a factor of</dt><dd id="w-slow">real speed</dd></div>
+        <div><dt>Oscillations shown</dt><dd id="w-freq">9.19 billion a second</dd></div>
+        <div><dt>Counted since you moved it</dt><dd id="w-count">0</dd></div>
+      </dl>
+      <p class="say" id="w-say" aria-live="polite"></p>
+      <p class="nojs">With JavaScript, a slider slows the wave down. Slowed until it oscillates once a second, one real second would take 291 years to watch.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="fountain-h">
+    <h2 id="fountain-h">How a caesium fountain counts</h2>
+    <p>You cannot watch a single atom flip, and an atom that moves while you listen to it blurs the answer. The best caesium clocks solve both problems by throwing a cloud of very cold atoms gently upward, so that gravity brings it back down, and listening to it on the way up and again on the way down.</p>
+    <div class="toy" aria-labelledby="fountain-toy-h">
+      <h3 id="fountain-toy-h">A fountain in four steps</h3>
+      <svg id="fountain-fig" class="fountain-fig" role="img" aria-label="Diagram of a caesium fountain: a vertical tube with a trap at the bottom, a microwave cavity part-way up, and a detector."></svg>
+      <div class="steps" id="fountain-steps" role="group" aria-label="Steps">
+        <button class="btn small" type="button" data-step="0" aria-pressed="true">1. Cool</button>
+        <button class="btn small" type="button" data-step="1" aria-pressed="false">2. Toss</button>
+        <button class="btn small" type="button" data-step="2" aria-pressed="false">3. Listen twice</button>
+        <button class="btn small" type="button" data-step="3" aria-pressed="false">4. Count the flips</button>
+      </div>
+      <div id="fountain-texts" aria-live="polite">
+        <p class="step-text"><strong>Cool.</strong> Six laser beams, crossing at right angles in a vacuum, slow a cloud of about a hundred million caesium atoms until they are only about a millionth of a degree above absolute zero. A hot atom would rush through the apparatus in a blink; these drift.</p>
+        <p class="step-text"><strong>Toss.</strong> Tuning the vertical lasers slightly gives the cloud a push upward — like a ball thrown gently straight up — and the lasers are switched off so they cannot disturb it in flight.</p>
+        <p class="step-text"><strong>Listen twice.</strong> The atoms pass through a microwave cavity on the way up and again on the way down, about a second later. Two short listens a second apart pin the frequency down far more sharply than one long one could. (This trick, from Norman Ramsey, won a Nobel Prize.)</p>
+        <p class="step-text"><strong>Count the flips.</strong> At the bottom, a laser makes the atoms that flipped glow. If the microwaves were exactly on the caesium frequency, nearly all of them did. The top of the peak is flat, so the clock does not aim for it directly: it alternates tosses just below and just above, on the steep sides of the peak at half height, and adjusts the microwaves until both sides give the same count. Its output is those microwaves, counted.</p>
+      </div>
+    </div>
+
+    <div class="toy" aria-labelledby="ramsey-h">
+      <h3 id="ramsey-h">Tune the microwaves</h3>
+      <svg id="ramsey" role="img" aria-label="Graph: fraction of atoms flipped against the microwave frequency, a series of peaks with the tallest at zero offset."></svg>
+      <div class="controls">
+        <div class="control">
+          <label for="detune">Microwave frequency, offset from the caesium frequency</label>
+          <input type="range" id="detune" min="-300" max="300" step="2" value="70" aria-describedby="r-say">
+        </div>
+      </div>
+      <dl class="readouts">
+        <div><dt>Offset</dt><dd id="r-det">+0.70 Hz</dd></div>
+        <div><dt>Atoms flipped</dt><dd id="r-frac" class="hot">–</dd></div>
+      </dl>
+      <p class="say" id="r-say" aria-live="polite"></p>
+      <p class="nojs">With JavaScript you can tune the microwaves and watch the fraction of flipped atoms rise and fall in a series of peaks one hertz apart, tallest exactly at the caesium frequency.</p>
+    </div>
+    <p>The central peak is about half a hertz wide — out of more than nine billion. Averaging many tosses lets a clock find the top of that peak to within a tiny fraction of its width, which is how the best caesium fountains reach an uncertainty of about one part in 10<sup>16</sup>: they would gain or lose a second in roughly 300 million years.</p>
+    <p class="simplify"><strong>Simplified.</strong> The sketch assumes the atoms spend one second between the two passes and ignores the slow fade of the side peaks. Real fountains also correct for dozens of tiny effects — the warmth of the room’s own thermal glow, collisions between atoms, gravity’s effect on time (chapter 3) — and that list of corrections, not the counting, is where most of the work goes.</p>
+  </section>
+
+  <section aria-labelledby="optical-h">
+    <h2 id="optical-h">Optical clocks: finer ticks</h2>
+    <p>A clock can only divide time as finely as its ticks. Caesium ticks about nine billion times a second. Atoms such as strontium, ytterbium or a single aluminium ion have transitions that are driven not by microwaves but by light — visible red or yellow for strontium and ytterbium, ultraviolet for aluminium — whose waves oscillate tens of thousands of times faster: strontium’s red line about 429 trillion times a second, some 47&nbsp;000 times caesium’s rate.</p>
+    <figure class="toy sci-fig" aria-labelledby="lattice-cap">
+      <svg viewBox="0 0 600 150" role="img" aria-label="Diagram: a standing wave of light, like an egg box, with one atom resting in each trough.">
+        <path class="amber-ink" stroke-width="2" d="M10 85 C 35 35, 60 35, 85 85 S 135 135, 160 85 S 210 35, 235 85 S 285 135, 310 85 S 360 35, 385 85 S 435 135, 460 85 S 510 35, 535 85 S 585 135, 590 100"/>
+        <path class="amber-ink" stroke-width="2" opacity="0.45" d="M10 85 C 35 135, 60 135, 85 85 S 135 35, 160 85 S 210 135, 235 85 S 285 35, 310 85 S 360 135, 385 85 S 435 35, 460 85 S 510 135, 535 85 S 585 35, 590 70"/>
+        <g class="accent-fill">
+          <circle cx="47" cy="85" r="7"/><circle cx="122" cy="85" r="7"/><circle cx="197" cy="85" r="7"/><circle cx="272" cy="85" r="7"/><circle cx="347" cy="85" r="7"/><circle cx="422" cy="85" r="7"/><circle cx="497" cy="85" r="7"/><circle cx="572" cy="85" r="7"/>
+        </g>
+      </svg>
+      <figcaption id="lattice-cap">An optical lattice, drawn flat: laser light bouncing between mirrors makes a row of traps, and each holds atoms still while a second laser asks them the time. In a real clock thousands of strontium atoms are held in such a lattice, so all of them are interrogated at once and nothing moves them.</figcaption>
+    </figure>
+    <p>The best optical clocks now have estimated uncertainties below one part in 10<sup>18</sup> — they would drift by less than a second over a span longer than the age of the universe. They are so sensitive that lifting one by a centimetre changes its rate measurably (chapter 3). The best of them now beat the caesium realisation of the second by a factor of up to a hundred, so the metrologists who guard the second plan to redefine it. In October 2026 their general conference asked for a proposal for the new definition to be ready for its next meeting, in 2030 — while noting that there is not yet agreement on which atom, or which set of atoms, should take over. For now the second is still caesium’s.</p>
+  </section>
+
+  <section aria-labelledby="acc-h">
+    <h2 id="acc-h">Seven centuries of better clocks</h2>
+    <p>How much a good clock of each era would drift in a day. The scale is logarithmic: each step to the right is a clock ten times steadier.</p>
+    <div class="toy toy-wide" aria-labelledby="acc-cap">
+      <svg id="acc-chart" role="img" aria-label="Chart of clock drift per day through history; the data are in the table below."></svg>
+      <p class="nojs">The chart is drawn by JavaScript from the table below.</p>
+      <p class="say" id="acc-cap">Drift per day, logarithmic scale. Points are typical or best-reported figures for each kind of clock, rounded; see the table for what each one means.</p>
+    </div>
+    <details open>
+      <summary>The figures, and what each one means</summary>
+      <div class="table-scroll" tabindex="0" role="group" aria-label="Clock accuracy table">
+        <table class="data" id="acc-table">
+          <thead><tr><th scope="col">When</th><th scope="col">Clock</th><th scope="col">Drift per day, roughly</th></tr></thead>
+          <tbody>
+            <tr data-v="900"><td>1300s</td><td>Tower clock, verge and foliot</td><td>at least 15 minutes</td></tr>
+            <tr data-v="60"><td>1656</td><td>Huygens’s first pendulum clock</td><td>under a minute</td></tr>
+            <tr data-v="1"><td>1721</td><td>Graham’s temperature-compensated pendulum</td><td>about 1 second</td></tr>
+            <tr data-v="0.2"><td>1761</td><td>Harrison’s marine timekeeper, at sea</td><td>about a fifth of a second</td></tr>
+            <tr data-v="0.01"><td>1889</td><td>Riefler’s precision pendulum clock</td><td>a hundredth of a second</td></tr>
+            <tr data-v="0.000086"><td>1955</td><td>Essen and Parry’s caesium clock</td><td>about 1 part in 10<sup>9</sup>, as first reported: 86 µs</td></tr>
+            <tr data-v="0.5"><td>1970s–</td><td>Cheap quartz wristwatch</td><td>±15 seconds a month: 0.5 s</td></tr>
+            <tr data-v="0.0000000000095"><td>2014</td><td>NIST-F2 caesium fountain</td><td>1.1 parts in 10<sup>16</sup>: 10 ps</td></tr>
+            <tr data-v="0.0000000000000475"><td>2025</td><td>Aluminium-ion optical clock</td><td>5.5 parts in 10<sup>19</sup>: 0.05 ps</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="simplify"><strong>Rounded, and not all the same kind of number.</strong> The mechanical figures are NIST’s summaries of what the best clocks of each kind achieved; the wristwatch is a typical maker’s specification, put in for scale; the atomic figures are each clock’s estimated systematic uncertainty, converted to a day by multiplying by 86&nbsp;400. A sundial is left out on purpose: it does not drift, because it reads the Sun directly — its errors are the Earth’s, and are the subject of the next chapter.</p>
+  </section>
+
+  <section aria-labelledby="emt-h">
+    <h2 id="emt-h">What this means for a milliday</h2>
+    <p>Earth Metric Time’s milliday is 86.4 seconds, so it is defined, through UTC, as exactly 794&nbsp;243&nbsp;384&nbsp;928 caesium oscillations, and a day as a thousand of those. No clock on a phone or a wall gets near that precision on its own; they keep in step by asking the internet or a radio signal for the time, which traces back to the atomic clocks of laboratories around the world (chapter 4).</p>
+  </section>
+
+  <nav class="sci-pager" aria-label="Chapters">
+    <a href="/science/"><small>Back</small>The science of time</a>
+    <a class="next" href="/science/earth/"><small>Next: chapter 2</small>The Earth is a clock</a>
+  </nav>
+
+  <section class="sources" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ol>
+      <li>BIPM, <a href="https://www.bipm.org/en/publications/si-brochure">SI Brochure, 9th edition</a>, §2.3.1 (definition of the second) and Appendix 1 (the 1967 definition, Resolution 1 of the 13th CGPM).</li>
+      <li>S. R. Jefferts, T. P. Heavner and E. A. Donley, “<a href="https://tf.nist.gov/general/pdf/2189.pdf">Cesium primary frequency references</a>”, MAPAN 21, 191 (2006): cooling to about 1 µK with six beams, about 10<sup>8</sup> atoms, the second pass about 1 s after the first, a line width of order 1 Hz.</li>
+      <li>NIST, <a href="https://www.nist.gov/news-events/news/2014/04/nist-launches-new-us-time-standard-nist-f2-atomic-clock">NIST launches a new US time standard: NIST-F2</a> (2014); T. P. Heavner et al., “First accuracy evaluation of NIST-F2”, <a href="https://doi.org/10.1088/0026-1394/51/3/174">Metrologia 51, 174 (2014)</a>.</li>
+      <li>M. C. Marshall et al., “High-stability single-ion clock with 5.5×10<sup>−19</sup> systematic uncertainty”, <a href="https://doi.org/10.1103/hb3c-dk28">Physical Review Letters 135, 033201 (2025)</a>.</li>
+      <li>BIPM, <a href="https://www.bipm.org/en/publications/mises-en-pratique/standard-frequencies">Recommended values of standard frequencies</a> (strontium-87, 429&nbsp;228&nbsp;004&nbsp;229&nbsp;872.992&nbsp;Hz, 2025 list).</li>
+      <li>BIPM / CGPM, <a href="https://www.bipm.org/en/cgpm-2026/resolution-4">Resolution 4 of the 28th CGPM (2026), On the future definition of the second</a>.</li>
+      <li>N. F. Ramsey, <a href="https://www.nobelprize.org/prizes/physics/1989/ramsey/lecture/">Nobel lecture, 1989</a>: the separated-oscillatory-field method.</li>
+      <li>L. Essen and J. V. L. Parry, “An atomic standard of frequency and time interval”, <a href="https://doi.org/10.1038/176280a0">Nature 176, 280 (1955)</a>.</li>
+      <li>NIST, <a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-revolution">A walk through time: a revolution in timekeeping</a> (Huygens, Graham, Harrison, Riefler); a NIST article on the history of clocks in <a href="https://tf.nist.gov/general/pdf/2533.pdf">IEEE Instrumentation &amp; Measurement Magazine, August 2011</a> (verge and foliot, at least 15 minutes a day).</li>
+      <li>NIST, “<a href="https://tf.nist.gov/general/pdf/2276.pdf">The accuracy and stability of quartz watches</a>”, Horological Journal: ±15 seconds a month.</li>
+    </ol>
+  </section>
+</div>

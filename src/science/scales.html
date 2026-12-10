@@ -1,0 +1,108 @@
+<link rel="stylesheet" href="/assets/science/science.css">
+<div class="wrap">
+  <header class="sci-head">
+    <p class="eyebrow"><a href="/science/">Science</a> · <span class="sci-chapter-no">4</span></p>
+    <h1>The world’s time scales</h1>
+    <p class="lede">There is not one official time but a small family of them, each built for a job, each a fixed number of seconds from the others — except at a leap second, when they briefly disagree about what a minute is.</p>
+  </header>
+  <figure class="sci-hero">
+    <picture>
+      <source type="image/webp" srcset="/assets/science/scales-800.webp 800w, /assets/science/scales-1600.webp 1600w" sizes="(min-width: 75rem) 69rem, 100vw">
+      <img src="/assets/science/scales-1600.webp" width="1600" height="900" alt="Cut-paper illustration: five blank clock faces of different shapes hanging from one gold thread across a night sky, the middle one glowing." fetchpriority="high">
+    </picture>
+  </figure>
+</div>
+
+<div class="sci">
+  <section aria-labelledby="board-h">
+    <h2 id="board-h">The family, live</h2>
+    <div class="toy" id="board" aria-labelledby="board-cap">
+      <h3 id="board-cap">Right now, by your device’s clock</h3>
+      <dl class="readouts board">
+        <div><dt>TAI — International Atomic Time</dt><dd id="b-tai">–</dd></div>
+        <div><dt>TT — Terrestrial Time</dt><dd id="b-tt">–</dd></div>
+        <div><dt>GPS time</dt><dd id="b-gps">–</dd><dd id="b-gpsweek" class="small-dd">–</dd></div>
+        <div><dt>UTC — Coordinated Universal Time</dt><dd id="b-utc" class="hot">–</dd></div>
+        <div><dt>POSIX (Unix) time, seconds</dt><dd id="b-posix">–</dd></div>
+        <div><dt>Earth Metric Time</dt><dd><code id="b-emt">–</code></dd></div>
+      </dl>
+      <p class="say muted">Computed in your browser from its own clock, which is only as right as the last time it was set over the internet — usually to within a fraction of a second.</p>
+      <p class="nojs">With JavaScript, this board shows each time scale ticking. In December 2026, TAI is 37 seconds ahead of UTC, GPS time 18 seconds ahead, and TT 69.184 seconds ahead.</p>
+    </div>
+    <figure class="toy sci-fig" aria-labelledby="off-cap">
+      <svg id="offsets" role="img" aria-label="A line of seconds with UTC at zero, UT1 a fraction of a second behind it, GPS time 18 seconds ahead, TAI 37 seconds ahead and TT 69.184 seconds ahead."></svg>
+      <figcaption id="off-cap">The same scales on one line, drawn to scale, December 2026.</figcaption>
+    </figure>
+    <dl class="defs">
+      <dt>TAI, International Atomic Time</dt>
+      <dd>The pure count of SI seconds. Computed after the fact by the International Bureau of Weights and Measures (BIPM) near Paris, as a weighted average of about 450 atomic clocks in some 80 laboratories, steered by the few caesium fountains and optical clocks that realise the second best. It has no leap seconds and is not broadcast directly.</dd>
+      <dt>UTC, Coordinated Universal Time</dt>
+      <dd>TAI minus a whole number of seconds — 37 since the start of 2017 — so that civil time stayed within 0.9 seconds of the Earth’s rotation. It is what every country’s legal time is based on, offset by time zones. Each national laboratory keeps its own real-time copy, such as UTC(NIST) or UTC(NPL), the best of them within a few nanoseconds of the BIPM’s monthly calculation.</dd>
+      <dt>UT1</dt>
+      <dd>Not an atomic scale at all: the Earth’s rotation angle, expressed as time. The International Earth Rotation and Reference Systems Service measures it with radio telescopes watching distant quasars. In December 2026 it is about a tenth of a second behind UTC.</dd>
+      <dt>GPS time</dt>
+      <dd>Kept by the GPS system’s own clocks. It matched UTC on 6 January 1980 and has never taken a leap second since, so it stays exactly 19 seconds behind TAI and is now 18 seconds ahead of UTC. Receivers are told the difference and subtract it.</dd>
+      <dt>TT, Terrestrial Time</dt>
+      <dd>The time scale astronomers use for predicting where things will be in the sky: TAI plus exactly 32.184 seconds, a constant chosen so it joined smoothly onto the older Ephemeris Time.</dd>
+      <dt>POSIX time</dt>
+      <dd>The count of seconds since 1 January 1970 used by almost every computer, defined so that “each and every day shall be accounted for by exactly 86&nbsp;400 seconds”. It ignores leap seconds; how a system actually got through one was left to the system.</dd>
+      <dt>Earth Metric Time</dt>
+      <dd>An exact function of POSIX time: the day number, and the fraction of the 86&nbsp;400-second day that has passed. So it shares POSIX time’s blind spot for the 27 historical leap seconds, which it cannot represent — and from 20 May 2027, when UTC stops having leap seconds, that blind spot stops mattering.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="replay-h">
+    <h2 id="replay-h">Replay the last leap second</h2>
+    <p>At the end of 31 December 2016, UTC inserted one extra second. Here are five real seconds around it, as five different clocks counted them.</p>
+    <div class="toy toy-wide" aria-labelledby="replay-toy-h">
+      <h3 id="replay-toy-h">31 December 2016, around midnight UTC</h3>
+      <div class="controls">
+        <div class="control">
+          <label for="leap-t">Real time, one second at a time</label>
+          <input type="range" id="leap-t" min="0" max="499" step="5" value="150" aria-describedby="l-say">
+        </div>
+      </div>
+      <dl class="readouts board">
+        <div><dt>TAI</dt><dd id="l-tai">–</dd></div>
+        <div><dt>UTC</dt><dd id="l-utc" class="hot">–</dd></div>
+        <div><dt>POSIX, on a Linux-style clock</dt><dd id="l-posix">–</dd></div>
+        <div><dt>Earth Metric Time from that clock</dt><dd><code id="l-emt">–</code></dd></div>
+        <div><dt>POSIX, smeared over 24 hours</dt><dd id="l-smear">–</dd></div>
+        <div><dt>Earth Metric Time from that clock</dt><dd><code id="l-emt-smear">–</code></dd></div>
+      </dl>
+      <p class="say" id="l-say" aria-live="polite"></p>
+      <p class="nojs">During the leap second, UTC read 23:59:60. A Linux-style clock repeated the POSIX second 1483228799; a clock smeared over 24 hours, as Google’s were, ran slow by one part in 86&nbsp;401 from noon to noon and never repeated; TAI simply carried on.</p>
+    </div>
+    <p class="simplify"><strong>Two of many.</strong> There was no single way to do it. Linux kernels repeated a second; Google, Amazon and others smeared it out over hours, each in its own way; some systems simply stepped their clocks afterwards. The 2012 and 2016 leap seconds both took down well-known services. That disorder — every leap second handled differently by different machines — is one reason UTC is giving them up.</p>
+  </section>
+
+  <section aria-labelledby="path-h">
+    <h2 id="path-h">From caesium to your screen</h2>
+    <ol class="chain">
+      <li><strong>The second</strong> is realised by a dozen or so primary standards — caesium fountains, mostly — in national laboratories.</li>
+      <li><strong>TAI and UTC</strong> are computed each month by the BIPM from hundreds of clocks around the world, and published in a bulletin called Circular&nbsp;T, which tells each laboratory how far its own UTC(<i>k</i>) was off.</li>
+      <li><strong>National laboratories</strong> broadcast their UTC(<i>k</i>) by radio, by satellite and over the internet.</li>
+      <li><strong>Your phone or computer</strong> asks a time server, typically using the Network Time Protocol, or takes the time from GPS or the mobile network, and sets its own quartz clock — which then drifts until it asks again.</li>
+      <li><strong>Earth Metric Time</strong> is then one division: seconds since midnight UTC, over 86&nbsp;400.</li>
+    </ol>
+  </section>
+
+  <nav class="sci-pager" aria-label="Chapters">
+    <a href="/science/relativity/"><small>Before: chapter 3</small>Clocks that disagree</a>
+    <a class="next" href="/science/body/"><small>Next: chapter 5</small>The clock inside you</a>
+  </nav>
+
+  <section class="sources" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ol>
+      <li>BIPM, <a href="https://www.bipm.org/en/time-department/utc">Coordinated Universal Time (UTC)</a>: about 450 atomic clocks in some 80 laboratories; <a href="https://www.bipm.org/en/time-ftp/circular-t">Circular T</a>.</li>
+      <li>IERS, <a href="https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat">Bulletin C</a> (UTC − TAI = −37&nbsp;s from 1 January 2017) and <a href="https://datacenter.iers.org/data/latestVersion/bulletinA.txt">Bulletin A</a> (UT1 − UTC).</li>
+      <li>US Coast Guard Navigation Center, <a href="https://www.navcen.uscg.gov/sites/default/files/pdf/gps/IS-GPS-200N.pdf">IS-GPS-200</a>: GPS time, its 1980 epoch, and the UTC parameters broadcast to receivers.</li>
+      <li><a href="https://iers-conventions.obspm.fr/">IERS Conventions (2010)</a>, chapter 10, following IAU 1991 Resolution A4: TT = TAI + 32.184&nbsp;s.</li>
+      <li>The Open Group, <a href="https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html#tag_04_16">POSIX Base Definitions, §4.16 Seconds Since the Epoch</a>.</li>
+      <li>Google, <a href="https://developers.google.com/time/smear">Leap smear</a>: the 24-hour linear smear, noon to noon UTC.</li>
+      <li>Cloudflare, <a href="https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/">How and why the leap second affected Cloudflare DNS</a> (2017).</li>
+      <li>The <a href="/spec/">Earth Metric Time specification</a>, §1.</li>
+    </ol>
+  </section>
+</div>
