@@ -23,7 +23,7 @@ And nations have gone to remarkable lengths to share a weekday with their neighb
 
 **The answer.** There is no way to have one date for the world and also have it change at everyone's midnight. So the real question is which instant does the least harm. We measured it.
 
-Using a map of where all 8.2 billion people live, the position of the sun for each of them on every day of the year, and the legal clock time in every time zone, we scored every minute of the day as a candidate for the worldwide date change. The measure was how deeply the change cuts into each person's waking day: nothing if they are asleep, a little if they have just got up or are about to go to bed, a lot if it lands mid-afternoon.
+In [a study carried out for this project](/study/), using a map of where all 8.2 billion people live, the position of the sun for each of them on every day of the year, and the legal clock time in every time zone, we scored every minute of the day as a candidate for the worldwide date change. The measure was how deeply the change cuts into each person's waking day: nothing if they are asleep, a little if they have just got up or are about to go to bed, a lot if it lands mid-afternoon.
 
 The results:
 

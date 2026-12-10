@@ -73,13 +73,13 @@ For most of the world, no; for some, yes. It changes at midnight to 3 am in Euro
 You need to know their hours — roughly when their day starts on the shared clock. That is the same knowledge a time zone gives you, in a different form. What you no longer need is to convert the time itself: `.600` is `.600` for both of you.
 
 **Is this an official standard?**
-No. It is a proposal and a set of free tools. It is built entirely from official standards — the international UTC day, the ISO 8601 week-year, the astronomers' Modified Julian Date — but nobody has approved the combination.
+No. It is a proposal, with a published specification and tools still being built. It is built entirely from official standards — the international UTC day, the ISO 8601 week-year, the astronomers' Modified Julian Date — but nobody has approved the combination.
 
 **Do I have to give up my ordinary clock?**
 No, and you could not if you wanted to: the rest of the world runs on it. Earth Metric Time is an exact conversion of UTC, so the two always agree. Use it alongside.
 
 **Can I change the clock on my phone to this?**
-Not the built-in one. Phone and computer makers do not let other software replace the system clock. What you can have is a widget, a watch face, a menu-bar clock or a browser extension showing it next to the usual time.
+Not the built-in one. Phone and computer makers do not let other software replace the system clock. What is possible is a widget, a watch face or a menu-bar clock showing it next to the usual time; those are being built and are not yet released.
 
 ## For the technically minded
 

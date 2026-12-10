@@ -19,7 +19,7 @@ Earth Metric Time has one date for the whole planet, so the day number and the w
 
 The study's recommendation was to keep midnight UTC, and that is what the specification does. If the remaining improvement were ever wanted, the move would be one hour earlier, never later.
 
-![Line chart: for each possible instant of a worldwide date change, the share of world population awake, in daylight, or in working hours. All curves are lowest between 20:00 and 00:00 UTC.](/assets/charts/01_shares_by_instant.png)
+![Two bar charts of world population by longitude, one for a date change at 00:00 UTC and one for 23:00 UTC, with a band marking where it is night (23:00 to 07:00 by the Sun) and a band marking working hours (09:00 to 17:00). At 00:00 UTC the night band covers Europe, Africa and India; China, at 110 to 120 degrees east, lies just past its morning edge; the Americas sit between the two bands; almost nobody is in the working-hours band.](/assets/charts/07_longitude_vs_night.png)
 
 ## Three traditions at once
 
@@ -31,7 +31,7 @@ People have begun the day at sunset, at sunrise and at midnight. A change at mid
 | South and East Asia | 59% | 5 am (Pakistan), 5:30 (India), 7 am (Jakarta, Bangkok), 8 am (China), 9 am (Japan, Korea) | the sunrise day |
 | The Americas | 13% | 4 pm (Los Angeles, winter) to 9 pm (São Paulo) | the sunset day |
 
-Almost nobody has the change at mid-day. The people who feel it are the Americas, where it always falls in the late afternoon or evening, and East Asia, where it falls just as the day starts.
+Almost nobody has the change at mid-day; the exception is eastern Australia and New Zealand, under 1% of the world, where it falls between mid-morning and early afternoon. The others who feel it are the Americas, where it always falls in the late afternoon or evening, and East Asia, where it falls just as the day starts.
 
 ## How deep the change cuts
 
