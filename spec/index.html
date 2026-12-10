@@ -39,7 +39,7 @@
 </header>
 <main id="main">
 <article class="prose">
-<h1>Earth Metric Time — Specification 1.0 (draft 4)</h1>
+<h1>Earth Metric Time — Specification 1.0 (draft 5)</h1>
 <p>Earth Metric Time (EMT) writes any instant as plain decimal numbers that every person on
 Earth reads the same way: a year, a day number, and the fraction of the day elapsed.</p>
 <pre><code>2026@346.534        &quot;2026 at day 346.534&quot;
@@ -166,7 +166,10 @@ start is itself a whole nanosecond, so the rule only matters from 12 digits on.<
 not lose precision either write 14+ digits (18 is the maximum) or store the native instant and
 carry the stamp beside it (§4.3).</li>
 <li>Durations parse as <code>-?DIGITS[.DIGITS](d|md|ud|µd)</code>: no whitespace, no leading zeros beyond a
-single <code>0</code>, at most 18 fraction digits, result in signed nanoseconds truncated toward zero.
+single <code>0</code>, at most 18 fraction digits. The result is signed nanoseconds found by the same rule as for
+instants, applied to the magnitude: the smallest magnitude inside the written interval, else
+truncated toward zero — so <code>format(parse(s)) = s</code>, and 14 fraction digits of a day carry a
+nanosecond duration exactly.
 Formatting writes <code>ud</code>, never <code>µd</code>.</li>
 <li>Spoken English (optional for libraries; applications that speak a time must match the <code>spoken</code>
 vectors): the first digit as a word, then the last two digits as a number, then the letters
@@ -199,7 +202,7 @@ e-mail-redacting log scrubbers will otherwise delete it.</li>
 <li>Passes every case in <code>vectors/vectors.json</code>: all <code>instants</code> rows field-for-field (to the
 platform&#39;s instant resolution — a platform with microsecond instants tests the vectors it can
 represent and states so), all <code>parse_ok</code>, <code>parse_url_ok</code>, <code>time_ok</code>, <code>years</code>, <code>plus_years</code>,
-<code>durations</code>, <code>roundtrip</code>, <code>duration_ok</code>, and rejects every string in <code>parse_bad</code>, <code>time_bad</code>
+<code>durations</code>, <code>roundtrip</code>, <code>duration_ok</code>, <code>duration_roundtrip</code>, and rejects every string in <code>parse_bad</code>, <code>time_bad</code>
 and <code>duration_bad</code>.</li>
 <li>Obeys the naming rule (no bare <code>year</code>) and the no-float rule.</li>
 <li>Provides adapters to the platform&#39;s major date/time libraries that go through the instant.</li>
