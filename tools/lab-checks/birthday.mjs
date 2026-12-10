@@ -54,4 +54,9 @@ export default async function ({ open, ok }) {
   await q.keyboard.press('Enter');
   ok('birthday: example buttons work from the keyboard', await q.locator('#bd-date').inputValue() === '1582-10-15');
   await q.close();
+  // Local mean time is honoured to the second: noon in Paris on 24 Nov 1793 was 11:50:39 UTC.
+  const lmt = await open('/lab/birthday/?d=1793-11-24&t=12%3A00&z=Europe%2FParis');
+  const unix = (await lmt.locator('#r-unix').innerText()).replace(/[^0-9−-]/g, '').replace('−', '-');
+  ok('birthday: Paris mean time to the second (Unix −5557205361)', unix === '-5557205361', unix);
+  await lmt.close();
 }

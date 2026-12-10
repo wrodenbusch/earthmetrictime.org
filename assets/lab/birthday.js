@@ -163,7 +163,7 @@ export const jdnFromRd = (rd) => rd + 1721425;
 // this page's own address (?d=…), which is built here and sent to no one.
 // ======================================================================================
 if (typeof document !== 'undefined') {
-  const { tzOffsetMin, localZone, allZones, setStamp } = await import('../common.js');
+  const { localZone, allZones, setStamp } = await import('../common.js');
   const $ = (id) => document.getElementById(id);
   const DAY_MS = 86_400_000;
   const pad = (n, w = 2) => String(n).padStart(w, '0');
@@ -180,16 +180,33 @@ if (typeof document !== 'undefined') {
   const TIME_HINT = $('x-time').textContent;
   for (const z of zones) zoneEl.add(new Option(z.replace(/_/g, ' '), z));
 
+  /**
+   * Offset of a zone from UTC in milliseconds at an instant, to the second. (common.js rounds to
+   * whole minutes, which is fine for modern zones but not for local mean time before standard
+   * time: Paris mean time was 9 min 21 s ahead of Greenwich.)
+   */
+  const offFmt = new Map();
+  function tzOffsetMs(zone, ms) {
+    if (!offFmt.has(zone)) offFmt.set(zone, new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', era: 'short',
+      year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }));
+    const o = {};
+    for (const part of offFmt.get(zone).formatToParts(new Date(ms))) o[part.type] = part.value;
+    const y = /^B/.test(o.era || '') ? 1 - Number(o.year) : Number(o.year);
+    const d = new Date(0);
+    d.setUTCFullYear(y, Number(o.month) - 1, Number(o.day));
+    d.setUTCHours(Number(o.hour) % 24, Number(o.minute), Number(o.second), 0);
+    return d.getTime() - Math.floor(ms / 1000) * 1000;
+  }
   /** Wall-clock time in a zone -> Unix ms (the zone's rules, from the browser's time-zone data). */
   function zonedToUtc(y, mo, d, hh, mm, zone) {
     const guessDate = new Date(0);
     guessDate.setUTCFullYear(y, mo - 1, d);
     guessDate.setUTCHours(hh, mm, 0, 0);
     const guess = guessDate.getTime();
-    let off = tzOffsetMin(zone, new Date(guess));
-    let t = guess - off * 60000;
-    const off2 = tzOffsetMin(zone, new Date(t));
-    if (off2 !== off) t = guess - off2 * 60000;
+    const off = tzOffsetMs(zone, guess);
+    let t = guess - off;
+    const off2 = tzOffsetMs(zone, t);
+    if (off2 !== off) t = guess - off2;
     return t;
   }
   /** Today's civil date in the visitor's zone, as R.D. */
