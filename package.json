@@ -1,0 +1,19 @@
+{
+  "name": "earthmetrictime-site",
+  "private": true,
+  "type": "module",
+  "description": "The public website for Earth Metric Time (https://earthmetrictime.com)",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/vectors.test.mjs && node test/site.test.mjs",
+    "serve": "python3 -m http.server 8377"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "marked": "^18.4.1",
+    "playwright": "^1.65.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
