@@ -126,4 +126,6 @@ if (deck) {
   angle = (first / N) * 360;
   hand.style.transform = `rotate(${angle}deg)`;
   show(first, { announce: false, enter: false });
+  // A shared link lands on the deck, controls and all, not halfway down the card.
+  if (start >= 0) requestAnimationFrame(() => deck.scrollIntoView({ block: 'start' }));
 }

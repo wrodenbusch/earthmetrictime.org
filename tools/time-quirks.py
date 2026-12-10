@@ -48,8 +48,8 @@ page = f'''<div class="quirks">
         <svg class="spin-dial" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="rim" r="46"/><g class="ticks"></g><g class="hand"><line x1="0" y1="6" x2="0" y2="-38"/><circle r="4.5"/></g></svg>
         <span class="spin-label">Spin</span>
       </button>
+      <div class="chips" role="group" aria-label="Kinds of quirk"><button type="button" class="chip" data-kind="all" aria-pressed="true">All <span class="n">{len(q)}</span></button>{chips}</div>
       <div class="q-side">
-        <div class="chips" role="group" aria-label="Kinds of quirk"><button type="button" class="chip" data-kind="all" aria-pressed="true">All <span class="n">{len(q)}</span></button>{chips}</div>
         <p class="seen" id="seen"></p>
         <p class="q-nav"><button type="button" class="btn small" id="prev">Previous</button> <button type="button" class="btn small" id="next">Next</button> <span class="q-count" id="count"></span></p>
       </div>

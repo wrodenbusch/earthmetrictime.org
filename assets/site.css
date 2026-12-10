@@ -578,7 +578,10 @@ html:not(.js) .tl-now { display: none; }
 .q-era { font-size: 0.98rem; }
 .q-era::after { content: " \2192"; color: var(--accent); }
 .q-foot { font-size: 0.9rem; margin-top: 2.5rem; }
-.q-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.8rem; align-items: center; }
+.q-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem 1.8rem; align-items: center; }
+.q-controls .spin { grid-row: 1 / span 2; }
+.q-controls .chips { align-self: end; }
+.q-controls .q-side { align-self: start; }
 .spin { position: relative; width: 7.5rem; height: 7.5rem; flex: 0 0 auto; border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink); border-radius: 50%; }
 .spin-dial { width: 100%; height: 100%; display: block; }
 .spin-dial .rim { fill: var(--paper-2); stroke: var(--gold); stroke-width: 1.5; }
@@ -592,7 +595,7 @@ html:not(.js) .tl-now { display: none; }
 .spin-label { position: absolute; left: 0; right: 0; bottom: 1.35rem; text-align: center; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
 .spin:hover .spin-label { color: var(--accent); }
 .spin:hover .rim { stroke: var(--accent); }
-.q-side { flex: 1 1 18rem; min-width: 0; }
+.q-side { min-width: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .chip { font: inherit; font-size: 0.9rem; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; }
 .chip .n { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-left: 0.2rem; }
@@ -624,6 +627,15 @@ html:not(.js) .tl-now { display: none; }
   .spin-dial .hand { transition: transform 1.05s cubic-bezier(0.2, 0.75, 0.15, 1); }
   .quirk.enter { animation: quirk-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
   @keyframes quirk-in { from { opacity: 0; transform: translateY(0.8rem) scale(0.985); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 40rem) {
+  .q-controls { gap: 0.8rem 1rem; }
+  .spin { width: 5.6rem; height: 5.6rem; }
+  .spin-label { bottom: 0.95rem; font-size: 0.7rem; }
+  .q-controls .spin { grid-row: 1; }
+  .q-controls .q-side { grid-row: 1; grid-column: 2; align-self: center; }
+  .q-controls .chips { grid-row: 2; grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.15rem; padding: 0.1rem 1.15rem 0.4rem; scrollbar-width: thin; }
+  .chip { white-space: nowrap; }
 }
 .quirk-band { padding: 2.2rem 0 0.5rem !important; }
 .qb { display: flex; align-items: center; gap: 1.2rem 1.6rem; text-decoration: none; background: var(--paper-2); border-radius: 6px; padding: 1.1rem 1.4rem; }
