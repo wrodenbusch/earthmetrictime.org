@@ -1,0 +1,125 @@
+<div class="wrap">
+  <header class="lab-head">
+    <p class="lab-crumb"><a href="/lab/">Time lab</a> · Experiment 6</p>
+    <h1>Your birthday in every calendar</h1>
+    <p class="lede">One day has a different name in every calendar. Enter a date (a birthday, a wedding, the day something changed) and see what the Julian, Hebrew, Islamic and French Republican calendars call it. See its ISO week, its Earth Metric Time stamp and the astronomers’ day count. Find out what weekday your next birthday falls on in each calendar, and how many millidays old you are.</p>
+  </header>
+
+  <div class="lab-stage even bd-stage">
+    <div class="lab-panel">
+      <div class="lab-fields bd-fields">
+        <div class="field">
+          <label for="bd-date">Date (Gregorian)</label>
+          <input id="bd-date" type="date" min="0001-01-01" max="9999-12-31" value="1793-11-24" data-zone="Europe/Paris" aria-describedby="bd-error">
+        </div>
+        <div class="field">
+          <label for="bd-time">Time, if you know it</label>
+          <input id="bd-time" type="time" value="12:00">
+        </div>
+      </div>
+      <div class="field">
+        <label for="bd-zone">Where (time zone)</label>
+        <select id="bd-zone"></select>
+        <p class="hint" id="x-time">The zone’s historical rules come from your browser’s time-zone data, including local mean time before standard time, taken to the nearest minute (Paris mean time was 9 min 21 s ahead of Greenwich, so 1793 instants here can be up to a minute out).</p>
+      </div>
+      <p class="error" id="bd-error" hidden>That is not a date this page can read: use a Gregorian date from the year 1 to 9999.</p>
+      <div class="lab-row" role="group" aria-label="Examples">
+        <button class="btn small" type="button" id="bd-today">Today</button>
+        <button class="btn small" type="button" data-example="1793-11-24|12:00|Europe/Paris">Decimal time decreed, 1793</button>
+        <button class="btn small" type="button" data-example="1582-10-15||Europe/Rome">First Gregorian day, 1582</button>
+        <button class="btn small" type="button" data-example="1970-01-01|00:00|UTC">The Unix epoch</button>
+        <button class="btn small" type="button" data-example="1945-11-12||UTC">The worked example of 1990</button>
+      </div>
+
+      <div class="bd-age-box">
+        <p class="label">Millidays since then</p>
+        <p class="lab-big" id="bd-age">85 117 201.950</p>
+        <p class="hint" id="bd-age-next">A milliday is a thousandth of a day: 86.4 seconds.</p>
+      </div>
+
+      <p class="label">Share this date</p>
+      <p class="bd-share"><output id="bd-share">https://earthmetrictime.com/lab/birthday/?d=1793-11-24&amp;t=12%3A00&amp;z=Europe%2FParis</output></p>
+      <p class="hint">The date travels only in this page’s own address. Nothing is sent anywhere: every conversion runs in your browser.</p>
+    </div>
+
+    <div class="lab-panel bd-app">
+      <p class="label">The day</p>
+      <p class="lab-verdict" id="bd-headline">Sunday 24 November 1793</p>
+      <div class="table-scroll" tabindex="0" role="group" aria-label="The date in each calendar">
+        <table class="bd-table">
+          <thead><tr><th scope="col">Calendar</th><th scope="col">This date</th><th scope="col">Next birthday in that calendar</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Gregorian</th><td id="r-gregorian">Sunday 24 November 1793</td><td id="n-gregorian">—</td></tr>
+            <tr><th scope="row">Julian</th><td><span id="r-julian">13 November 1793</span><small id="x-julian">11 days behind the Gregorian on this date.</small></td><td id="n-julian">—</td></tr>
+            <tr><th scope="row">ISO week date</th><td id="r-iso">1793-W47-7</td><td id="n-iso">—</td></tr>
+            <tr><th scope="row">Earth Metric Time</th><td><span id="r-emt"><time class="stamp" datetime="1793-11-24T11:51:00Z"><code>1793@328.493</code></time></span><small id="x-emt">Day 328 of week-year 1793: in a calendar of whole weeks your birthday is a Sunday every year.</small></td><td id="n-emt">—</td></tr>
+            <tr><th scope="row">French Republican</th><td><span id="r-french">Quartidi 4 Frimaire an II</span><small id="x-french">A year the calendar was actually in force, with the year start that was kept.</small></td><td id="n-french">—</td></tr>
+            <tr><th scope="row">Hebrew</th><td id="r-hebrew">20 Kislev 5554 AM</td><td id="n-hebrew">—</td></tr>
+            <tr><th scope="row">Islamic, arithmetic</th><td id="r-islamic">19 Rabi II 1208 AH</td><td id="n-islamic">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">The Hebrew and Islamic days begin at sunset; the date shown is the one in force during the daylight of this civil date. The Islamic date is the arithmetic (tabular) calendar. The calendar used for religious dates follows the sighting of the new moon and can differ from it by a day or two.</p>
+
+      <dl class="lab-readout">
+        <div><dt>Julian Day</dt><dd id="r-jd">2376267.99375</dd><p class="note" id="x-jd">Julian Day Number of the date: 2 376 268. Julian Days begin at noon.</p></div>
+        <div><dt>Modified Julian Date (EMT’s one-number form)</dt><dd id="r-mjd"><code>mjd-23732.50625</code></dd></div>
+        <div><dt>Unix time (seconds)</dt><dd id="r-unix">−5 557 205 340</dd></div>
+        <div><dt>Swatch Internet Time</dt><dd id="r-beats">@535</dd></div>
+      </dl>
+
+      <p class="label">Worked out for this date</p>
+      <ul class="bd-facts" id="bd-facts">
+        <li>It was a Sunday, the 328th day of 1793.</li>
+        <li>It was day 654 843 counting from 1 January AD 1 (the “rata die” count calendar programmers use).</li>
+        <li>Twelve lunar months make a short year: since then about 240 Islamic years have begun, against about 233 Gregorian and 233 Hebrew years.</li>
+      </ul>
+    </div>
+  </div>
+  <noscript><p class="lab-noscript">Without JavaScript this page shows its worked example: 24 November 1793, the day the French Convention decreed the decimal day, at noon in Paris. With JavaScript you can enter any date.</p></noscript>
+
+  <div class="lab-try">
+    <h2>Try this</h2>
+    <ul>
+      <li>Press <em>First Gregorian day</em>. Under the Julian calendar the same day was 5 October 1582, because the reform dropped ten days.</li>
+      <li>Enter 29 February of a leap year and see where your next birthday lands in each calendar. Some of them have a 29 February, and some never do.</li>
+      <li>Look at the ISO and EMT rows. In a calendar of whole weeks, a date falls on the same weekday every year.</li>
+      <li>Enter a date late in December. Its ISO week can belong to the next year, and EMT follows the ISO year.</li>
+    </ul>
+  </div>
+</div>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap lab-explain">
+    <h2 id="how-h">How this works</h2>
+    <p>Every calendar here is a different set of names for one count of days. The page turns your date into that count, then names it in each calendar. The count is the one Nachum Dershowitz and Edward Reingold use in their 1990 paper <i>Calendrical Calculations</i>. Day 1 is Monday 1 January of the year 1 on the Gregorian calendar extended backwards, and the paper’s own example is day 710 347, which is 12 November 1945. The page checks itself against that example. 12 November 1945 is 30 October 1945 on the Julian calendar, Dhu al-Hijja 6, 1364 on the Islamic and Kislev 7, 5706 on the Hebrew, and it checks the last three against the paper’s figures.</p>
+    <h3>The calendars</h3>
+    <ul>
+      <li><strong>Gregorian and ISO week date</strong> come from the site’s own Earth Metric Time code, which passes the project’s conformance tests. The ISO week-numbering year is the EMT year, so the week date and the EMT day number are the same fact: week = day ÷ 7 + 1.</li>
+      <li><strong>Julian</strong>: a leap day every fourth year without exception, from the paper.</li>
+      <li><strong>Hebrew</strong>: the paper’s method. It takes the mean new moon of Tishri (29 days, 12 hours and 793 “parts” of 1/1080 hour apart), applies the four postponement rules that keep the new year off Sunday, Wednesday and Friday, and puts seven leap months into every nineteen years.</li>
+      <li><strong>Islamic</strong>: the paper’s arithmetic calendar. Months alternate 30 and 29 days, eleven years in thirty have an extra day, and 1 Muharram 1 AH is Friday 16 July 622 (Julian). In practice the month begins with the sighting of the new moon, so this is an approximation for religious dates.</li>
+      <li><strong>French Republican</strong>: by law each year began on the day of the autumn equinox at the Paris Observatory. For years I to XIV, when the calendar was in force, the page uses the year starts that were actually kept: 22 September 1792 for year I, a sixth complementary day in years III, VII and XI. Outside those years it uses the reformed rule Delambre drew up and Romme presented to the Committee of Public Education on 8 May 1795. That rule applies the Gregorian leap rules to the Republic’s years, with year 4000 a common year, but it was never adopted. The calendar was abolished on 1 January 1806, so later dates are what it <em>would</em> have said.</li>
+      <li><strong>Julian Day, Modified Julian Date, Unix time and Swatch beats</strong> are counts of the instant, not the date. Julian Day = Unix days + 2 440 587.5, starting at noon. The Modified Julian Date is Earth Metric Time’s own one-number form, from the EMT code. Swatch beats are thousandths of the day on UTC+1.</li>
+    </ul>
+    <h3>Left out, and why</h3>
+    <p>The <strong>Mayan Long Count</strong> is not here. A Long Count date depends on a correlation constant that ties it to our day count, and the project’s research archive holds no source for that constant or for the Long Count’s rules. A conversion we cannot source would only look exact. The French Republican calendar after 1805 is shown, but it is labelled as an extrapolation.</p>
+    <h3>Next birthdays</h3>
+    <p>“Next birthday” means the next time the same date comes round in <em>that</em> calendar, written back as a Gregorian date. A day that a year lacks moves to the nearest day the year has. 29 February moves to 28 February. Day 30 of a short Hebrew or Islamic month moves to the 29th. The sixth complementary day of the French Republic moves to the fifth. In a common Hebrew year, Adar II becomes Adar; this page gives someone born in the Adar of a common year Adar II in a leap year (a choice, not a ruling). An ISO week 53 becomes week 52. EMT uses its own specification’s rule: a leap-week day lands on day 363 in a short year.</p>
+    <h3>Sources</h3>
+    <ol class="lab-sources">
+      <li>N. Dershowitz and E. M. Reingold, “Calendrical Calculations”, <i>Software — Practice and Experience</i> 20(9), 899–928 (1990): the day count and the Julian, Islamic and Hebrew algorithms, with the worked example of 12 November 1945. Saved in the project’s research sources.</li>
+      <li>Wikipedia, “French Republican calendar” (saved copy in the research sources): the equinox rule, the year starts of years I–XIV, Delambre’s reformed rule as presented by Romme on 8 May 1795, the month and day names, abolition on 1 January 1806. It also provided cross-checks for 10 December 2026: 30 Kislev 5787, 29 Jumada al-thani 1448 by the tabular method, Julian 27 November 2026, Julian Day Number 2 461 385 and ISO 2026-W50-4.</li>
+      <li>The project’s research: <i>history.md</i> §10 (the decree of 4 frimaire an II, 24 November 1793) and §12 (Julian Day and the Modified Julian Date), <i>notes/cal-notes.md</i> §2 (the Republican calendar and the defects named when it was abolished), <i>history.md</i> §13 (Swatch Internet Time).</li>
+      <li>The bull <i>Inter gravissimas</i> (24 February 1582), removing ten days from October 1582: <i>research/notes/cal-notes.md</i> §8.</li>
+      <li>Earth Metric Time specification and reference code, for the stamp, the ISO week-year and the Modified Julian Date.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="lab-pager" aria-label="More experiments">
+    <a class="prev" href="/lab/dateline/"><small>Before</small>Chase the date</a>
+    <a class="next" href="/lab/zones/"><small>Next experiment</small>Who gets dark mornings</a>
+  </nav>
+</div>

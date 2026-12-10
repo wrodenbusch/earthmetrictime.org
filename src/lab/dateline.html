@@ -1,0 +1,125 @@
+<div class="wrap">
+  <header class="lab-head">
+    <p class="lab-crumb"><a href="/lab/">Time lab</a> · Experiment 5</p>
+    <h1>Chase the date</h1>
+    <p class="lede">Somewhere on Earth it is already tomorrow. Spin the Sun round the North Pole and watch the new date sweep west from the Pacific; fly a plane round the world and feel the calendar lurch under you. Then notice the one reading that never moves.</p>
+  </header>
+
+  <div class="lab-stage">
+    <figure class="lab-figure sticky dl-figure">
+      <svg id="dl-map" class="dl-map" role="img" aria-label="The Earth seen from above the North Pole, with the date line at the top and Greenwich at the bottom."></svg>
+      <figcaption class="hint">The Earth from above the North Pole: longitude 180° at the top, Greenwich at the bottom. The gold <span class="dl-key later" aria-hidden="true"></span> wedge holds the newest date; the dashed <span class="dl-key idl" aria-hidden="true"></span> line is the International Date Line (simplified) and the thin line from the centre is the midnight meridian. Drag the <span class="key-sun"></span>Sun or the plane.</figcaption>
+    </figure>
+
+    <div class="lab-panel">
+      <div class="lab-fields">
+        <div class="lab-control">
+          <label for="dl-date">Date (UTC)</label>
+          <input type="date" id="dl-date" value="2026-12-10">
+        </div>
+        <div class="lab-control dl-now-wrap">
+          <button type="button" class="btn small" id="dl-now">Now</button>
+        </div>
+      </div>
+      <div class="lab-control">
+        <label for="dl-time">Time <output id="dl-time-out" for="dl-time">11:00 UTC</output></label>
+        <input type="range" id="dl-time" min="0" max="1439" step="1" value="660">
+      </div>
+
+      <h2 class="dl-h">On the world’s clocks</h2>
+      <p class="lab-verdict" aria-live="polite"><strong id="dl-count">3</strong> calendar <span id="dl-count-words">dates</span> in use at once:</p>
+      <ul class="dl-real" id="dl-real">
+        <li>Friday 11 December 2026 — newest, in Kiritimati (UTC+14) and its neighbours</li>
+        <li>Thursday 10 December 2026</li>
+        <li>Wednesday 9 December 2026 — oldest, only on uninhabited Baker and Howland Islands (UTC−12)</li>
+      </ul>
+      <p class="label" id="dl-bar-label">Share of the Earth on each date, in the tidy zones of the open sea</p>
+      <div class="dl-bar" id="dl-bar" role="img" aria-labelledby="dl-bar-label"><span class="seg earlier" style="width:2.1%"></span><span class="seg later" style="width:97.9%"></span></div>
+      <ul class="dl-legend" id="dl-legend">
+        <li class="later"><span class="sw" aria-hidden="true"></span><span class="d">Thursday 10 December 2026</span><span class="p">97.9%</span></li>
+        <li class="earlier"><span class="sw" aria-hidden="true"></span><span class="d">Wednesday 9 December 2026</span><span class="p">2.1%</span></li>
+      </ul>
+
+      <h2 class="dl-h">The plane</h2>
+      <div class="lab-control">
+        <label for="dl-start">Start from</label>
+        <select id="dl-start"></select>
+      </div>
+      <div class="lab-control">
+        <label for="dl-lon">Longitude <output id="dl-lon-out" for="dl-lon">0°</output></label>
+        <input type="range" id="dl-lon" min="-180" max="180" step="1" value="0">
+      </div>
+      <div class="lab-row">
+        <button type="button" class="btn" data-fly="-1" aria-pressed="false">Fly west</button>
+        <button type="button" class="btn" data-fly="1" aria-pressed="false">Fly east</button>
+        <button type="button" class="btn small" id="dl-reset">Clear the ledger</button>
+      </div>
+      <dl class="lab-readout">
+        <div><dt>Where</dt><dd id="dl-p-pos">0°</dd></div>
+        <div><dt>Clock kept</dt><dd id="dl-p-zone">UTC, the zone of London</dd></div>
+        <div><dt>Local time</dt><dd class="lab-big" id="dl-p-clock">11:00</dd></div>
+        <div><dt>Local date</dt><dd id="dl-p-date">Thursday 10 December 2026</dd></div>
+        <div><dt>Earth Metric Time</dt><dd><time id="dl-p-emt" class="stamp" datetime="2026-12-10T11:00:00Z"><code>2026@346.458</code></time></dd>
+          <dd class="note">The same on the plane, in London and in Kiritimati. Where you are never changes it.</dd></div>
+        <div><dt>The EMT date changes at</dt><dd id="dl-p-flip">00:00 on the plane’s clock</dd></div>
+      </dl>
+      <p class="hint" id="dl-ledger">Nothing yet. Fly the plane and every clock change is counted here.</p>
+
+      <div class="lab-try">
+        <h2>Show me</h2>
+        <div class="lab-row">
+          <button type="button" class="btn small" data-story="samoa">Samoa deletes a Friday, 2011</button>
+          <button type="button" class="btn small" data-story="kiribati">Kiribati moves the line, 1994</button>
+          <button type="button" class="btn small" data-story="philippines">The Philippines skip a Tuesday, 1844</button>
+          <button type="button" class="btn small" data-story="alaska">Alaska’s two Fridays, 1867</button>
+          <button type="button" class="btn small" data-story="diomede">Tomorrow Island</button>
+          <button type="button" class="btn small" data-story="fogg">Fly Phileas Fogg’s way</button>
+        </div>
+        <p id="dl-story" hidden></p>
+        <dl class="lab-readout" id="dl-compare" hidden></dl>
+      </div>
+      <noscript><p class="lab-noscript">The map and the plane need JavaScript. The readings above are a worked example for 11:00 UTC on 10 December 2026, and the text below explains everything they would show.</p></noscript>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap lab-explain">
+    <h2>How this works</h2>
+    <p>Every place keeps a clock some whole number of hours (or half or quarter hours) away from Coordinated Universal Time. A new date begins wherever local clocks pass midnight. Because the Earth turns, the midnight line sweeps west round the globe once a day; the date line in the Pacific is where the date it leaves behind is finally torn off.</p>
+    <p>A worked example: at 11:00 UTC on Thursday 10 December 2026 it is 01:00 on Friday 11 December in Kiritimati, whose clocks run fourteen hours ahead of UTC; 11:00 on Thursday in London; and 23:00 on Wednesday 9 December on Baker and Howland Islands, twelve hours behind. Three dates at once. That happens every day from 10:00 to 12:00 UTC, because the clocks either side of the line span 26 hours, not 24 (from 10:00 to 11:00 UTC only, if you count inhabited places, since nobody lives on UTC−12). In the tidy, idealised nautical zones — 15° wide, centred on multiples of 15°, from twelve hours behind to twelve ahead, which is what the coloured wedges and the bar show — there are never more than two.</p>
+    <p>The plane keeps the real time zone of a city when it is over one, and otherwise the nautical zone for its longitude. Fly east and each zone puts the clock forward an hour; after 24 of them the date line takes a whole day back. Fly west and the opposite happens. Go once round the world without a date line, as sailors did before there was one, and you come home a day out with everyone who stayed behind.</p>
+
+    <h3>What Earth Metric Time changes</h3>
+    <p>Under Earth Metric Time there is one date for the whole Earth, and it changes at one instant: <code>.000</code>, which is 00:00 UTC, everywhere at once. The stamp on the plane never jumps, whichever way you fly. The date line disappears as a place.</p>
+    <p>It does not disappear as a cost. The date change still happens at some local hour, and under one worldwide date it happens in the middle of somebody’s day: in the evening in the Americas, in the morning in East Asia, around midday in New Zealand. The question “where does the date change?” stops having a place for an answer — the empty Pacific — and gets an instant instead, and there is no empty instant. Samoa, Kiribati, the Philippines and Alaska each gave up or repeated a day to share their neighbours’ weekday; under a single date, the working day across the Pacific and East Asia would straddle two date labels. The <a href="/your-day/">Your day</a> page shows the hour at which the date would change where you live.</p>
+
+    <h3>The stories</h3>
+    <ul>
+      <li><strong>Samoa, 2011.</strong> Samoa went to bed on Thursday 29 December and woke on Saturday 31; there was no Friday 30 December. Its prime minister wanted a working week shared with New Zealand and Australia. Samoa had crossed the line the other way in 1892.</li>
+      <li><strong>Kiribati, 1994.</strong> Until the end of 1994 the date line ran through the country, its capital and eastern islands almost a day apart. Kiribati moved the line round its eastern islands, creating the zones UTC+13 and UTC+14, which had not existed before.</li>
+      <li><strong>The Philippines, 1844.</strong> Monday 30 December 1844 was followed by Wednesday 1 January 1845: for three centuries the islands had kept the date of Mexico, their link to Spain.</li>
+      <li><strong>Alaska, 1867.</strong> On its sale to the United States, Alaska changed both its calendar (Julian to Gregorian) and its side of the date line.</li>
+      <li><strong>The Diomede Islands.</strong> Big Diomede (Russia) and Little Diomede (USA) are 3.8 km apart with the date line between them. Big Diomede is 21 hours ahead.</li>
+      <li><strong>Phileas Fogg, 1872.</strong> Jules Verne’s hero believes he has lost his wager, then learns that by travelling east he gained a day. Fiction, written twelve years before there was an agreed date line.</li>
+    </ul>
+    <p class="muted">The date line drawn here is simplified. It has never been fixed by any treaty, and runs where it does because the mid-Pacific is where it inconveniences the fewest people. The night shading uses the Sun’s declination from the same solar equations as the sundial experiment.</p>
+
+    <h3>Sources</h3>
+    <ol class="lab-sources">
+      <li>Time zones and their histories: the IANA time zone database, as built into your browser. It records Samoa’s missing day, Kiribati’s move, and the old clocks of Manila and Sitka.</li>
+      <li>Coastlines: Natural Earth 1:110m land, public domain, in the site’s north-polar projection.</li>
+      <li>Samoa 2011: BBC News, “Samoa and Tokelau skip a day for dateline change”, 30 December 2011.</li>
+      <li>Kiribati 1994, the Philippines 1844, Alaska 1867 and the date line’s status: Wikipedia, “Time in Kiribati” and “International Date Line”, retrieved 10 December 2026.</li>
+      <li>The Diomede Islands: Wikipedia, “Diomede Islands”. Phileas Fogg: Wikipedia, “Around the World in Eighty Days” (as fiction).</li>
+      <li>All of the above as gathered and checked in the project’s research notes (the history of time, its oddities, and where the day should start), which also discuss the choice between a place and an instant for the date change.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="lab-pager" aria-label="More experiments">
+    <a class="prev" href="/lab/calendar/"><small>Before</small>Build a calendar</a>
+    <a class="next" href="/lab/birthday/"><small>Next experiment</small>Your birthday in every calendar</a>
+  </nav>
+</div>

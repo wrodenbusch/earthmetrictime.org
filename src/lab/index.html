@@ -1,0 +1,40 @@
+<div class="wrap">
+  <header class="lab-head">
+    <p class="eyebrow">The time lab</p>
+    <h1>Pick up time and turn it over</h1>
+    <p class="lede">Nine experiments you can play with. Drag the Sun and watch a sundial’s shadow. Turn one clock and watch a dozen of history’s clocks follow. Count the day in base sixteen, or design a day of your own. Build a calendar and watch it drift. Fly round the world and catch the date changing under you. Find your birthday in every calendar, move a time-zone line and see who gets dark mornings, zoom from a caesium tick to the age of the universe, and lay your own day on the world clock.</p>
+  </header>
+  <img class="lab-banner" src="/assets/lab/lab-hero.webp" alt="A cut-paper workbench lit by a lamp: a sundial, an hourglass, a small orrery and a ring dial joined by a gold thread, under a night sky." width="1600" height="900">
+</div>
+
+<section aria-labelledby="exp-h">
+  <div class="wrap">
+    <h2 id="exp-h">The experiments</h2>
+    {{lab-cards}}
+  </div>
+</section>
+
+<section aria-labelledby="now-h">
+  <div class="wrap">
+    <h2 id="now-h">This moment, five ways</h2>
+    <p class="lede">The same instant, written by five different ideas of what a day is. Every one of them is exact; each page of the lab explains one of them.</p>
+    <dl class="lab-readout lab-now" id="now">
+      <div><dt>Your clock</dt><dd id="now-local">—</dd></div>
+      <div><dt>Earth Metric Time</dt><dd id="now-emt">—</dd></div>
+      <div><dt>French Revolutionary decimal time, Paris mean time</dt><dd id="now-french">—</dd></div>
+      <div><dt>Swatch Internet Time</dt><dd id="now-beats">—</dd></div>
+      <div><dt>The UTC day in sixteen hexadecimal hours</dt><dd id="now-hex">—</dd></div>
+    </dl>
+    <noscript><p class="lab-noscript">These readings need JavaScript. Every experiment below also explains, in words, what it would show.</p></noscript>
+  </div>
+</section>
+
+<section aria-labelledby="why-h">
+  <div class="wrap lab-explain">
+    <h2 id="why-h">Why a lab</h2>
+    <p>Earth Metric Time makes a few choices: one clock for the whole Earth, a day divided by ten, a calendar of whole weeks. The best way to judge choices like these is to try the alternatives with your own hands. Each experiment here lets you do that, and each tells you where its facts come from.</p>
+    <p>Nothing here argues that the old ways were foolish. Seasonal hours suited a world lit by the Sun; Italian hours told a farmer how much daylight was left. The lab shows what each system was good at, and what it cost.</p>
+    <p>All the arithmetic runs in your browser. The Earth Metric Time readings come from the same code that passes the project’s conformance tests; the Sun’s position comes from the equations behind the US National Oceanic and Atmospheric Administration’s solar calculator.</p>
+    <p class="muted">The pictures on this page and the experiment cards were made with an image generator, in the cut-paper style of the project’s film. The experiments themselves are drawn by code, to scale.</p>
+  </div>
+</section>

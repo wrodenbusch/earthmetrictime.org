@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 import * as emt from './assets/emt.js';
 import { refreshGet } from './tools/refresh-get.mjs';
+import { LAB } from './src/lab/pages.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://earthmetrictime.com';
@@ -49,6 +50,8 @@ const TOOLS = [
     title: 'Quirks of time', desc: 'Spin for a true story about how the world has measured time: lost days, two noons, a thirty-day February, date-line islands and software that broke on one morning.' },
   { slug: 'read', nav: 'Read', file: 'read.html',
     title: 'Read', desc: 'The case for Earth Metric Time, its history, the objections to it, and true stories about the oddities of time.' },
+  { slug: 'lab', nav: 'Lab', file: '../lab/index.html', script: 'lab/index.js', css: 'lab/lab.css',
+    title: 'Time lab', desc: 'Hands-on experiments with time: move the Sun over a sundial, turn one clock and watch history’s clocks follow, count the day in other bases, build a calendar, fly across the date line, find your birthday in every calendar, and more.' },
   { slug: 'get', nav: 'Get it', file: 'get.html',
     title: 'Get it', desc: 'The Earth Metric Time specification, reference implementation and test vectors, and the libraries, apps and system tools in progress.' },
 ];
@@ -209,7 +212,7 @@ const readList = docs.length
   ? `<ol class="read-list">${docs.map((d) => `<li><a href="/${d.slug}/"><span class="t">${esc(d.title)}</span>${d.summary ? `<span class="s">${esc(d.summary)}</span>` : ''}</a></li>`).join('')}</ol>`
   : `<p class="placeholder-note">The long-form pages are still being written. Until they arrive, <a href="/spec/">the specification</a> is the complete definition.</p>`;
 
-function layout({ slug, title, desc, body, script, preload = [], navSlug }) {
+function layout({ slug, title, desc, body, script, preload = [], navSlug, css }) {
   const path = slug ? `/${slug}/` : '/';
   const fullTitle = slug ? `${title} — Earth Metric Time` : title;
   const nav = TOOLS.filter((t) => t.nav).map((t) => `<a href="${t.slug ? `/${t.slug}/` : '/'}"${t.slug === navSlug ? ' aria-current="page"' : ''}>${t.nav}</a>`).join('');
@@ -241,7 +244,7 @@ function layout({ slug, title, desc, body, script, preload = [], navSlug }) {
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+${[].concat(css || []).map((c) => `<link rel="stylesheet" href="/assets/${c}">\n`).join('')}<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 ${['emt.js', 'common.js', ...preload].map((f) => `<link rel="modulepreload" href="/assets/${f}">`).join('\n')}
 <script type="module" src="/assets/${script || 'common.js'}"></script>
 </head>
@@ -322,6 +325,9 @@ const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven
   'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five'];
 const libCountWords = NUMBER_WORDS[libCount] || String(libCount);
 
+const labCards = () => `<ul class="lab-cards">` + LAB.map((t, i) => `<li><a href="/lab/${t.slug}/">` +
+  (t.img ? `<img src="/assets/lab/${t.img}" alt="" width="1600" height="900" loading="lazy">` : `<span class="lab-card-mark" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`) +
+  `<span class="t">${esc(t.title)}</span><span class="s">${esc(t.short)}</span></a></li>`).join('') + `</ul>`;
 const out = new Map(); // path -> contents
 const fill = (html) => html
   .replace(/\{\{badge:([\w/-]+)\}\}/g, (_, path) => badge(getItem(path)))
@@ -330,11 +336,15 @@ const fill = (html) => html
   .replaceAll('{{get-apps-other}}', () => { const r = getItems.filter((i) => i.group === 'apps' && !SPECIAL.has(i.path)); return r.length ? getList(r, '') : ''; })
   .replaceAll('{{get-os}}', () => getList(getItems.filter((i) => i.group === 'os' && !SPECIAL.has(i.path)), 'Nothing has landed in <code>os/</code> yet.'))
   .replaceAll('{{get-counts}}', getCounts)
-  .replaceAll('{{lib-count}}', libCountWords)
+  .replaceAll('{{lib-count}}', libCountWords).replaceAll('{{lab-cards}}', labCards)
   .replaceAll('{{objections}}', OBJECTIONS_HREF).replaceAll('{{read-list}}', readList).replaceAll('{{repo}}', REPO);
 
 for (const t of TOOLS) {
   out.set(t.slug ? `${t.slug}/index.html` : 'index.html', layout({ ...t, navSlug: t.navSlug ?? t.slug, body: fill(read(`src/pages/${t.file}`)) }));
+}
+// The time lab: one page per experiment under /lab/ (list in src/lab/pages.mjs).
+for (const t of LAB) {
+  out.set(`lab/${t.slug}/index.html`, layout({ css: ['lab/lab.css', ...(existsSync(join(ROOT, `assets/lab/${t.slug}.css`)) ? [`lab/${t.slug}.css`] : [])], ...t, slug: `lab/${t.slug}`, navSlug: 'lab', body: fill(read(`src/lab/${t.file}`)) }));
 }
 out.set('404.html', layout({ slug: '404', title: 'Not found', desc: 'No page at this address.', body: fill(read('src/pages/404.html')) }));
 

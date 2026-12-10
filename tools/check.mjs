@@ -2,6 +2,7 @@
 //   npm run serve   (in another shell)   then   node tools/check.mjs
 import { chromium } from 'playwright';
 import * as emt from '../assets/emt.js';
+import labChecks, { LAB_PATHS } from './check-lab.mjs';
 const BASE = process.env.BASE || 'http://localhost:8377';
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const results = [];
@@ -172,7 +173,7 @@ for (const path of ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/ti
 
 // No page scrolls sideways on a phone.
 const ALL_PAGES = ['/', '/convert/', '/your-day/', '/calendar/', '/time/', '/time/quirks/', '/read/', '/get/', '/spec/', '/study/', '/why/', '/how-it-works/',
-  '/history/', '/objections/', '/faq/', '/oddities/', '/404.html'];
+  '/history/', '/objections/', '/faq/', '/oddities/', '/404.html', ...LAB_PATHS];
 for (const width of [360, 390]) {
   const phone = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'America/Chicago', locale: 'en-US' });
   const wide = [];
@@ -201,6 +202,9 @@ for (const width of [360, 390]) {
   ok(`no horizontal overflow at ${width}px on any of ${ALL_PAGES.length} pages`, wide.length === 0, wide.join(' | '));
   await phone.close();
 }
+
+// The time lab: every experiment page, and one assertion or more per experiment.
+await labChecks({ browser, open, ok, BASE });
 
 // Reduced motion: the hand does not animate.
 const calm = await browser.newContext({ reducedMotion: 'reduce' });

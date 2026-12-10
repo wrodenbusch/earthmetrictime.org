@@ -1,0 +1,62 @@
+/* Build a calendar (/lab/calendar/). Shared lab styles are in lab.css. */
+.cal-h { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 0.7rem; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; }
+.lab-panel .cal-h ~ .cal-h { margin-top: 2rem; }
+.cal-stage { padding-top: 0.5rem; }
+.cal-rule { border: 1px solid var(--line); border-radius: 4px; padding: 0.6rem 1rem 0.8rem; margin: 0.4rem 0 0; min-width: 0; }
+.cal-rule legend { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0 0.4rem; }
+.cal-sentence { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.5rem; font-size: 1.08rem; line-height: 1.5; }
+.cal-sentence input[type="number"] { width: 5.2rem; min-height: 2.2rem; font-size: 1.05rem; text-align: center; padding: 0.15rem 0; }
+.cal-sentence select { width: auto; max-width: 100%; min-height: 2.2rem; font-size: 1rem; padding: 0.15rem 0; }
+.cal-sentence input[aria-invalid="true"] { border-bottom-color: var(--accent); border-bottom-width: 2px; }
+.cal-rule-name { font-size: 1.5rem; line-height: 1.2; margin: 0 0 0.3rem; }
+#rule-note { margin: 0 0 1rem; }
+
+.cal-figure { margin: 0.3rem 0 0.8rem; }
+#chart, #wobble-chart { overflow: visible; touch-action: auto; }
+#chart text, #wobble-chart text { font-family: var(--mono); fill: var(--muted); font-size: 12px; }
+#chart, #wobble-chart { width: 100%; height: auto; }
+#chart .ylab, #wobble-chart .ylab { text-anchor: end; dominant-baseline: central; }
+#chart .xlab, #wobble-chart .xlab { text-anchor: middle; }
+#chart .axis-name { font-family: var(--serif); font-size: 13px; text-anchor: start; }
+#chart .grid, #wobble-chart .grid { stroke: var(--hair); stroke-width: 1; }
+#chart .zero { stroke: var(--ink); stroke-width: 1; opacity: 0.6; }
+#chart .tick { stroke: var(--line); }
+#chart .cmp { fill: none; stroke: var(--muted); stroke-width: 1.3; opacity: 0.6; stroke-linejoin: round; }
+#chart .cmp-gregorian, .cal-swatch .cmp-gregorian { stroke-dasharray: 4 3; }
+#chart .cmp-revised, #chart .cmp-pax, .cal-swatch .cmp-revised, .cal-swatch .cmp-pax { stroke-dasharray: 1.5 3; }
+#chart .cmp-egyptian, #chart .cmp-symmetry, .cal-swatch .cmp-egyptian, .cal-swatch .cmp-symmetry { stroke-dasharray: 9 3 2 3; }
+.lab-figure svg.cal-swatch, .cal-swatch { display: inline-block; width: 1.9em; height: 0.6em; vertical-align: 0.05em; margin-right: 0.35em; overflow: visible; }
+.cal-swatch .cmp { stroke: var(--muted); stroke-width: 1.6; }
+#chart .main, #wobble-chart .main { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+#wobble-chart .main { stroke-width: 1.6; }
+#chart .end { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+#chart .cmp-label { font-family: var(--serif); font-size: 13px; fill: var(--muted); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.cal-caption { font-size: 0.9rem; color: var(--muted); line-height: 1.45; margin-top: 0.5rem; }
+.key-line { display: inline-block; width: 1.4em; height: 0; vertical-align: 0.3em; border-top: 2.5px solid var(--accent); margin: 0 0.2em 0 0.4em; }
+.key-line.cmp { border-top: 1px solid var(--muted); opacity: 0.8; }
+.key-line:first-child { margin-left: 0; }
+
+.cal-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; margin: 0 0 1rem; }
+.cal-table caption { text-align: left; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-bottom: 0.4rem; }
+.cal-table th, .cal-table td { text-align: left; font-weight: 400; padding: 0.35rem 1rem 0.35rem 0; border-bottom: 1px solid var(--hair); }
+.cal-table thead th { color: var(--muted); font-size: 0.85rem; border-bottom-color: var(--line); }
+.cal-table td { font-family: var(--mono); font-size: 0.95rem; }
+
+.cal-year-control { max-width: 32rem; }
+.cal-years { list-style: none; margin: 0.6rem 0 0.8rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)); gap: 0.4rem; }
+.cal-years li { border: 1px solid var(--hair); border-radius: 3px; padding: 0.3rem 0.4rem; text-align: center; line-height: 1.2; }
+.cal-years .y { display: block; font-size: 0.82rem; color: var(--muted); }
+.cal-years .d { display: block; font-family: var(--mono); font-size: 1rem; }
+.cal-years li.is-leap { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cal-years li.is-leap .y { color: var(--paper); opacity: 0.8; }
+.cal-years li.differs { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cal-years li.here { box-shadow: 0 3px 0 var(--gold); }
+#chart .band { fill: var(--accent); opacity: 0.14; stroke: none; }
+.cal-years { align-items: start; }
+.cal-years li { position: relative; }
+.cal-rule.not-this .cal-sentence { opacity: 0.55; }
+.cal-rule.not-this .cal-sentence:focus-within { opacity: 1; }
+.cal-legend { list-style: none; margin: 0.35rem 0 0.4rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; color: var(--ink); }
+.cal-legend li { white-space: nowrap; }
+.cal-legend .muted { white-space: normal; }
+.key-line.dashed { border-top-style: dashed; }

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who gets dark mornings — Earth Metric Time</title>
+<meta name="description" content="Shift a place’s clock and see its sunrises and sunsets slide across the year, then put the same cities on one worldwide clock and see what changes and what does not.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Who gets dark mornings — Earth Metric Time">
+<meta property="og:description" content="Shift a place’s clock and see its sunrises and sunsets slide across the year, then put the same cities on one worldwide clock and see what changes and what does not.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/lab/zones/">
+<link rel="canonical" href="https://earthmetrictime.com/lab/zones/">
+<meta property="og:site_name" content="Earth Metric Time">
+<meta property="og:image" content="https://earthmetrictime.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dial showing .534: the Sun as a clock hand over the Earth seen from above the North Pole, beside the stamp for year 2026, day 346.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/lab/lab.css">
+<link rel="stylesheet" href="/assets/lab/zones.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<script type="module" src="/assets/lab/zones.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/time/">Timeline</a><a href="/read/">Read</a><a href="/lab/" aria-current="page">Lab</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <header class="lab-head">
+    <p class="lab-crumb"><a href="/lab/">Time lab</a> · Experiment 7</p>
+    <h1>Who gets dark mornings</h1>
+    <p class="lede">Moving a clock never moves the Sun. It only decides who gets the dark end of the day: the child walking to school at eight, or the worker going home at five. Push eight cities’ clocks back and forth and watch who pays. Then put them all on one worldwide clock and see what is left to argue about.</p>
+  </header>
+
+  <div class="lab-stage even" id="stage">
+    <div class="sticky">
+      <figure class="lab-figure zn-map-fig">
+        <svg id="zn-map" class="zn-map" viewBox="0 0 360 236" role="group" aria-labelledby="zn-map-cap">
+          <title>Each city’s clock against the Sun</title>
+        </svg>
+        <figcaption id="zn-map-cap" class="hint">Each dot is a city, placed by its longitude (west to east) and by how far its clock runs ahead of the Sun (up) or behind it (down) on the day chosen. On the middle line, clock noon is solar noon. Drag a dot up or down, or focus it and use the arrow keys, to move that city’s clock in quarter-hour steps.</figcaption>
+      </figure>
+    </div>
+
+    <div class="lab-panel">
+      <div class="lab-control">
+        <label for="zn-day">Day of the year <output id="zn-day-out" for="zn-day">21 December</output></label>
+        <input id="zn-day" type="range" min="0" max="364" step="1" value="354">
+      </div>
+      <div class="lab-fields">
+        <div class="lab-control">
+          <label for="zn-morn">Dark mornings: sunrise after <output id="zn-morn-out" for="zn-morn">08:00</output></label>
+          <input id="zn-morn" type="range" min="300" max="600" step="15" value="480">
+        </div>
+        <div class="lab-control">
+          <label for="zn-eve">Dark evenings: sunset before <output id="zn-eve-out" for="zn-eve">17:00</output></label>
+          <input id="zn-eve" type="range" min="900" max="1200" step="15" value="1020">
+        </div>
+      </div>
+      <div class="lab-row" role="group" aria-label="How to read the times">
+        <button class="btn small" type="button" id="zn-view-clock" aria-pressed="true">Each city’s own clock</button>
+        <button class="btn small" type="button" id="zn-view-emt" aria-pressed="false">One worldwide clock (EMT)</button>
+        <button class="btn small" type="button" id="zn-reset">Put every clock back</button>
+      </div>
+      <p class="lab-verdict" id="zn-verdict">With today’s clocks, these eight cities have 525 dark mornings and 337 dark evenings a year between them.</p>
+
+      <div class="lab-try" id="zn-stories">
+        <h2>Show me</h2>
+        <div class="lab-row" role="group" aria-label="Stories">
+          <button class="btn small" type="button" data-story="spain">Spain back on London’s time</button>
+          <button class="btn small" type="button" data-story="portugal">Portugal on Berlin time, 1992</button>
+          <button class="btn small" type="button" data-story="kashgar">Kashgar on Xinjiang time</button>
+          <button class="btn small" type="button" data-story="usa1974">America’s dark winter, 1974</button>
+          <button class="btn small" type="button" data-story="uk1968">Britain’s summer time all year, 1968</button>
+          <button class="btn small" type="button" data-story="russia2011">Russia’s permanent summer, 2011</button>
+          <button class="btn small" type="button" data-story="venezuela">Venezuela’s half hour, 2007</button>
+          <button class="btn small" type="button" data-story="eu">Europe ends the clock change</button>
+        </div>
+        <p id="zn-story" class="hint" aria-live="polite">Each button sets the clocks as they were, or as someone proposed, and tells the story.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="zn-cities-h">The eight cities, all year</h2>
+  <p class="hint zn-key"><span class="zn-ki"><span class="zn-k zn-k-day"></span> daylight</span> <span class="zn-ki"><span class="zn-k zn-k-dm"></span> dark morning: from your threshold to sunrise</span> <span class="zn-ki"><span class="zn-k zn-k-de"></span> dark evening: from sunset to your threshold</span></p>
+  <p class="hint">Months run left to right; each column is one day, from midnight at the top to midnight at the bottom.</p>
+  <ul class="zn-cities" id="zn-cities">
+    <li class="zn-city"><h3>Madrid</h3><p class="zn-sum">Central European Time: one hour ahead of London, though Madrid lies west of London. On 21 December the Sun rises at 08:34 and sets at 17:51 on the clock; on 21 June, 06:44 and 21:48. Sunrise comes after eight on 137 days a year.</p></li>
+    <li class="zn-city"><h3>Lisbon</h3><p class="zn-sum">London’s time, about right for its longitude. 21 December: 07:50 to 17:18. No dark mornings and no dark evenings by the thresholds above.</p></li>
+    <li class="zn-city"><h3>London</h3><p class="zn-sum">Greenwich time in winter, an hour ahead in summer. 21 December: 08:03 to 15:53. Thirty dark mornings and 105 dark evenings.</p></li>
+    <li class="zn-city"><h3>Moscow</h3><p class="zn-sum">Three hours ahead of Greenwich all year. 21 December: 08:57 to 15:57. Ninety-two dark mornings and 95 dark evenings: far enough north that winter loses at both ends.</p></li>
+    <li class="zn-city"><h3>Kashgar</h3><p class="zn-sum">Beijing time, forty degrees of longitude west of Beijing. 21 December: sunrise 10:12, sunset 19:35 on the official clock. Sunrise is after eight on 266 days of the year.</p></li>
+    <li class="zn-city"><h3>Beijing</h3><p class="zn-sum">The clock all of China keeps. 21 December: 07:32 to 16:52; 49 dark evenings.</p></li>
+    <li class="zn-city"><h3>Chicago</h3><p class="zn-sum">Central time, with summer time. 21 December: 07:14 to 16:22; 88 dark evenings.</p></li>
+    <li class="zn-city"><h3>Caracas</h3><p class="zn-sum">Four hours behind Greenwich, close to the equator: 06:40 to 18:11 in December, 06:07 to 18:51 in June. The season barely moves the Sun here.</p></li>
+  </ul>
+  <noscript><p class="lab-noscript">The map and the moving charts need JavaScript. The figures above are for 2026 with each city’s real clock, sunrise after 08:00 counting as a dark morning and sunset before 17:00 as a dark evening.</p></noscript>
+</div>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap lab-explain">
+    <h2 id="how-h">How this works</h2>
+    <p>For every day of the year the page works out each city’s sunrise and sunset in Coordinated Universal Time, from the equations of the US National Oceanic and Atmospheric Administration’s solar calculator (the Sun’s centre 0.833° below the horizon, which allows for refraction and the Sun’s size). Those instants never change. What you change is the offset added to them to make the time on the city’s clock: the zone’s real offset from your browser’s copy of the time-zone database, plus or minus the quarter-hours you add, with summer time kept as it is now, abolished, or kept all year.</p>
+    <p>A dark morning is a day whose sunrise on the clock comes after the threshold you set; a dark evening is one whose sunset comes before it. The counts are for the year shown and these eight cities only.</p>
+    <h3>Why the clock is usually ahead</h3>
+    <p>Most people’s clocks run ahead of the Sun. The project’s population study found it for western China, western Europe and anywhere on summer time, which is why so many places have dark winter mornings and light summer evenings rather than the reverse. When governments have pushed further, people have pushed back. Portugal moved to Berlin’s time in 1992 and went back in 1996; Britain kept summer time all year from 1968 until 1971, after Parliament voted in 1970 to end it; the United States put clocks forward for the winter of 1974 and ended the experiment early; Russia kept summer time permanently from 2011 and moved its clocks back in 2014. The American Academy of Sleep Medicine’s position, in 2020, was that the seasonal change should be abolished in favour of fixed standard time.</p>
+    <h3>One worldwide clock</h3>
+    <p>Under Earth Metric Time every city reads the same number at the same instant, so sunrise in Madrid on 21 December is <code>315emt</code> for everyone, and the Sun in Kashgar rises near <code>092emt</code>. Switch the view and the charts stop moving when you press the buttons: there is no offset left to argue over. The sky is exactly what it was. What disappears is the convenient fiction that eight o’clock means “a while after sunrise” everywhere. Instead each community chooses its opening hours in the shared numbers. A Madrid school that opens at nine on today’s clock opens at <code>333emt</code> in winter and <code>291emt</code> in summer; on one clock it could pick a single hour all year. Kashgar’s families, many of whom already keep an unofficial clock two hours behind Beijing’s, would simply write down the hours they actually live by.</p>
+    <p>That is a cost as well as a gain. Today’s clock numbers carry a rough meaning — noon is about midday, seven is breakfast — that travels with you from city to city. On one clock it does not: midday is near <code>500emt</code> in London and near <code>170emt</code> in Beijing, and a visitor must learn each place’s numbers.</p>
+    <h3>Sources</h3>
+    <ol class="lab-sources">
+      <li>Sunrise and sunset: NOAA Global Monitoring Laboratory, solar calculator equations, after J. Meeus, <i>Astronomical Algorithms</i> (1991); checked against the US Naval Observatory for Chicago, 10 December 2026 (rise 07:07, set 16:19).</li>
+      <li>Zone offsets and summer-time rules: the IANA time-zone database, as built into your browser.</li>
+      <li>Spain on Central European Time since 1940: Wikipedia, “Time in Spain” (saved copy in the research sources, <i>clock-wp-time-in-spain.html</i>), via <i>research/oddities.md</i> 5.7.</li>
+      <li>Portugal on Central European Time, 1992–1996: Wikipedia, “Time in Portugal”, via <i>research/oddities.md</i> 5.5 and <i>research/notes/clock-notes.md</i> §7.</li>
+      <li>Xinjiang Time and Kashgar’s two clocks: Wikipedia, “Time in China” and “Xinjiang Time”; B. Demick, <i>Los Angeles Times</i>, 31 March 2009 — via <i>research/oddities.md</i> 2.8, <i>research/notes/clock-notes.md</i> and <i>research/notes/hfsw-notes.md</i>.</li>
+      <li>The US winter of 1974, British Standard Time 1968–1971 (the Commons vote to end it was in December 1970; Wikipedia, “British Summer Time”, saved copy in the research sources), Russia 2011–2014 and the EU consultation of 2018: <i>research/notes/clock-notes.md</i> §7 and <i>research/oddities.md</i> 5.4.</li>
+      <li>Venezuela at UTC−4:30, 2007–2016: Wikipedia, “Time in Venezuela”, via <i>research/oddities.md</i> 5.8.</li>
+      <li>Most clocks run ahead of the Sun: the project’s population study, <i>research/day-start/report.md</i>, “Solar time against legal clocks”.</li>
+      <li>American Academy of Sleep Medicine position statement (2020), <i>J. Clin. Sleep Med.</i> 16:1781: via <i>research/notes/hfsw-notes.md</i>.</li>
+    </ol>
+    <nav class="lab-pager" aria-label="More experiments">
+      <a class="prev" href="/lab/birthday/"><small>Before</small>Your birthday in every calendar</a>
+      <a class="next" href="/lab/scale/"><small>Next</small>Deep time in decimal days</a>
+    </nav>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/lab/">Lab</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/time/">Timeline: four thousand years of now</a></li><li><a href="/time/quirks/">Quirks of time</a></li><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/study/">When should the world's date change?</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>

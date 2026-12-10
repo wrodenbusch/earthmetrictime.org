@@ -1,0 +1,143 @@
+<div class="wrap">
+  <header class="lab-head">
+    <p class="lab-crumb"><a href="/lab/">Time lab</a> · Experiment 8</p>
+    <h1>Deep time in decimal days</h1>
+    <p class="lede">From one tick of a caesium atom to the age of the universe is twenty-eight powers of ten. Zoom along that line, measured in seconds above and in decimal days below, and see where the day divided by ten is a natural ruler and where it is a clumsy one.</p>
+  </header>
+
+  <div class="sc-stage">
+    <figure class="lab-figure sc-figure">
+      <div class="sc-frame" id="sc-frame" tabindex="0" role="group" aria-roledescription="zoomable scale"
+        aria-label="Scale of durations. Plus and minus zoom, left and right arrows pan, Home shows everything." aria-describedby="sc-range">
+        <svg id="sc-svg" class="sc-svg" viewBox="0 0 960 360" aria-hidden="true"></svg>
+      </div>
+      <figcaption>
+        <p class="sc-range" id="sc-range" aria-live="polite">Showing everything: from below one caesium tick, about 10⁻¹⁰ seconds, to beyond the age of the universe, about 10¹⁸ seconds.</p>
+        <p class="hint">Scroll or pinch to zoom, drag to slide. With the keyboard, focus the scale and use + and −, the arrow keys, and Home.</p>
+      </figcaption>
+    </figure>
+
+    <div class="lab-row sc-zoom" role="group" aria-label="Zoom and pan">
+      <button class="btn small" type="button" id="sc-in" aria-label="Zoom in">Zoom in +</button>
+      <button class="btn small" type="button" id="sc-out" aria-label="Zoom out">Zoom out −</button>
+      <button class="btn small" type="button" id="sc-left" aria-label="Slide towards shorter durations">← Shorter</button>
+      <button class="btn small" type="button" id="sc-right" aria-label="Slide towards longer durations">Longer →</button>
+      <button class="btn small" type="button" id="sc-all">Show everything</button>
+    </div>
+
+    <div class="sc-jump">
+      <p class="label" id="jump-h">Jump to</p>
+      <div class="lab-row" role="group" aria-labelledby="jump-h" id="sc-jumps"></div>
+    </div>
+
+    <div class="sc-tools">
+      <div class="sc-tool">
+        <h2 class="sc-h">Convert any duration</h2>
+        <div class="lab-control">
+          <label for="cv-in">A duration with its unit</label>
+          <input type="text" id="cv-in" value="86.4 s" autocomplete="off" spellcheck="false" aria-describedby="cv-hint cv-err">
+          <p class="hint" id="cv-hint">Units: s, ms, µs, ns, min, h, d, md, µd (or ud), kd, Md, years. For example <code>86.4 s</code>, <code>250md</code>, <code>3 kd</code>, <code>1e-9 s</code>, <code>80 years</code>.</p>
+          <p class="hint error" id="cv-err" hidden></p>
+        </div>
+        <dl class="lab-readout" id="cv-out">
+          <div><dt>Seconds</dt><dd id="cv-s">86.4 s</dd></div>
+          <div><dt>Days</dt><dd id="cv-d">0.001 d</dd></div>
+          <div><dt>Millidays</dt><dd id="cv-md">1 md</dd></div>
+          <div><dt>In the best decimal-day unit</dt><dd id="cv-best">1 milliday</dd></div>
+          <div><dt>In everyday units</dt><dd id="cv-plain">1 min 26.4 s</dd></div>
+          <div><dt>Written as an EMT duration</dt><dd id="cv-emt"><code>1.00md</code></dd></div>
+        </dl>
+      </div>
+      <div class="sc-tool">
+        <h2 class="sc-h">Where are you on it?</h2>
+        <div class="lab-control">
+          <label for="age-in">Your age in years</label>
+          <input type="number" id="age-in" min="0" max="130" step="0.1" inputmode="decimal" placeholder="for example 34">
+        </div>
+        <dl class="lab-readout" id="age-out">
+          <div><dt>Days</dt><dd id="age-d">—</dd></div>
+          <div><dt>Millidays</dt><dd id="age-md">—</dd></div>
+          <div><dt>Kilodays</dt><dd id="age-kd">—</dd></div>
+          <div><dt>Seconds</dt><dd id="age-s">—</dd></div>
+        </dl>
+        <p class="hint">A gold marker drops onto the scale. Nothing you type leaves this page. Years here are Julian years of 365.25 days, the astronomers’ year.</p>
+      </div>
+    </div>
+  </div>
+
+  <noscript><p class="lab-noscript">The zoomable scale, the converter and the age marker need JavaScript. The table below holds every landmark the scale shows, with its length in seconds and in decimal days.</p></noscript>
+
+  <div class="lab-try">
+    <h2>Try this</h2>
+    <ul>
+      <li>Jump to the milliday, then zoom out until the day appears: three powers of ten, exactly. Do the same between a second and an hour and you get 3,600, which is not a power of anything.</li>
+      <li>Jump to the age of the universe. It is about five teradays, a number nobody uses; in years it is 13.8 billion, a number everybody quotes. Deep time belongs to the year.</li>
+      <li>Type your age and read it in kilodays. Most adults are somewhere between 7 and 30 kilodays old; a thousand-day birthday comes round about every 2¾ years.</li>
+      <li>Jump to “all the leap seconds”: in 44 years, the world’s clocks had to wait 27 seconds for the Earth. That is less than a third of a milliday.</li>
+    </ul>
+  </div>
+</div>
+
+<section aria-labelledby="table-h">
+  <div class="wrap">
+    <h2 id="table-h">The landmarks</h2>
+    <p class="lede">Every mark on the scale, shortest first. Durations in years use the Julian year of 365.25 days.</p>
+    <div class="table-scroll" tabindex="0" role="group" aria-label="Landmarks on the scale">
+      <table class="sc-table" id="sc-table">
+        <thead><tr><th scope="col">Landmark</th><th scope="col">Seconds</th><th scope="col">Decimal days</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One period of the caesium-133 transition</th><td>1.0878 × 10⁻¹⁰ s</td><td>1.259 femtodays</td><td>SI definition</td></tr>
+          <tr><th scope="row">A nanosecond</th><td>10⁻⁹ s</td><td>11.57 femtodays</td><td>definition</td></tr>
+          <tr><th scope="row">A microday</th><td>0.0864 s</td><td>1 microday</td><td>definition</td></tr>
+          <tr><th scope="row">A second (roughly a resting heartbeat)</th><td>1 s</td><td>11.57 microdays</td><td>SI definition</td></tr>
+          <tr><th scope="row">All the leap seconds, 1972–2016</th><td>27 s</td><td>312.5 microdays</td><td>archive</td></tr>
+          <tr><th scope="row">A milliday: one step of EMT’s three-digit clock</th><td>86.4 s</td><td>1 milliday</td><td>archive</td></tr>
+          <tr><th scope="row">A centiday: China’s <i>ke</i></th><td>864 s</td><td>10 millidays</td><td>archive</td></tr>
+          <tr><th scope="row">A day</th><td>86,400 s</td><td>1 day</td><td>definition</td></tr>
+          <tr><th scope="row">A kiloday</th><td>8.64 × 10⁷ s</td><td>1 kiloday (about 2.74 years)</td><td>definition</td></tr>
+          <tr><th scope="row">An 80-year life (an illustration)</th><td>2.52 × 10⁹ s</td><td>29.2 kilodays</td><td>arithmetic</td></tr>
+          <tr><th scope="row">Since the Julian calendar began, 45 BC</th><td>6.53 × 10¹⁰ s</td><td>756 kilodays</td><td>archive</td></tr>
+          <tr><th scope="row">Since Egypt’s star clocks, about 2150 BC</th><td>1.32 × 10¹¹ s</td><td>1.52 megadays</td><td>archive</td></tr>
+          <tr><th scope="row">Until the day is a microday longer</th><td>1.51 × 10¹¹ s</td><td>1.75 megadays (about 4,800 years)</td><td>Stephenson et al. 2016</td></tr>
+          <tr><th scope="row">The Moon moves a kilometre further away</th><td>8.3 × 10¹¹ s</td><td>9.6 megadays (about 26,000 years)</td><td>Dickey et al. 1994</td></tr>
+          <tr><th scope="row">The age of our species</th><td>9.5 × 10¹² s</td><td>110 megadays (about 300,000 years)</td><td>Hublin et al. 2017</td></tr>
+          <tr><th scope="row">Until the day is a milliday longer</th><td>1.51 × 10¹⁴ s</td><td>1.75 gigadays (about 4.8 million years)</td><td>Stephenson et al. 2016</td></tr>
+          <tr><th scope="row">The age of the Earth</th><td>1.43 × 10¹⁷ s</td><td>1.66 teradays (4.54 billion years)</td><td>Dalrymple 1991</td></tr>
+          <tr><th scope="row">The age of the universe</th><td>4.35 × 10¹⁷ s</td><td>5.04 teradays (13.79 billion years)</td><td>Planck 2018</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap lab-explain">
+    <h2 id="how-h">How this works</h2>
+    <p>The scale is logarithmic: each step of the same width is ten times longer than the one before. The upper ruler counts seconds, the unit of physics, defined by counting 9,192,631,770 periods of the radiation from a caesium-133 atom. The lower ruler counts days, with the metric prefixes in steps of a thousand: millidays, microdays and nanodays going down, kilodays, megadays and gigadays going up.</p>
+    <p>Earth Metric Time uses the day and its decimal fractions as its units: a milliday (86.4 seconds) is one step of the three-digit clock, and a duration is written <code>0.25000d</code> or <code>250.00md</code>. The converter writes those forms with the same code the site uses for every Earth Metric Time value.</p>
+    <h3>Where the decimal day is natural, and where it is not</h3>
+    <p>Between about a centiday (14.4 minutes) and a few kilodays, decimal days read well. A milliday is about a minute and a half; a centiday is a coffee break; a kiloday is a stretch of a life that people already feel. Below a microday the day is the wrong ruler: a nanosecond is 11.57 femtodays, and nobody will ever say that. Physics measures in seconds and should go on doing so. Above a few megadays the day is the wrong ruler too: the age of the Earth is 1.66 teradays, but geology, astronomy and history count in years, because the year is what the rocks, the stars and the chronicles record. Earth Metric Time does not ask anyone to change that; it is a clock and a calendar, not a new second.</p>
+    <p>The gold band on the scale marks the stretch where decimal days are a comfortable everyday unit. It is a judgement, drawn on purpose, not a measurement.</p>
+    <h3>The two rates</h3>
+    <p>The Earth’s spin is slowing, mostly because the Moon’s tides brake it. Averaged over the last 2,700 years, the day has grown longer by about 1.8 milliseconds per century. At that rate it takes about 4,800 years to add a microday (86.4 milliseconds) to the day, and about 4.8 million years to add a milliday. The Moon, taking up the spin the Earth loses, moves away by about 3.8 centimetres a year, so a kilometre takes about 26,000 years. The 27 leap seconds added between 1972 and 2016 were the visible sign of the Earth running slow against atomic clocks; from 2027 they stop.</p>
+    <h3>Sources</h3>
+    <ol class="lab-sources">
+      <li>The SI second, 9,192,631,770 periods of the caesium-133 hyperfine transition: BIPM, <i>The International System of Units</i> (SI Brochure, 9th edition, 2019). Outside reference.</li>
+      <li>The milliday as 86.4 seconds, the French decimal minute and the <i>ke</i> as a centiday: the project’s <i>research/history.md</i> §9 and §10. From the archive.</li>
+      <li>27 leap seconds between 1972 and 2016, and their end from 2027: <i>research/history.md</i> §8 and <i>research/notes/clock-notes.md</i> §8 (IERS leap-second list; CGPM resolutions). From the archive.</li>
+      <li>The Julian calendar from 45 BC and Egypt’s decan star clocks by about 2150 BC: <i>research/history.md</i> §1 and §5. From the archive.</li>
+      <li>The day lengthening by about 1.8 ms per century: F. R. Stephenson, L. V. Morrison and C. Y. Hohenkerk, “Measurement of the Earth’s rotation: 720 BC to AD 2015”, <i>Proceedings of the Royal Society A</i> 472 (2016) 20160404. Outside reference.</li>
+      <li>The Moon receding about 3.8 cm a year: J. O. Dickey et al., “Lunar Laser Ranging: a continuing legacy of the Apollo program”, <i>Science</i> 265 (1994) 482–490. Outside reference.</li>
+      <li>Our species about 300,000 years old: J.-J. Hublin et al., “New fossils from Jebel Irhoud, Morocco and the pan-African origin of <i>Homo sapiens</i>”, <i>Nature</i> 546 (2017) 289–292. Outside reference.</li>
+      <li>The Earth 4.54 billion years old: G. B. Dalrymple, <i>The Age of the Earth</i> (Stanford University Press, 1991). Outside reference.</li>
+      <li>The universe 13.787 ± 0.020 billion years old: Planck Collaboration, “Planck 2018 results. VI. Cosmological parameters”, <i>Astronomy &amp; Astrophysics</i> 641 (2020) A6. Outside reference.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="lab-pager" aria-label="More experiments">
+    <a class="prev" href="/lab/zones/"><small>Before</small>Who gets dark mornings</a>
+    <a class="next" href="/lab/routine/"><small>Next experiment</small>A day on the world clock</a>
+  </nav>
+</div>
