@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time lab — Earth Metric Time</title>
+<meta name="description" content="Hands-on experiments with time: move the Sun over a sundial, turn one clock and watch history’s clocks follow, count the day in other bases, build a calendar, fly across the date line.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Time lab — Earth Metric Time">
+<meta property="og:description" content="Hands-on experiments with time: move the Sun over a sundial, turn one clock and watch history’s clocks follow, count the day in other bases, build a calendar, fly across the date line.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/lab/">
+<link rel="canonical" href="https://earthmetrictime.com/lab/">
+<meta property="og:site_name" content="Earth Metric Time">
+<meta property="og:image" content="https://earthmetrictime.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dial showing .534: the Sun as a clock hand over the Earth seen from above the North Pole, beside the stamp for year 2026, day 346.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/lab/lab.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<script type="module" src="/assets/lab/index.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/lab/" aria-current="page">Lab</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <header class="lab-head">
+    <p class="eyebrow">The time lab</p>
+    <h1>Pick up time and turn it over</h1>
+    <p class="lede">Five experiments you can play with. Drag the Sun and watch a sundial’s shadow. Turn one clock and watch a dozen of history’s clocks follow. Count the day in base sixteen, or design a day of your own. Build a calendar and watch it drift. Fly round the world and catch the date changing under you.</p>
+  </header>
+  <img class="lab-banner" src="/assets/lab/lab-hero.webp" alt="A cut-paper workbench lit by a lamp: a sundial, an hourglass, a small orrery and a ring dial joined by a gold thread, under a night sky." width="1600" height="900">
+</div>
+
+<section aria-labelledby="exp-h">
+  <div class="wrap">
+    <h2 id="exp-h">The experiments</h2>
+    <ul class="lab-cards"><li><a href="/lab/sundial/"><img src="/assets/lab/lab-sundial.webp" alt="" width="1600" height="900" loading="lazy"><span class="t">The sundial</span><span class="s">Drag the Sun and watch the shadow</span></a></li><li><a href="/lab/clocks/"><img src="/assets/lab/lab-clocks.webp" alt="" width="1600" height="900" loading="lazy"><span class="t">One moment, many clocks</span><span class="s">Turn one clock, and every other follows</span></a></li><li><a href="/lab/bases/"><span class="lab-card-mark" aria-hidden="true">03</span><span class="t">The day in other bases</span><span class="s">Hexadecimal, duodecimal, binary — or your own</span></a></li><li><a href="/lab/calendar/"><img src="/assets/lab/lab-calendar.webp" alt="" width="1600" height="900" loading="lazy"><span class="t">Build a calendar</span><span class="s">Pick the leap rules, watch the seasons drift</span></a></li><li><a href="/lab/dateline/"><span class="lab-card-mark" aria-hidden="true">05</span><span class="t">Chase the date</span><span class="s">Fly round the world and watch the date change</span></a></li></ul>
+  </div>
+</section>
+
+<section aria-labelledby="now-h">
+  <div class="wrap">
+    <h2 id="now-h">This moment, five ways</h2>
+    <p class="lede">The same instant, written by five different ideas of what a day is. Every one of them is exact; each page of the lab explains one of them.</p>
+    <dl class="lab-readout lab-now" id="now">
+      <div><dt>Your clock</dt><dd id="now-local">—</dd></div>
+      <div><dt>Earth Metric Time</dt><dd id="now-emt">—</dd></div>
+      <div><dt>French Revolutionary decimal time, Paris mean time</dt><dd id="now-french">—</dd></div>
+      <div><dt>Swatch Internet Time</dt><dd id="now-beats">—</dd></div>
+      <div><dt>The UTC day in sixteen hexadecimal hours</dt><dd id="now-hex">—</dd></div>
+    </dl>
+    <noscript><p class="lab-noscript">These readings need JavaScript. Every experiment below also explains, in words, what it would show.</p></noscript>
+  </div>
+</section>
+
+<section aria-labelledby="why-h">
+  <div class="wrap lab-explain">
+    <h2 id="why-h">Why a lab</h2>
+    <p>Earth Metric Time makes a few choices: one clock for the whole Earth, a day divided by ten, a calendar of whole weeks. The best way to judge choices like these is to try the alternatives with your own hands. Each experiment here lets you do that, and each tells you where its facts come from.</p>
+    <p>Nothing here argues that the old ways were foolish. Seasonal hours suited a world lit by the Sun; Italian hours told a farmer how much daylight was left. The lab shows what each system was good at, and what it cost.</p>
+    <p>All the arithmetic runs in your browser. The Earth Metric Time readings come from the same code that passes the project’s conformance tests; the Sun’s position comes from the equations behind the US National Oceanic and Atmospheric Administration’s solar calculator.</p>
+    <p class="muted">The pictures on this page and the experiment cards were made with an image generator, in the cut-paper style of the project’s film. The experiments themselves are drawn by code, to scale.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/lab/">Lab</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/study/">When should the world's date change?</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>
