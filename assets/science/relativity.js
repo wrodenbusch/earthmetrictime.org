@@ -130,10 +130,11 @@ const DAY = 86400;
     );
     for (const [km, name] of [[420, 'ISS'], [20200, 'GPS'], [35786, 'geostationary']]) {
       fig.append(el('line', { x1: X(km), x2: X(km), y1: T, y2: H - B, class: 'hair-ink', 'stroke-dasharray': '2 3' }));
-      fig.append(el('text', { x: X(km) + (name === 'geostationary' ? -4 : 4), y: T + 10, 'text-anchor': name === 'geostationary' ? 'end' : 'start', class: 'ink-text' }, name));
+      const geo = name === 'geostationary';
+      fig.append(el('text', { x: X(km) + (name === 'GPS' ? -4 : 4), y: geo ? H - B - 6 : T + 10, 'text-anchor': name === 'GPS' ? 'end' : 'start', class: 'ink-text' }, geo ? 'GEO' : name));
     }
     fig.append(el('text', { x: X(260), y: Y(grav(RE + 260e3)) - 8, class: 'serif' }, 'height: faster'));
-    fig.append(el('text', { x: X(260), y: Y(speed(RE + 260e3)) + 16, class: 'serif' }, 'speed: slower'));
+    fig.append(el('text', { x: X(1200), y: Y(speed(RE + 1200e3)) + 16, class: 'serif' }, 'speed: slower'));
     const dot = el('circle', { r: 6.5, class: 'accent-fill' });
     fig.append(dot);
     function upd() {

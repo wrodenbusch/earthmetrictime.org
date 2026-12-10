@@ -190,30 +190,41 @@ const CS = 9192631770;
       v: Number(r.dataset.v), note: r.cells[2].textContent.trim(),
     }));
     const lo = -15, hi = 4; // log10 seconds per day
-    const W = 640, rowH = 34, Tp = 34, B = 10, labW = 0;
-    const H = Tp + rows.length * rowH + B;
-    const L = 12, R = 12;
-    const X = (v) => L + (hi - Math.log10(v)) / (hi - lo) * (W - L - R);
-    fig.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const gx = el('g', {});
-    const ticks = [[1e3, '17 min'], [1, '1 second'], [1e-3, '1 ms'], [1e-6, '1 µs'], [1e-9, '1 ns'], [1e-12, '1 ps'], [1e-15, '1 fs']];
-    for (const [v, lab] of ticks) {
-      gx.append(el('line', { x1: X(v), x2: X(v), y1: Tp - 6, y2: H - B, class: 'hair-ink', 'stroke-width': 0.6 }));
-      gx.append(el('text', { x: X(v), y: Tp - 12, 'text-anchor': 'middle' }, lab));
-    }
-    fig.append(gx);
-    rows.forEach((r, i) => {
-      const y = Tp + i * rowH + rowH / 2 + 4;
-      const x = X(r.v);
-      const g = el('g', { class: 'acc-row', tabindex: '0', role: 'img', 'aria-label': `${r.year}, ${r.name}: ${r.note}` });
-      const right = x > W / 2;
-      g.append(el('line', { x1: L, x2: W - R, y1: y, y2: y, class: 'hair-ink', 'stroke-width': 0.4, 'stroke-dasharray': '1 3' }));
-      g.append(el('circle', { cx: x, cy: y, r: 5.5, class: 'accent-fill' }));
-      const t = el('text', { x: right ? x - 11 : x + 11, y: y + 4, 'text-anchor': right ? 'end' : 'start', class: 'ink-text serif' });
-      t.textContent = `${r.year}  ${r.name}`;
-      g.append(t, el('title', {}, `${r.year}, ${r.name}: ${r.note}`));
-      fig.append(g);
-    });
+    const draw = () => {
+      fig.replaceChildren();
+      const W = Math.max(300, Math.round(fig.clientWidth || 640));
+      const narrow = W < 540;
+      const rowH = narrow ? 40 : 34, Tp = 34, B = 10;
+      const H = Tp + rows.length * rowH + B;
+      const L = 12, R = 12;
+      const X = (v) => L + (hi - Math.log10(v)) / (hi - lo) * (W - L - R);
+      fig.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      fig.setAttribute('height', H);
+      const ticks = narrow
+        ? [[1e2, '100 s'], [1e-3, '1 ms'], [1e-9, '1 ns'], [1e-15, '1 fs']]
+        : [[1e3, '17 min'], [1, '1 second'], [1e-3, '1 ms'], [1e-6, '1 µs'], [1e-9, '1 ns'], [1e-12, '1 ps'], [1e-15, '1 fs']];
+      for (const [v, lab] of ticks) {
+        fig.append(el('line', { x1: X(v), x2: X(v), y1: Tp - 6, y2: H - B, class: 'hair-ink', 'stroke-width': 0.6 }));
+        fig.append(el('text', { x: X(v), y: Tp - 12, 'text-anchor': 'middle' }, lab));
+      }
+      rows.forEach((r, i) => {
+        const y = Tp + i * rowH + rowH / 2 + (narrow ? 8 : 4);
+        const x = X(r.v);
+        const g = el('g', { class: 'acc-row', tabindex: '0', role: 'img', 'aria-label': `${r.year}, ${r.name}: ${r.note}` });
+        g.append(el('line', { x1: L, x2: W - R, y1: y, y2: y, class: 'hair-ink', 'stroke-width': 0.4, 'stroke-dasharray': '1 3' }));
+        g.append(el('circle', { cx: x, cy: y, r: 5.5, class: 'accent-fill' }));
+        const right = x > W / 2;
+        const t = narrow
+          ? el('text', { x: L, y: y - 9, 'text-anchor': 'start', class: 'ink-text serif' })
+          : el('text', { x: right ? x - 11 : x + 11, y: y + 4, 'text-anchor': right ? 'end' : 'start', class: 'ink-text serif' });
+        t.textContent = `${r.year}  ${r.name}`;
+        g.append(t, el('title', {}, `${r.year}, ${r.name}: ${r.note}`));
+        fig.append(g);
+      });
+    };
+    draw();
+    let lastW = fig.clientWidth;
+    addEventListener('resize', () => { if (Math.abs(fig.clientWidth - lastW) > 20) { lastW = fig.clientWidth; draw(); } });
     fig.closest('.toy').dataset.ready = '';
   }
 }

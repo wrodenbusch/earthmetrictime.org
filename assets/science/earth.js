@@ -212,9 +212,10 @@ let setNoonDay = () => {};
     const W = 600, H = 220, L = 50, R = 12, T = 14, B = 30;
     const X = (y) => L + (y + 800) / 2826 * (W - L - R), Y = (s) => T + (1 - s / 25000) * (H - T - B);
     fig.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    for (const s of [0, 5000, 10000, 15000, 20000, 25000]) {
+    for (let h = 0; h <= 6; h++) {
+      const s = h * 3600;
       fig.append(el('line', { x1: L, x2: W - R, y1: Y(s), y2: Y(s), class: 'hair-ink', 'stroke-width': 0.5 }));
-      fig.append(el('text', { x: L - 6, y: Y(s) + 4, 'text-anchor': 'end' }, s ? `${s / 3600 < 1 ? (s / 3600).toFixed(1) : Math.round(s / 3600 * 10) / 10} h` : '0'));
+      fig.append(el('text', { x: L - 6, y: Y(s) + 4, 'text-anchor': 'end' }, h ? `${h} h` : '0'));
     }
     for (const [y, lab] of [[-499, '500 BC'], [1, 'AD 1'], [500, '500'], [1000, '1000'], [1500, '1500'], [2000, '2000']]) fig.append(el('text', { x: X(y), y: H - 10, 'text-anchor': 'middle' }, lab));
     let d = '';

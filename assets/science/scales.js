@@ -58,7 +58,7 @@ const hms = (ms) => { // ms since the Unix epoch, read as a calendar clock with 
       fig.append(el('text', { x, y: where === 'above' ? 52 : 122, 'text-anchor': 'middle', class: name === 'UTC' ? 'accent-text' : 'ink-text' }, name));
       fig.append(el('line', { x1: x, x2: x, y1: where === 'above' ? 57 : 104, y2: where === 'above' ? 69 : 81, class: 'hair-ink' }));
     }
-    fig.append(el('text', { x: Xs(-5), y: 140, class: 'serif' }, 'ahead of UTC →'));
+    fig.append(el('text', { x: Xs(8), y: 142, class: 'serif' }, 'seconds ahead of UTC →'));
   }
 }
 
