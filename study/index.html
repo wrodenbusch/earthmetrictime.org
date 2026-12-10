@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should the world's date change? — Earth Metric Time</title>
+<meta name="description" content="A population study of every instant the worldwide date could change at, judged by where people live and what they are doing. Midnight UTC turns out to be close to the best there is.">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="When should the world's date change? — Earth Metric Time">
+<meta property="og:description" content="A population study of every instant the worldwide date could change at, judged by where people live and what they are doing. Midnight UTC turns out to be close to the best there is.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthmetrictime.com/study/">
+<link rel="canonical" href="https://earthmetrictime.com/study/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="modulepreload" href="/assets/emt.js">
+<link rel="modulepreload" href="/assets/common.js">
+<script type="module" src="/assets/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Earth Metric Time, home"><span class="brand-name">Earth Metric Time</span><span class="brand-face" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/" aria-current="page">Read</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
+</header>
+<main id="main">
+<article class="prose">
+<h1>When should the world&#39;s date change?</h1>
+<p>Earth Metric Time has one date for the whole planet, so the day number and the weekday turn over at the same physical instant for everyone. That instant is midnight UTC. This page summarises a study, carried out for this project, that asked whether a different instant would be better, and what it costs to stay where we are. The <a href="https://github.com/wrodenbusch/metric-time/blob/main/research/day-start/report.md">full report</a>, with its method, tables and code, is in the code repository.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<ol>
+<li><strong>Midnight UTC is already close to the best available instant.</strong> The good window is short and lopsided: roughly 22:00 to 00:00 UTC. Midnight UTC is its last good minute. One hour later China&#39;s working day has started, and the share of humanity at work when the date changes jumps from 3.5% to 23%.</li>
+<li><strong>The best single instant depends on what is counted.</strong> Fewest people awake: 22:00 UTC (19% awake, against 42% at midnight UTC). Fewest people at work, and the shallowest cut into anyone&#39;s waking day: 23:00 UTC. Closest to people&#39;s own midnight, or fewest people in daylight: 19:00 to 20:00 UTC. Closest to people&#39;s own sunrise: 01:10 UTC, with midnight UTC nearly as good.</li>
+<li><strong>The measure the study defends is how deep into a person&#39;s waking day the change cuts.</strong> On it the best instant is 23:00 UTC, and midnight UTC is six minutes per person worse, on a scale where the worst instant scores about five hours. That is the price of staying, and it is small.</li>
+<li><strong>Midnight on the antimeridian (12:00 UTC), the logic behind today&#39;s date line, is close to the worst possible choice</strong> for a single worldwide instant: 96% of people are awake and 36% are at work. The date line works today because each place changes date at its own midnight.</li>
+<li><strong>The case for midnight UTC strengthens over the century.</strong> As population shifts toward Africa, which is asleep at 00:00 UTC, the share awake at the change falls from 42% now to 35% in 2050 and 26% in 2100.</li>
+</ol>
+<p>The study&#39;s recommendation was to keep midnight UTC, and that is what the specification does. If the remaining improvement were ever wanted, the move would be one hour earlier, never later.</p>
+<p><img src="/assets/charts/01_shares_by_instant.png" loading="lazy" alt="Line chart: for each possible instant of a worldwide date change, the share of world population awake, in daylight, or in working hours. All curves are lowest between 20:00 and 00:00 UTC."></p>
+<h2 id="three-traditions-at-once">Three traditions at once</h2>
+<p>People have begun the day at sunset, at sunrise and at midnight. A change at midnight UTC gives each large region one of those three:</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Share of world</th>
+<th>Local time at 00:00 UTC</th>
+<th>Which tradition it resembles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Europe and Africa</td>
+<td>28%</td>
+<td>midnight to 3 am</td>
+<td>the midnight day</td>
+</tr>
+<tr>
+<td>South and East Asia</td>
+<td>59%</td>
+<td>5 am (Pakistan), 5:30 (India), 7 am (Jakarta, Bangkok), 8 am (China), 9 am (Japan, Korea)</td>
+<td>the sunrise day</td>
+</tr>
+<tr>
+<td>The Americas</td>
+<td>13%</td>
+<td>4 pm (Los Angeles, winter) to 9 pm (São Paulo)</td>
+<td>the sunset day</td>
+</tr>
+</tbody></table></div>
+<p>Almost nobody has the change at mid-day. The people who feel it are the Americas, where it always falls in the late afternoon or evening, and East Asia, where it falls just as the day starts.</p>
+<h2 id="how-deep-the-change-cuts">How deep the change cuts</h2>
+<p>A plain count of people awake treats a change at ten past seven in the morning as badly as one at three in the afternoon. The harm is not the same. One lived day carrying two dates costs a sleeper nothing, costs little to someone who has just got up or is about to go to bed, and costs most in the middle of the day. So the study scores each person by the hours from the change to the nearer end of their waking day, zero if they are asleep, and averages over everyone.</p>
+<p><img src="/assets/charts/03_split_depth.png" loading="lazy" alt="Line chart: mean hours from the date change to the nearer end of the waking day, by instant. The minimum, about 0.6 to 0.8 hours, is at 23:00 UTC; midnight UTC is nearly as low; the worst instants, near 09:30 UTC, reach about 5 hours."></p>
+<p>The floor is lopsided. Moving earlier than 22:00 UTC costs little at first. Moving later than midnight UTC is a cliff:</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Instant (UTC)</th>
+<th>21:00</th>
+<th>22:00</th>
+<th>23:00</th>
+<th>00:00</th>
+<th>01:00</th>
+<th>02:00</th>
+<th>03:00</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Awake (07:00 to 23:00 on the legal clock)</td>
+<td>25%</td>
+<td>19%</td>
+<td>36%</td>
+<td>42%</td>
+<td>45%</td>
+<td>64%</td>
+<td>62%</td>
+</tr>
+<tr>
+<td>In working hours</td>
+<td>6.9%</td>
+<td>4.0%</td>
+<td>1.7%</td>
+<td>3.5%</td>
+<td>23%</td>
+<td>29%</td>
+<td>32%</td>
+</tr>
+<tr>
+<td>Depth of cut (hours)</td>
+<td>0.98</td>
+<td>0.76</td>
+<td>0.64</td>
+<td>0.75</td>
+<td>0.91</td>
+<td>1.19</td>
+<td>1.65</td>
+</tr>
+</tbody></table></div>
+<p>The 1.9 billion more people awake at midnight UTC than at 22:00 are almost all in East and South-East Asia at 7 to 9 in the morning. For them the date changes around breakfast, which is how a sunrise-based day has always worked.</p>
+<h2 id="where-it-falls-city-by-city">Where it falls, city by city</h2>
+<p>Legal clock time at four candidate instants; winter / summer where they differ.</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>City</th>
+<th>22:00 UTC</th>
+<th>23:00 UTC</th>
+<th>00:00 UTC (the rule)</th>
+<th>12:00 UTC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tokyo, Seoul</td>
+<td>07:00</td>
+<td>08:00</td>
+<td>09:00</td>
+<td>21:00</td>
+</tr>
+<tr>
+<td>Shanghai, Beijing, Manila</td>
+<td>06:00</td>
+<td>07:00</td>
+<td>08:00</td>
+<td>20:00</td>
+</tr>
+<tr>
+<td>Jakarta, Bangkok</td>
+<td>05:00</td>
+<td>06:00</td>
+<td>07:00</td>
+<td>19:00</td>
+</tr>
+<tr>
+<td>Delhi, Mumbai</td>
+<td>03:30</td>
+<td>04:30</td>
+<td>05:30</td>
+<td>17:30</td>
+</tr>
+<tr>
+<td>Karachi</td>
+<td>03:00</td>
+<td>04:00</td>
+<td>05:00</td>
+<td>17:00</td>
+</tr>
+<tr>
+<td>Moscow, Istanbul</td>
+<td>01:00</td>
+<td>02:00</td>
+<td>03:00</td>
+<td>15:00</td>
+</tr>
+<tr>
+<td>Cairo</td>
+<td>00:00 / 01:00</td>
+<td>01:00 / 02:00</td>
+<td>02:00 / 03:00</td>
+<td>14:00 / 15:00</td>
+</tr>
+<tr>
+<td>Lagos, Kinshasa</td>
+<td>23:00</td>
+<td>00:00</td>
+<td>01:00</td>
+<td>13:00</td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>23:00 / 00:00</td>
+<td>00:00 / 01:00</td>
+<td>01:00 / 02:00</td>
+<td>13:00 / 14:00</td>
+</tr>
+<tr>
+<td>London</td>
+<td>22:00 / 23:00</td>
+<td>23:00 / 00:00</td>
+<td>00:00 / 01:00</td>
+<td>12:00 / 13:00</td>
+</tr>
+<tr>
+<td>São Paulo, Buenos Aires</td>
+<td>19:00</td>
+<td>20:00</td>
+<td>21:00</td>
+<td>09:00</td>
+</tr>
+<tr>
+<td>New York</td>
+<td>17:00 / 18:00</td>
+<td>18:00 / 19:00</td>
+<td>19:00 / 20:00</td>
+<td>07:00 / 08:00</td>
+</tr>
+<tr>
+<td>Chicago</td>
+<td>16:00 / 17:00</td>
+<td>17:00 / 18:00</td>
+<td>18:00 / 19:00</td>
+<td>06:00 / 07:00</td>
+</tr>
+<tr>
+<td>Mexico City</td>
+<td>16:00</td>
+<td>17:00</td>
+<td>18:00</td>
+<td>06:00</td>
+</tr>
+<tr>
+<td>Los Angeles</td>
+<td>14:00 / 15:00</td>
+<td>15:00 / 16:00</td>
+<td>16:00 / 17:00</td>
+<td>04:00 / 05:00</td>
+</tr>
+</tbody></table></div>
+<p>Moving the instant earlier helps Asia and hurts the Americas, hour for hour: at 23:00 UTC the change reaches Los Angeles at 3 pm in winter. The Americas are 13% of the world and are entirely awake at every instant from 19:00 to 00:00 UTC, so no instant in the good window spares them. To see where the change falls in your own day, use <a href="/your-day/">Your day</a>.</p>
+<p><img src="/assets/charts/08_world_map_day_night.png" loading="lazy" alt="Two world maps of where people live, shaded grey where it is night on 20 March: one for a date change at 00:00 UTC, one for 23:00 UTC, with the sunrise and sunset lines for June and December. At 00:00 UTC Europe, Africa and India are in the dark, the Americas are in afternoon light, and the sunrise line runs just west of China."></p>
+<h2 id="the-century-ahead">The century ahead</h2>
+<p>Africa is projected to grow from 1.5 billion people to 3.8 billion by 2100 while Asia peaks and falls back. The world&#39;s centre of population moves about 1.3 hours of solar time westward, and every optimum drifts later, toward midnight UTC. By 2100 midnight UTC is itself the best instant on the depth-of-cut measure.</p>
+<p><img src="/assets/charts/06_future_population.png" loading="lazy" alt="Chart of the share of world population awake at each candidate instant, for the populations of 2025, 2050 and 2100. The share awake at midnight UTC falls from 42% to 35% to 26%."></p>
+<h2 id="how-it-was-done">How it was done</h2>
+<p>Population comes from the European Commission&#39;s Global Human Settlement Layer for 2025, on a grid of about one kilometre, summed into quarter-degree cells. Each cell was given its real legal clock for every day of 2026, so summer time, China&#39;s single zone and India&#39;s half hour are all respected, and the position of the Sun was computed for each. Every minute of the UTC day was then scored as a candidate. Sunrise and sunset times were checked against the US Naval Observatory to within a minute, and the population total against the United Nations figure to within 0.5%. Future populations scale each country by the UN&#39;s 2024 medium projection.</p>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li><strong>The models of waking and working are crude.</strong> Everyone is assumed to keep the same hours on the same clock, every day is a weekday, and nobody works shifts. Real sleep timing differs between countries by an hour or more. Read &quot;fewest awake at 22:00 UTC&quot; as give or take an hour.</li>
+<li><strong>The step at 23:00 UTC is China.</strong> Whether 19% or 36% of the world is awake at 23:00 UTC depends entirely on whether China is assumed to get up before or after 07:00 Beijing time. The depth-of-cut measure does not rest on that step, which is one reason the study prefers it.</li>
+<li><strong>The population grid is an estimate</strong> built from censuses, some of them old, and can under-count scattered rural populations. This cannot move the result much: it depends on billions of people being in the right time zone, not the right square kilometre.</li>
+<li><strong>The projections to 2100 are uncertain by billions</strong>, scale whole countries evenly, and hold today&#39;s time-zone rules fixed.</li>
+<li><strong>Not attempted:</strong> weighting people by economic activity, travel or communication, which would pull the best instant toward sparing North America, Europe and East Asia; and any measure of the one-off cost of moving away from midnight UTC.</li>
+<li><strong>What no study of this kind can show</strong> is whether the best available instant is good enough. It shows that the choice is close to the best; it does not show that people would accept a weekday that changes at six in the evening.</li>
+</ul>
+<hr>
+<p>Sources</p>
+<ul>
+<li>The full report, code and per-instant results: <a href="https://github.com/wrodenbusch/metric-time/blob/main/research/day-start/report.md">https://github.com/wrodenbusch/metric-time/blob/main/research/day-start/report.md</a></li>
+<li>Population: European Commission Joint Research Centre, GHS-POP R2023A, epoch 2025.</li>
+<li>Projections: United Nations, World Population Prospects 2024, medium variant.</li>
+<li>Time zones: the IANA tz database. Boundaries and cities: Natural Earth.</li>
+</ul>
+
+<nav class="pager" aria-label="More reading"><a class="prev" href="/objections/"><small>Before</small>The objections, honestly</a><a class="next" href="/faq/"><small>Next</small>Questions and answers</a></nav>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>Earth Metric Time</h2>
+      <p>A proposal for one decimal clock and one calendar for the whole Earth. A first draft, offered for argument.</p>
+      <p>This site keeps no analytics, sets no cookies and loads nothing from anywhere else. Once opened, the clock works offline.</p>
+    </div>
+    <nav aria-label="Tools">
+      <h2>Use</h2>
+      <ul><li><a href="/">Clock</a></li><li><a href="/convert/">Convert</a></li><li><a href="/your-day/">Your day</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/get/">Get it</a></li><li><a href="/spec/">Specification</a></li></ul>
+    </nav>
+    <nav aria-label="Reading">
+      <h2>Read</h2>
+      <ul><li><a href="/why/">What time is it?</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/history/">The people who tried before</a></li><li><a href="/objections/">The objections, honestly</a></li><li><a href="/study/">When should the world's date change?</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/oddities/">Oddities</a></li><li><a href="https://github.com/wrodenbusch/metric-time">Source code</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<div id="announce" class="vh" aria-live="polite"></div>
+</body>
+</html>

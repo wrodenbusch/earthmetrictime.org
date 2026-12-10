@@ -3,6 +3,7 @@
 //   src/pages/*.html  page bodies for the interactive pages
 //   src/spec.md       a copy of the specification (refresh with --sync, see README)
 //   content/*.md      long-form pages; front matter: title, slug, order, summary
+//   src/docs/*.md     the same, for pages the site itself owns (the study summary)
 //   assets/           styles, scripts, fonts, charts — served as they are
 //
 // Output is written to the repository root (index.html, convert/index.html, …) and committed,
@@ -175,13 +176,15 @@ function renderMarkdown(source, slugs) {
 // ---------- pages ----------
 
 const docs = [];
-const contentDir = join(ROOT, 'content');
-if (existsSync(contentDir)) {
-  for (const f of readdirSync(contentDir).sort()) {
+// content/ holds the writer's pages; src/docs/ holds long-form pages that belong to the site itself.
+for (const dirName of ['content', 'src/docs']) {
+  const dir = join(ROOT, dirName);
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir).sort()) {
     if (!f.endsWith('.md') || f.startsWith('_')) continue;
-    const { meta, body } = frontMatter(readFileSync(join(contentDir, f), 'utf8'), `content/${f}`);
-    if (RESERVED.has(meta.slug)) throw new Error(`content/${f}: the slug "${meta.slug}" is reserved by the site`);
-    if (docs.some((d) => d.slug === meta.slug)) throw new Error(`content/${f}: duplicate slug "${meta.slug}"`);
+    const { meta, body } = frontMatter(readFileSync(join(dir, f), 'utf8'), `${dirName}/${f}`);
+    if (RESERVED.has(meta.slug)) throw new Error(`${dirName}/${f}: the slug "${meta.slug}" is reserved by the site`);
+    if (docs.some((d) => d.slug === meta.slug)) throw new Error(`${dirName}/${f}: duplicate slug "${meta.slug}"`);
     docs.push({ ...meta, body, file: f });
   }
 }

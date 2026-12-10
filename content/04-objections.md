@@ -57,7 +57,7 @@ Japan and Korea get it at 9:00 sharp, as the working day begins.
 
 The sunset and sunrise traditions put the change at a moment you can *see*, the same moment for a whole community. A clock instant that happens to fall near sunset in Chicago is not quite the same thing.
 
-And nobody has ever tried it. Every working example of a shared worldwide date — the pilot's logbook, the astronomer's day number — is kept by people who also keep a local date. We do not know how a whole society would take to a weekday that changes at six in the evening. The study shows that the choice of instant is close to the best available. It cannot show that the best available is good enough.
+And nobody has ever tried it. Every working example of a shared worldwide date — the pilot's logbook, the astronomer's day number — is kept by people who also keep a local date. We do not know how a whole society would take to a weekday that changes at six in the evening. [The study](/study/) shows that the choice of instant is close to the best available. It cannot show that the best available is good enough.
 
 ## 2. "You haven't abolished time zones. You've hidden them."
 
@@ -131,7 +131,7 @@ Sources
 
 - Valentiner's letter and the 1884 conference: https://www.gutenberg.org/cache/epub/17759/pg17759.txt
 - Samoa crosses the date line (BBC, 2011): https://www.bbc.com/news/world-asia-16351377
-- The population study of the date-change instant: carried out for this project; its charts are reproduced on this site. Population data: European Commission Global Human Settlement Layer; projections: UN World Population Prospects 2024.
+- [The population study of the date-change instant](/study/): carried out for this project; its charts are reproduced on this site. Population data: European Commission Global Human Settlement Layer; projections: UN World Population Prospects 2024.
 - qntm, "So You Want To Abolish Time Zones": https://qntm.org/abolish
 - Sleep and schooling under India's single time zone: Maulik Jagnani, "Children's Sleep and Human Capital Production", *Review of Economics and Statistics*: https://gwern.net/doc/zeo/2024-jagnani.pdf
 - The time-zone database's change log, including Lebanon in 2023: https://data.iana.org/time-zones/tzdb/NEWS

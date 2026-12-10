@@ -18,6 +18,7 @@ from a checkout of the code repository at `../metric-time` (follow it with
 | Path | What |
 |---|---|
 | `content/*.md` | Long-form pages. Front matter: `title`, `slug`, `order`, `summary`. Each becomes `/<slug>/`. |
+| `src/docs/*.md` | Long-form pages the site itself owns (the study summary), same format. |
 | `src/pages/*.html` | Bodies of the interactive pages (clock, converter, your day, calendar, get it, read). |
 | `src/spec.md` | Copy of the specification, rendered at `/spec/`. |
 | `assets/emt.js` | The EMT core: a dependency-free ES module using BigInt, ported from the reference implementation. |
