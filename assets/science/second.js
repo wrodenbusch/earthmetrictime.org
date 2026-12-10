@@ -210,7 +210,7 @@ const CS = 9192631770;
       rows.forEach((r, i) => {
         const y = Tp + i * rowH + rowH / 2 + (narrow ? 8 : 4);
         const x = X(r.v);
-        const g = el('g', { class: 'acc-row', tabindex: '0', role: 'img', 'aria-label': `${r.year}, ${r.name}: ${r.note}` });
+        const g = el('g', { class: 'acc-row' });
         g.append(el('line', { x1: L, x2: W - R, y1: y, y2: y, class: 'hair-ink', 'stroke-width': 0.4, 'stroke-dasharray': '1 3' }));
         g.append(el('circle', { cx: x, cy: y, r: 5.5, class: 'accent-fill' }));
         const right = x > W / 2;

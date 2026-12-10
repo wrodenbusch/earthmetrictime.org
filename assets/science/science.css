@@ -113,3 +113,6 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-of
 .sci dl.defs dt { font-weight: 500; margin-top: 1.1rem; }
 .sci dl.defs dd { margin: 0.2rem 0 0; }
 .sci ol.chain li { margin-bottom: 0.7em; }
+/* Without JavaScript, a toy shows its words only: no empty figures or dead controls. */
+.toy:not([data-ready]) :is(svg:empty, canvas, .controls, .readouts, .row, .places, .steps, .ana-grid, .needs-js),
+.toy .say:empty { display: none; }
