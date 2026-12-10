@@ -27,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/lab/lab.css">
+<link rel="stylesheet" href="/assets/lab/routine.css">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="modulepreload" href="/assets/emt.js">
 <link rel="modulepreload" href="/assets/common.js">
@@ -39,7 +40,177 @@
   <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/lab/" aria-current="page">Lab</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
 </header>
 <main id="main">
-<div class="wrap"><header class="lab-head"><p class="lab-crumb"><a href="/lab/">Time lab</a></p><h1>routine</h1><p class="lede">Being built.</p></header></div>
+<div class="wrap">
+  <header class="lab-head">
+    <p class="lab-crumb"><a href="/lab/">Time lab</a> · Experiment 9</p>
+    <h1>A day on the world clock</h1>
+    <p class="lede">Lay out your ordinary day on the clock you know. Watch the same day appear on the worldwide decimal clock, with your new numbers: the time you wake, start work and go to bed. Then try to book a call with friends in three cities, and see how it reads when everyone shares one clock.</p>
+  </header>
+</div>
+
+<section aria-labelledby="day-h" class="rt-part">
+  <div class="wrap">
+    <h2 id="day-h">Your day</h2>
+    <p class="lab-verdict" id="rt-sentence">In Chicago on 15 January, you’d wake at <code>541emt</code>, start work at <code>625emt</code>, have lunch at <code>750emt</code> and go to bed at <code>208emt</code>.</p>
+
+    <div class="rt-setup">
+      <div class="lab-control">
+        <label for="rt-zone">Where you live</label>
+        <select id="rt-zone">
+          <option value="America/Chicago">Chicago</option>
+        </select>
+      </div>
+      <div class="lab-control">
+        <label for="rt-date">On the day</label>
+        <input id="rt-date" type="date" value="2026-01-15">
+      </div>
+      <div class="lab-control">
+        <span class="label" id="rt-season-l">Jump to</span>
+        <div class="lab-row" role="group" aria-labelledby="rt-season-l">
+          <button class="btn small" type="button" id="rt-winter" aria-pressed="true">15 January</button>
+          <button class="btn small" type="button" id="rt-summer" aria-pressed="false">15 July</button>
+        </div>
+      </div>
+      <div class="lab-control">
+        <span class="label" id="rt-preset-l">Start from a day like</span>
+        <div class="lab-row" role="group" aria-labelledby="rt-preset-l">
+          <button class="btn small" type="button" data-preset="office" aria-pressed="true">Office worker</button>
+          <button class="btn small" type="button" data-preset="nurse" aria-pressed="false">Night-shift nurse</button>
+          <button class="btn small" type="button" data-preset="student" aria-pressed="false">Student</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rt-rings">
+      <figure class="lab-figure rt-ring">
+        <svg id="ring-local" viewBox="0 0 240 240" role="group" aria-label="Your day on a 24-hour clock. Each activity is an arc; its two ends are handles you can drag or move with the arrow keys."></svg>
+        <figcaption class="hint">Your clock: 24 hours, midnight at the top. Drag an end of any arc, or focus it and use the arrow keys (5 minutes a step, an hour with Shift).</figcaption>
+      </figure>
+      <figure class="lab-figure rt-ring">
+        <svg id="ring-emt" viewBox="0 0 240 240" role="img" aria-label="The same day on the Earth Metric Time clock, .000 at the top."></svg>
+        <figcaption class="hint">The world clock: the same day in a thousand millidays, <code>.000</code> at the top. The red line is where the date changes, for everyone at once. You can drag the ends here too.</figcaption>
+      </figure>
+    </div>
+
+    <p class="rt-flip" id="rt-flip">Your EMT date changes at <strong>6:00 PM</strong> on your clock, while you are free: the same moment, <code>000emt</code>, as for everyone else on Earth.</p>
+
+    <h3 class="rt-h3" id="numbers-h">Your new numbers</h3>
+    <div class="table-scroll" tabindex="0" role="group" aria-labelledby="numbers-h">
+      <table class="rt-table" id="rt-numbers">
+        <thead><tr><th scope="col">Moment</th><th scope="col">Your clock</th><th scope="col" id="th-now">EMT, 15 January</th><th scope="col" id="th-other">EMT, 15 July</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wake up</th><td>7:00 AM</td><td><code>541emt</code></td><td><code>500emt</code></td></tr>
+          <tr><th scope="row">Set off for work</th><td>8:15 AM</td><td><code>593emt</code></td><td><code>552emt</code></td></tr>
+          <tr><th scope="row">Start work</th><td>9:00 AM</td><td><code>625emt</code></td><td><code>583emt</code></td></tr>
+          <tr><th scope="row">Lunch</th><td>12:00 PM</td><td><code>750emt</code></td><td><code>708emt</code></td></tr>
+          <tr><th scope="row">Finish work</th><td>5:00 PM</td><td><code>958emt</code></td><td><code>916emt</code></td></tr>
+          <tr><th scope="row">Bed</th><td>11:00 PM</td><td><code>208emt</code></td><td><code>166emt</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" id="rt-summer-note">Where clocks change for summer, your clock numbers stay the same and your EMT numbers move by about 42 millidays (one hour). Under EMT no clock would change; your habits would decide whether you move with the Sun.</p>
+
+    <h3 class="rt-h3" id="edit-h">Edit the day</h3>
+    <ul class="rt-arcs" id="rt-arcs" aria-labelledby="edit-h"></ul>
+    <div class="lab-row">
+      <label class="vh" for="rt-add-kind">Kind of activity to add</label>
+      <select id="rt-add-kind" class="rt-add-kind">
+        <option value="meal">Meal</option>
+        <option value="commute">Commute</option>
+        <option value="exercise">Exercise</option>
+        <option value="custom">Something else</option>
+        <option value="work">Work</option>
+        <option value="school">School</option>
+        <option value="sleep">Sleep</option>
+      </select>
+      <button class="btn small" type="button" id="rt-add">Add it</button>
+      <button class="btn small" type="button" id="rt-copy" data-copy="rt-share">Copy a link to this day</button>
+    </div>
+    <output id="rt-share" class="vh"></output>
+    <noscript><p class="lab-noscript">The rings, the table and the meeting planner need JavaScript. The worked example above is for an office worker in Chicago in January; the explanation below says how every number is made.</p></noscript>
+  </div>
+</section>
+
+<section aria-labelledby="meet-h" class="rt-part">
+  <div class="wrap">
+    <h2 id="meet-h">Meet you at <code>625emt</code></h2>
+    <p class="lede">Three friends in three cities want one call. Set where each lives and when they are awake and at work, then drag the meeting round the shared clock.</p>
+
+    <div class="lab-stage even">
+      <figure class="lab-figure sticky">
+        <svg id="ring-meet" viewBox="0 0 240 240" role="group" aria-label="The meeting on the Earth Metric Time clock. Each ring is one person: faint where they are awake, solid where they are at work."></svg>
+        <figcaption class="hint">Outer ring is the first friend, inner ring the third. Drag the red marker, or focus it and use the arrow keys (one milliday a step, ten with Shift).</figcaption>
+      </figure>
+      <div class="lab-panel">
+        <div class="lab-fields">
+          <div class="lab-control">
+            <label for="meet-date">Meeting date (UTC)</label>
+            <input id="meet-date" type="date" value="2026-01-15">
+          </div>
+          <div class="lab-control">
+            <label for="meet-emt">Meeting time</label>
+            <input id="meet-emt" type="text" inputmode="numeric" value="500emt" autocomplete="off" spellcheck="false" aria-describedby="meet-err">
+            <p class="hint error" id="meet-err" hidden></p>
+          </div>
+        </div>
+        <div class="lab-row">
+          <button class="btn small" type="button" id="meet-best">Suggest the best time</button>
+        </div>
+        <p class="lab-verdict" id="meet-best-text">Awake from 7 am to 11 pm and at work from 9 to 5, all three are awake only from <code>542emt</code> to <code>584emt</code> and from <code>917emt</code> to <code>959emt</code>, and never all at work at once.</p>
+        <ul class="rt-people" id="rt-people">
+          <li><span class="who">Chicago</span> 6:00 AM Thursday — <span class="st">asleep</span></li>
+          <li><span class="who">London</span> 12:00 PM Thursday — <span class="st">at work</span></li>
+          <li><span class="who">Tokyo</span> 9:00 PM Thursday — <span class="st">free</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rt-invites">
+      <article class="rt-invite" aria-labelledby="inv-new-h">
+        <h3 id="inv-new-h">The invitation, on one clock</h3>
+        <p class="rt-inv-big" id="inv-time"><code>500emt</code></p>
+        <p>On <span id="inv-stamp"><time class="stamp"><code>2026@017.500</code></time></span>. One number, the same in every city. Nobody converts anything, and nothing changes when someone’s clocks go forward.</p>
+      </article>
+      <article class="rt-invite old" aria-labelledby="inv-old-h">
+        <h3 id="inv-old-h">The same invitation today</h3>
+        <ul id="inv-old">
+          <li>6:00 AM Thursday 15 January in Chicago</li>
+          <li>12:00 PM Thursday 15 January in London</li>
+          <li>9:00 PM Thursday 15 January in Tokyo</li>
+        </ul>
+        <p class="hint" id="inv-dst">None of the three cities changes its clocks within three weeks of this date.</p>
+      </article>
+    </div>
+
+    <h3 class="rt-h3" id="people-h">The three friends</h3>
+    <div class="rt-friends" id="rt-friends" role="group" aria-labelledby="people-h"></div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap lab-explain">
+    <h2 id="how-h">How this works</h2>
+    <p>Every moment of your day happens at one instant, and an Earth Metric Time reading is that instant’s fraction of the UTC day, written in thousandths. To turn your clock time into EMT, the page takes the date you chose, finds your time zone’s offset from UTC at that moment (summer time included) from your browser’s copy of the international time-zone database, works out the instant, and asks the site’s EMT code — the same code that passes the project’s conformance tests — to write it. Seven in the morning in Chicago in January is 13:00 UTC, which is 541 thousandths of the way through the UTC day: <code>541emt</code>. In July Chicago’s clocks are an hour ahead, seven o’clock comes an hour earlier in UTC, and the number is <code>500emt</code>.</p>
+    <p>Your clock numbers belong to your town; your EMT numbers belong to the planet. That is why they look strange at first: a Chicago office worker starts at <code>625emt</code> and goes to bed after the date has changed. The date changes at <code>000emt</code> for everyone, which is 6 pm in Chicago in winter and 7 pm in summer. The project’s study of where people live found that at that instant about two people in five on Earth are awake, most of them in East and South Asia in the early morning.</p>
+    <p>The meeting planner does the same arithmetic backwards. Each point on the shared ring is one instant; for each friend the page asks what their own clock says then, and whether that falls inside the hours they marked as awake or at work. The best time is the one where the most people are awake, and among those the most are at work. The old-style invitation is written with each city’s clock, and the page looks three weeks either side of the date for a clock change in any of the three cities, because that is when calls go wrong.</p>
+    <p>One group of people already lives like this. The International Space Station keeps Coordinated Universal Time, and a typical day aboard begins with wake-up at 06:00 UTC, wherever on Earth the crew happens to be passing over.</p>
+    <p class="muted">Nothing you type leaves your browser. Your routine is kept in this browser’s local storage, and the share link carries it in the address of this page only.</p>
+    <h3>Sources</h3>
+    <ol class="lab-sources">
+      <li>Earth Metric Time readings: the site’s EMT core, <code>/assets/emt.js</code>, which passes the project’s conformance vectors; spoken forms from the specification, §3.</li>
+      <li>Time-zone offsets and summer time: the IANA time zone database, as built into your browser.</li>
+      <li>When the date changes in each region, and the share of people awake at 00:00 UTC (42%): the project’s population study, <i>research/day-start/report.md</i>.</li>
+      <li>The International Space Station on UTC, with wake-up at 06:00: Wikipedia, “International Space Station”, via <i>research/notes/clock-notes.md</i> (verified there).</li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="lab-pager" aria-label="More experiments">
+    <a class="prev" href="/lab/scale/"><small>Before</small>Deep time in decimal days</a>
+    <a class="next" href="/lab/"><small>All experiments</small>Back to the lab</a>
+  </nav>
+</div>
 
 </main>
 <footer class="site-foot">
