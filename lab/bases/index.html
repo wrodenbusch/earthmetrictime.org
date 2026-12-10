@@ -27,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/lab/lab.css">
+<link rel="stylesheet" href="/assets/lab/bases.css">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="modulepreload" href="/assets/emt.js">
 <link rel="modulepreload" href="/assets/common.js">
@@ -39,7 +40,209 @@
   <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/lab/" aria-current="page">Lab</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
 </header>
 <main id="main">
-<div class="wrap"><header class="lab-head"><p class="lab-crumb"><a href="/lab/">Time lab</a></p><h1>bases</h1><p class="lede">Being built.</p></header></div>
+<div class="wrap">
+  <header class="lab-head">
+    <p class="lab-crumb"><a href="/lab/">Time lab</a> · Experiment 3</p>
+    <h1>The day in other bases</h1>
+    <p class="lede">Earth Metric Time counts the day in tens: <code>534emt</code> is 534 thousandths of the day gone. Nothing forces ten. Here is the same moment counted in sixteens, twelves, twenties, sixties and twos. Scrub the day, flip the binary lamps, then design a day of your own and see how neat or awkward its units turn out.</p>
+  </header>
+
+  <div class="bases-moment" role="group" aria-labelledby="moment-h">
+    <h2 id="moment-h" class="vh">The moment</h2>
+    <div class="lab-control bases-scrub">
+      <label for="scrub">Moment in the UTC day <output id="scrub-out" for="scrub">12:48:57 UTC</output></label>
+      <input type="range" id="scrub" min="0" max="86399" step="1" value="46137" aria-valuetext="12:48:57 UTC">
+    </div>
+    <div class="bases-set">
+      <div class="lab-control">
+        <label for="emt-in">Set by Earth Metric Time</label>
+        <input type="text" id="emt-in" inputmode="decimal" placeholder="534emt" autocomplete="off" spellcheck="false" aria-describedby="emt-in-err">
+        <p class="hint error" id="emt-in-err" aria-live="polite"></p>
+      </div>
+      <div class="lab-row">
+        <button type="button" class="btn" id="now" aria-pressed="false">Now</button>
+        <button type="button" class="btn" id="play" aria-pressed="false">Run fast</button>
+        <button type="button" class="btn" id="noon">Noon UTC</button>
+        <button type="button" class="btn" id="midnight">Midnight UTC</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bases-grid" id="bases">
+    <article class="base-card" id="card-10" aria-labelledby="b10-h">
+      <svg class="base-dial" viewBox="-50 -50 100 100" aria-hidden="true" data-base="10"></svg>
+      <h3 id="b10-h">Base 10 <span>Earth Metric Time</span></h3>
+      <p class="base-read"><code id="r-10">534emt</code> <span class="muted mono" id="r-10f">.53400</span></p>
+      <ul class="base-units">
+        <li>1 deciday = 2 h 24 min (8 640 s)</li>
+        <li>1 centiday = 14 min 24 s (864 s)</li>
+        <li>1 milliday = 1 min 26.4 s (86.4 s)</li>
+        <li>1/100 000 day = 0.864 s</li>
+      </ul>
+      <p class="base-note">The choice EMT made. The day was first cut into tens by law in France in 1793, and a hundredth of the day, the <i>ke</i>, served China for two thousand years.</p>
+    </article>
+
+    <article class="base-card" id="card-16" aria-labelledby="b16-h">
+      <svg class="base-dial" viewBox="-50 -50 100 100" aria-hidden="true" data-base="16"></svg>
+      <h3 id="b16-h">Base 16 <span>hexadecimal</span></h3>
+      <p class="base-read mono" id="r-16">8_8B4</p>
+      <ul class="base-units">
+        <li>1 hexhour = 1/16 day = 1 h 30 min (5 400 s)</li>
+        <li>1/256 day = 5 min 37.5 s</li>
+        <li>1/4 096 day = 21.09375 s</li>
+        <li>1/65 536 day = 1.318359375 s</li>
+      </ul>
+      <p class="base-note">Halving all the way down: half a day, a quarter, an eighth, a sixteenth. A construct: our research found no primary source for a historical hexadecimal clock, so treat it as an idea, not a history.</p>
+    </article>
+
+    <article class="base-card" id="card-12" aria-labelledby="b12-h">
+      <svg class="base-dial" viewBox="-50 -50 100 100" aria-hidden="true" data-base="12"></svg>
+      <h3 id="b12-h">Base 12 <span>duodecimal</span></h3>
+      <p class="base-read mono" id="r-12">6_4X9</p>
+      <ul class="base-units">
+        <li>1/12 day = 2 h (7 200 s)</li>
+        <li>1/144 day = 10 min (600 s)</li>
+        <li>1/1 728 day = 50 s</li>
+        <li>1/20 736 day = 4.1<span class="rep">6</span> s</li>
+      </ul>
+      <p class="base-note">Twelve splits into halves, thirds and quarters. Written here with X for ten and E for eleven. In 1886 a Winnipeg paper pleaded that “the duodecimal system be retained” against decimal time.</p>
+    </article>
+
+    <article class="base-card" id="card-20" aria-labelledby="b20-h">
+      <svg class="base-dial" viewBox="-50 -50 100 100" aria-hidden="true" data-base="20"></svg>
+      <h3 id="b20-h">Base 20 <span>vigesimal</span></h3>
+      <p class="base-read mono" id="r-20">A_DC0</p>
+      <ul class="base-units">
+        <li>1/20 day = 1 h 12 min (4 320 s)</li>
+        <li>1/400 day = 3 min 36 s (216 s)</li>
+        <li>1/8 000 day = 10.8 s</li>
+        <li>1/160 000 day = 0.54 s</li>
+      </ul>
+      <p class="base-note">Counting on fingers and toes. Digits 0–9, then A to J for ten to nineteen. A construct for comparison.</p>
+    </article>
+
+    <article class="base-card" id="card-60" aria-labelledby="b60-h">
+      <svg class="base-dial" viewBox="-50 -50 100 100" aria-hidden="true" data-base="60"></svg>
+      <h3 id="b60-h">Base 60 <span>sexagesimal</span></h3>
+      <p class="base-read mono" id="r-60">32·02·24</p>
+      <ul class="base-units">
+        <li>1/60 day = 24 min (1 440 s)</li>
+        <li>1/3 600 day = 24 s</li>
+        <li>1/216 000 day = 0.4 s</li>
+      </ul>
+      <p class="base-note">India’s <i>ghatika</i> was a sixtieth of the day: 24 minutes. Our own minutes and seconds are Babylonian sixties applied to the hour, first attested with al-Biruni about AD 1000.</p>
+    </article>
+
+    <article class="base-card base-binary" id="card-2" aria-labelledby="b2-h">
+      <h3 id="b2-h">Base 2 <span>binary</span></h3>
+      <p class="base-read mono" id="r-2">1000100010110100</p>
+      <div class="lamps" id="lamps" role="group" aria-label="Sixteen binary digits of the day; press one to flip it and move the time"></div>
+      <p class="base-note">The first lamp is half the day, the next a quarter, and so on: sixteen halvings, down to 1.318359375 s. Press a lamp to flip it.</p>
+      <h4>The binary clock you can buy</h4>
+      <div class="bcd" id="bcd" aria-hidden="true"></div>
+      <p class="base-note" id="bcd-read">12:48:57 UTC as six columns of decimal digits, each written in binary. It looks binary but it is still 24 × 60 × 60 underneath.</p>
+    </article>
+  </div>
+  <noscript><p class="lab-noscript">Without JavaScript this page shows one worked example: the moment <code>2026@346.534</code>, which is 12:48:57.6 UTC on 10 December 2026. With JavaScript every reading follows the slider, the clock or your own design, and the binary lamps can be pressed to set the time.</p></noscript>
+</div>
+
+<section aria-labelledby="design-h" class="bases-design-section">
+  <div class="wrap">
+    <h2 id="design-h">Design your own day</h2>
+    <p class="lede">Choose how many units make a day, then how each unit divides. The clock runs on your design, and the table tells you how long each unit really is.</p>
+    <div class="lab-stage even">
+      <figure class="lab-figure sticky">
+        <svg id="design-clock" viewBox="-110 -110 220 220" role="img" aria-labelledby="design-clock-label"></svg>
+        <figcaption><span id="design-clock-label">Your clock: one hand for each level, the shortest for the largest unit, like an hour hand.</span> Reading: <span class="mono" id="design-read">12:48:57</span></figcaption>
+      </figure>
+      <div class="lab-panel">
+        <div class="lab-control">
+          <span class="label" id="preset-label">Start from</span>
+          <div class="lab-row" role="group" aria-labelledby="preset-label" id="presets">
+            <button type="button" class="btn small" data-preset="24,60,60">Modern 24 × 60 × 60</button>
+            <button type="button" class="btn small" data-preset="10,100,100">French 10 × 100 × 100</button>
+            <button type="button" class="btn small" data-preset="1000,100">EMT 1000 × 100</button>
+            <button type="button" class="btn small" data-preset="16,16,16">Hex 16 × 16 × 16</button>
+            <button type="button" class="btn small" data-preset="12,12,12">Base 12 × 12 × 12</button>
+            <button type="button" class="btn small" data-preset="12,100" data-parallel="1">Chinese 12 shí and 100 ke</button>
+          </div>
+        </div>
+        <div id="levels" class="levels" role="group" aria-label="Levels of your day"></div>
+        <div class="lab-row">
+          <button type="button" class="btn" id="add-level">Add a level</button>
+          <button type="button" class="btn" id="remove-level">Remove the last level</button>
+        </div>
+        <label class="lab-check"><input type="checkbox" id="parallel"> Each level divides the whole day (levels do not nest)</label>
+        <p class="lab-verdict" id="verdict" aria-live="polite"><strong>Neat:</strong> every unit is a whole number of seconds.</p>
+        <div class="table-scroll" tabindex="0" role="group" aria-label="Units of your day">
+          <table class="units design-units">
+            <thead><tr><th scope="col">Unit</th><th scope="col">Per day</th><th scope="col">Length</th><th scope="col">Whole seconds?</th><th scope="col">About</th></tr></thead>
+            <tbody id="design-table">
+              <tr><td>Level 1</td><td>24</td><td class="mono">3600 s</td><td>yes</td><td>an hour</td></tr>
+              <tr><td>Level 2</td><td>1440</td><td class="mono">60 s</td><td>yes</td><td>a minute</td></tr>
+              <tr><td>Level 3</td><td>86400</td><td class="mono">1 s</td><td>yes</td><td>a heartbeat</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" id="design-facts">A reading needs 6 digits.</p>
+        <p class="hint">Share this design: <a id="share" href="/lab/bases/?u=24,60,60">link to this day</a></p>
+      </div>
+    </div>
+    <div class="lab-try">
+      <h3>Try this</h3>
+      <ul>
+        <li>Pick the Chinese preset: twelve double-hours and a hundred <i>ke</i> each cut the whole day, so a double-hour holds 8⅓ <i>ke</i>. That remainder was a nuisance for two thousand years, until 1628, when the day was given 96 <i>ke</i> instead. Change 100 to 96 and watch it come out even.</li>
+        <li>Try 16 × 16 × 16, then add a fourth 16: the smallest unit stays a finite decimal, but no longer a whole number of seconds.</li>
+        <li>Try 7 units a day. Every unit is a fraction of a second that never ends, because the day’s 86 400 seconds contain no factor of 7.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap lab-explain">
+    <h2 id="how-h">How this works</h2>
+    <p>Every reading is the same number: the fraction of the UTC day that has passed, written out in a different base. Halfway through the day is <code>500emt</code> in base ten, <span class="mono">8_000</span> in hexadecimal, <span class="mono">6_000</span> in base twelve and a single 1 followed by fifteen 0s in binary. The digits are truncated, never rounded, just as an EMT clock truncates: a reading says how many whole units have gone by. The Earth Metric Time readings come from the site’s EMT code, which passes the project’s conformance tests; the other bases are computed exactly with whole-number arithmetic on milliseconds. The first digit is the largest unit; an underscore separates it from the finer digits.</p>
+
+    <h3>Why some bases divide the day neatly</h3>
+    <p>A day is 86 400 seconds, and 86 400 = 2<sup>7</sup> × 3<sup>3</sup> × 5<sup>2</sup>. A unit of 1/<i>n</i> day is a whole number of seconds only when <i>n</i> divides 86 400, and a finite decimal of a second only when what is left over has no factor but 2 and 5.</p>
+    <div class="table-scroll" tabindex="0" role="group" aria-label="How far each base divides the day into whole seconds">
+      <table class="units">
+        <thead><tr><th scope="col">Base</th><th scope="col">Levels in whole seconds</th><th scope="col">Smallest whole unit</th><th scope="col">Next level</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>7</td><td>675 s</td><td>337.5 s</td></tr>
+          <tr><td>10</td><td>2</td><td>864 s</td><td>86.4 s</td></tr>
+          <tr><td>12</td><td>3</td><td>50 s</td><td>4.1<span class="rep">6</span> s, never ends</td></tr>
+          <tr><td>16</td><td>1</td><td>5 400 s</td><td>337.5 s</td></tr>
+          <tr><td>20</td><td>2</td><td>216 s</td><td>10.8 s</td></tr>
+          <tr><td>60</td><td>2</td><td>24 s</td><td>0.4 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Twelve goes furthest in whole seconds because it is built from 2s and 3s, and the day is full of both. Ten and sixteen give finite decimals forever, because they are built only from 2s and 5s, but ten stops being whole seconds after two levels and sixteen after one. No base is perfect. And the second is 1/86 400 of a day only because of the 24 × 60 × 60 we inherited, so every “neat” here is neat by the old system’s yardstick.</p>
+
+    <h3>Why Earth Metric Time chose ten</h3>
+    <p>Not because ten divides the day best: it does not. Ten won because we already count in tens, and a time written in tens is a decimal fraction anyone can do sums with. The idea is old. France’s decree of 24 November 1793 divided the day “from midnight to midnight” into ten hours of a hundred minutes of a hundred seconds, and in 1794 Lagrange proposed dropping hours altogether for <i>déci-jour</i> and <i>centi-jour</i>, named like the parts of the metre. China counted a hundred <i>ke</i> to the day from legendary times until 1628. Astronomers, satellite orbits and every spreadsheet still write time as decimal fractions of a day.</p>
+    <p>The honest cost is the one France met. Decimal time was suspended in April 1795 because, the Convention was told, it offered almost the whole nation no marked advantage, habit would keep the old hours alive, and the cost of changing the clocks would be enormous. In 1886 a paper read in Winnipeg pleaded for twelve against a proposed decimal clock. EMT accepts that ten is a convenience of arithmetic, not a gift of nature.</p>
+
+    <h3>The design table</h3>
+    <p>Each unit’s length is 86 400 seconds divided by the number of such units in a day, worked out as an exact fraction. A line over digits marks digits that repeat forever. In the nested mode each level divides the one above; in the other each level divides the whole day independently, the way China’s double-hours and <i>ke</i> did.</p>
+
+    <h3>Sources</h3>
+    <ol class="lab-sources">
+      <li>Decree of 4 frimaire an II (24 November 1793), art. XI; Lagrange’s report of 8 germinal an II; law of 18 germinal an III (7 April 1795) and Prieur de la Côte-d’Or’s reasons. In the project’s research notes, <i>history.md</i> §10, from the Wikisource text and the <i>Procès-verbaux du Comité d’instruction publique</i>, vols. 3 and 5.</li>
+      <li>M. Sôma, K. Kawabata and K. Tanikawa, “Units of Time in Ancient China and Japan”, <i>Publications of the Astronomical Society of Japan</i> 56 (2004) 887–904: 100 <i>ke</i> to the day until 1628, then 96 (<i>history.md</i> §9).</li>
+      <li>India’s <i>ghatika</i> as 1/60 day: Wikipedia, “Hindu units of time” (<i>history.md</i> §9). Al-Biruni and the sexagesimal hour: Wikipedia, “Minute”, “Second”, “Sexagesimal” (<i>history.md</i> §2).</li>
+      <li>R. E. W. Goodridge, <i>On the Proposed Change of Time Marking to a Decimal System: A Plea that the Duodecimal System be Retained</i>, paper read to the Historical and Scientific Society of Manitoba, Winnipeg, 25 February 1886 (<i>notes/decimal-notes.md</i>).</li>
+      <li>Decimal fractions of the day in astronomy, orbit elements and spreadsheets: <i>history.md</i> §12.</li>
+      <li>Hexadecimal, base-20 and binary days: constructs for comparison. The research archive holds no primary source for a historical hexadecimal clock.</li>
+    </ol>
+    <nav class="lab-pager" aria-label="More experiments">
+      <a class="prev" href="/lab/clocks/"><small>Before</small>One moment, many clocks</a>
+      <a class="next" href="/lab/calendar/"><small>Next</small>Build a calendar</a>
+    </nav>
+  </div>
+</section>
 
 </main>
 <footer class="site-foot">

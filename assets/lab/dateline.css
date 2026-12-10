@@ -1,0 +1,44 @@
+/* Chase the date (/lab/dateline/). */
+.dl-figure { max-width: 36rem; width: 100%; margin: 0 auto; }
+.dl-map { overflow: visible; }
+.dl-map .dl-sea { fill: var(--sea); }
+.dl-map .dl-land { fill: var(--land); opacity: 0.82; }
+.dl-map .dl-night { fill: var(--night); }
+.dl-map .dl-grat line, .dl-map .dl-grat circle { fill: none; stroke: var(--ink); stroke-width: 0.25; opacity: 0.25; }
+.dl-map .dl-zone { stroke: var(--paper); stroke-width: 0.25; stroke-opacity: 0.45; }
+.dl-map .dl-zone.earlier { fill: transparent; }
+.dl-map .dl-zone.later { fill: var(--gold); opacity: 0.55; }
+.dl-map .dl-hatch-line { stroke: var(--gold); stroke-width: 0.8; }
+.dl-map .dl-idl { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-dasharray: 3 2; }
+.dl-map .dl-midnight { stroke: var(--ink); stroke-width: 0.8; }
+.dl-map .dl-midtext { font-family: var(--mono); font-size: 5.5px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--paper); stroke-width: 2px; }
+.dl-map .dl-rim { fill: none; stroke: var(--ink); stroke-width: 0.9; }
+.dl-map .dl-rimtext { font-family: var(--mono); font-size: 6px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.dl-map .dl-places circle { fill: var(--paper); stroke: var(--ink); stroke-width: 0.6; }
+.dl-map .dl-route { fill: none; stroke: var(--ink); stroke-width: 0.5; stroke-dasharray: 1 2; opacity: 0.6; }
+.dl-map .dl-sun-disc { fill: var(--sun); stroke: var(--paper); stroke-width: 1.2; }
+.dl-map .dl-noon { stroke: var(--sun); stroke-width: 1; }
+.dl-map .dl-plane-body { fill: var(--ink); stroke: var(--paper); stroke-width: 0.7; }
+.dl-map .dl-hit { fill: transparent; }
+.dl-key { display: inline-block; width: 0.9em; height: 0.62em; vertical-align: 0.02em; }
+.dl-key.later { background: var(--gold); opacity: 0.7; }
+.dl-key.idl { border-top: 2px dashed var(--accent); height: 0; }
+
+.dl-h { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 1.8rem 0 0.6rem; border-top: 1px solid var(--line); padding-top: 0.8rem; }
+.dl-now-wrap { display: flex; align-items: flex-end; }
+.dl-real { margin: 0 0 1.2rem; padding-left: 1.2rem; }
+.dl-real li { margin-bottom: 0.25rem; }
+.dl-bar { display: flex; height: 1.1rem; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; margin: 0.2rem 0 0.5rem; }
+.dl-bar .seg { display: block; height: 100%; }
+.dl-bar .seg.later { background: var(--gold); opacity: 0.75; }
+.dl-bar .seg.earlier { background: var(--paper-2); }
+.dl-bar .seg + .seg { border-left: 1px solid var(--ink); }
+.dl-legend { list-style: none; margin: 0 0 1rem; padding: 0; font-size: 0.98rem; }
+.dl-legend li { display: flex; gap: 0.6rem; align-items: baseline; }
+.dl-legend .sw { flex: none; width: 0.9em; height: 0.9em; border: 1px solid var(--line); background: var(--paper-2); align-self: center; }
+.dl-legend .later .sw { background: var(--gold); }
+.dl-legend .d { flex: 1; }
+.dl-legend .p { font-family: var(--mono); font-size: 0.92rem; }
+#dl-story { margin: 0.8rem 0; }
+#dl-compare { margin-top: 0.6rem; }
+#dl-date { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; padding: 0.4rem 0; font-family: var(--mono); font-size: 1.05rem; min-height: 2.6rem; color: var(--ink); }

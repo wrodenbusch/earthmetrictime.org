@@ -1,0 +1,74 @@
+/* One moment, many clocks. */
+.clk-master { border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem 1.2rem 0.4rem; margin: 0.5rem 0 2rem; background: var(--paper-2); }
+.clk-master-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 2rem; }
+@media (min-width: 52rem) {
+  .clk-master-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr); align-items: end; }
+  .clk-master-grid .clk-scrub { grid-column: 1 / 3; }
+}
+.clk-master .field { margin-bottom: 1rem; }
+.clk-master #place-err:empty { display: none; }
+
+.clk-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: start; }
+.clk { border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 4px; padding: 1rem 1.1rem 0.9rem; min-width: 0; background: var(--paper); }
+.clk h3 { font-size: 1.22rem; font-weight: 500; margin: 0 0 0.6rem; }
+.clk .field { margin-bottom: 0.8rem; }
+.clk .hint.error:empty { display: none; }
+.clk-read { font-family: var(--mono); font-size: clamp(1.5rem, 5.5vw, 1.95rem); line-height: 1.15; margin: 0.2rem 0 0.3rem; overflow-wrap: anywhere; }
+.clk-read [lang="zh"] { font-family: var(--serif); }
+.clk-read.words { font-family: var(--serif); font-size: clamp(1.4rem, 5vw, 1.7rem); }
+.clk-fine { font-size: 0.55em; color: var(--muted); margin-left: 0.15em; }
+.clk-sub { font-size: 0.96rem; color: var(--muted); margin: 0 0 0.6rem; }
+.clk-sub code { font-size: 0.92em; }
+.clk-note { font-size: 0.92rem; line-height: 1.45; color: var(--muted); border-top: 1px solid var(--hair); padding-top: 0.6rem; margin: 0.7rem 0 0; }
+.clk-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 0.8rem; }
+
+/* each card wears its own colour on its top edge */
+.clk-emt { border-top-color: var(--accent); }
+.clk-fr { border-top-color: #3d5a99; }
+.clk-beat { border-top-color: #8e2b2b; }
+.clk-seas, .clk-ital, .clk-bab { border-top-color: var(--gold); }
+.clk-shi { border-top-color: #5e9c8f; }
+.clk-jd { border-top-color: var(--muted); }
+@media (min-width: 44rem) { .clk-emt { grid-row: span 2; } }
+
+/* the small "where in its own day" bar */
+.mini { display: block; width: 100%; height: auto; margin: 0.4rem 0; overflow: visible; }
+.mini .track { fill: var(--hair); }
+.mini .tk { stroke: var(--paper); stroke-width: 0.8; }
+.mini .day { fill: var(--sun); opacity: 0.75; }
+.mini .night { fill: var(--muted); opacity: 0.55; }
+.mini .shi { fill: var(--line); }
+.mini .now { fill: #5e9c8f; }
+.mini .mark { stroke: var(--ink); stroke-width: 1.2; }
+.mini .mark-dot { fill: var(--accent); stroke: var(--paper); stroke-width: 1; }
+
+/* the EMT dial */
+.emt-dial { display: block; width: 100%; max-width: 17rem; margin: 0.2rem auto 0.8rem; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; }
+.emt-dial .face { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1; }
+.emt-dial .tick { stroke: var(--ink); stroke-width: 0.6; opacity: 0.6; }
+.emt-dial .tick.big { stroke-width: 1.3; opacity: 1; }
+.emt-dial .num { font-family: var(--mono); font-size: 8.5px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.emt-dial .hand line { stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
+.emt-dial .hand .sun { fill: var(--accent); stroke: var(--paper); stroke-width: 1.2; }
+.emt-dial .hand .hit { fill: transparent; }
+.emt-dial .hub { fill: var(--paper); stroke: var(--accent); stroke-width: 1.2; }
+.emt-dial .hand:focus { outline: none; }
+.emt-dial .hand:focus-visible .focus-ring { opacity: 1; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 2; fill: none; }
+.emt-dial .focus-ring { opacity: 0; fill: none; }
+
+.clk-shi-buttons { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.4rem 0 0.6rem; }
+.clk-shi-buttons .btn { padding: 0.18rem 0.55rem; font-size: 0.82rem; }
+.clk-shi-buttons .btn[aria-pressed="true"] { background: #5e9c8f; border-color: #5e9c8f; color: #0d1017; }
+.clk-shi-buttons [lang="zh"] { font-size: 1.05em; }
+.clk-ke { margin: 0.6rem 0 0.8rem; }
+.clk-ke dt { font-size: 0.9rem; }
+.clk-ke dd { font-size: 0.95rem; }
+
+.clk input[type="range"]:disabled { opacity: 0.35; cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  .clk { transition: border-color 0.2s; }
+}
+.clk-master input[type="date"] {
+  width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0;
+  padding: 0.4rem 0; font-family: var(--mono); font-size: 1.15rem; min-height: 2.6rem; color: var(--ink);
+}

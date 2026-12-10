@@ -1,0 +1,64 @@
+/* Experiment 1: the sundial. */
+.sd-sky-fig { margin-bottom: 1.4rem; }
+.sd-sky { border-radius: 4px; overflow: hidden; aspect-ratio: 720 / 300; }
+@media (max-width: 40rem) { .sd-sky { aspect-ratio: 3 / 2; } }
+.sd-skybg { fill: var(--sky-night); transition: fill 0.3s; }
+.sd-sky[data-light="day"] .sd-skybg { fill: var(--sky-day); }
+.sd-sky[data-light="twilight"] .sd-skybg { fill: color-mix(in srgb, var(--sky-day) 45%, var(--sky-night)); }
+.sd-ground { fill: var(--paper-2); opacity: 0.86; pointer-events: none; }
+.sd-horizon { stroke: var(--ink); stroke-width: 1.2; }
+.sd-alt { stroke: var(--ink); stroke-width: 0.6; opacity: 0.18; stroke-dasharray: 3 4; }
+.sd-altlab, .sd-compass, .sd-skynote { font-family: var(--mono); font-size: 13px; fill: var(--muted); }
+.sd-sky[data-light="night"] .sd-altlab { fill: #c9c1ad; }
+.sd-compass { text-anchor: middle; fill: var(--ink); }
+.sd-skynote { text-anchor: middle; font-family: var(--serif); font-size: 15px; fill: var(--ink); }
+.sd-path { fill: none; stroke: var(--gold); stroke-width: 2.2; }
+.sd-path.below { stroke-width: 1.2; stroke-dasharray: 2 5; opacity: 0.8; }
+.sd-path-hit { fill: none; stroke: transparent; stroke-width: 26; }
+.sd-sundot { fill: var(--sun); stroke: var(--paper); stroke-width: 2.5; }
+.sd-sky[data-light="night"] .sd-sundot { opacity: 0.55; }
+.sd-anadot { fill: var(--accent); opacity: 0.75; pointer-events: none; }
+
+.sd-dial-fig { max-width: 30rem; margin: 0 auto; }
+.sd-rim { fill: #d8ccb0; stroke: #8f846c; }
+.sd-plate { fill: #f1e9d6; stroke: #1c1a16; stroke-width: 1; }
+.sd-hour { stroke: #1c1a16; stroke-width: 0.9; }
+.sd-half { stroke: #1c1a16; stroke-width: 0.5; opacity: 0.4; }
+.sd-num { font-family: var(--mono); font-size: 10px; fill: #1c1a16; text-anchor: middle; dominant-baseline: central; }
+.sd-shadow { fill: rgba(28, 26, 22, 0.55); }
+.sd-shadowline { stroke: rgba(28, 26, 22, 0.6); stroke-width: 1.5; }
+.sd-gnomon { stroke: var(--gold); stroke-width: 5; stroke-linecap: round; }
+.sd-base { fill: var(--gold); }
+.sd-pole { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; fill: var(--muted); text-anchor: middle; }
+.sd-dialnote { font-family: var(--serif); font-size: 13px; fill: #1c1a16; text-anchor: middle; }
+.sd-dial.night .sd-plate { fill: #b9b2a2; }
+.sd-dial.night .sd-lines { opacity: 0.55; }
+
+.sd-places { margin-bottom: 0.3rem; }
+.sd-h { font-size: 1.35rem; font-weight: 400; margin: 2rem 0 0.3rem; }
+.sd-why { margin: 0.8rem 0 1rem; border-top: 1px solid var(--line); }
+.sd-why-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(5rem, 1fr) 7.6rem; gap: 0.3rem 0.8rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--hair); font-size: 0.98rem; }
+.sd-why-row.total { font-weight: 500; }
+.sd-why-bar { position: relative; height: 0.9rem; background: linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat; }
+.sd-why-bar .bar { position: absolute; top: 0.1rem; bottom: 0.1rem; background: var(--gold); border-radius: 2px; }
+.sd-why-bar .bar.neg { background: var(--accent); }
+.sd-why-val { font-family: var(--mono); font-size: 0.92rem; text-align: right; white-space: nowrap; }
+
+.sd-eot-fig { margin: 1.5rem 0; max-width: 32rem; }
+.sd-eot-hit { fill: transparent; cursor: pointer; }
+.sd-eot-grid { stroke: var(--hair); stroke-width: 0.8; }
+.sd-eot-zero { stroke: var(--ink); stroke-width: 0.8; }
+.sd-eot-curve { fill: none; stroke: var(--gold); stroke-width: 2; pointer-events: none; }
+.sd-eot-lab { font-family: var(--mono); font-size: 9.5px; fill: var(--muted); text-anchor: middle; }
+.sd-eot-lab.end { text-anchor: end; }
+.sd-eot-lab.start { text-anchor: start; }
+.sd-eot-day { stroke: var(--accent); stroke-width: 1; opacity: 0.6; pointer-events: none; }
+.sd-eot-dot { fill: var(--accent); pointer-events: none; }
+
+@media (max-width: 30rem) {
+  .sd-why-row { grid-template-columns: minmax(0, 1fr) 6.8rem; }
+  .sd-why-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-skybg { transition: none; }
+}

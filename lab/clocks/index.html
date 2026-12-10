@@ -27,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/lab/lab.css">
+<link rel="stylesheet" href="/assets/lab/clocks.css">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="modulepreload" href="/assets/emt.js">
 <link rel="modulepreload" href="/assets/common.js">
@@ -39,7 +40,217 @@
   <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/lab/" aria-current="page">Lab</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
 </header>
 <main id="main">
-<div class="wrap"><header class="lab-head"><p class="lab-crumb"><a href="/lab/">Time lab</a></p><h1>clocks</h1><p class="lede">Being built.</p></header></div>
+<div class="wrap">
+  <header class="lab-head">
+    <p class="lab-crumb"><a href="/lab/">Time lab</a> · Experiment 2</p>
+    <h1>One moment, many clocks</h1>
+    <p class="lede">One instant, read by a dozen clocks from four thousand years of keeping time. Turn any one of them — drag the hand, type a reading, slide a seasonal hour — and every other clock follows.</p>
+  </header>
+  <img class="lab-banner" src="/assets/lab/lab-clocks.webp" alt="Cut-paper clock faces of many shapes, a water clock among them, hanging at different depths and joined by a gold thread." width="1600" height="900">
+</div>
+
+<div class="wrap">
+  <noscript><p class="lab-noscript">The clocks need JavaScript to move. Below, every card shows its reading for one fixed instant, <code>2026@346.534</code> — 12:48:57 UTC on 10 December 2026 — seen from Paris, so the page still works as a worked example.</p></noscript>
+
+  <div class="clk-master" role="group" aria-labelledby="master-h">
+    <h2 id="master-h" class="vh">The moment and the place</h2>
+    <div class="clk-master-grid">
+      <div class="field">
+        <label for="place">Place</label>
+        <select id="place">
+          <option value="paris">Paris — the Revolution’s decimal clocks</option>
+          <option value="greenwich">Greenwich — longitude 0</option>
+          <option value="venice">Venice — Italian hours</option>
+          <option value="babylon">Babylon, near Hillah</option>
+          <option value="istanbul">Istanbul — alla turca time</option>
+          <option value="xian">Xi’an — the double-hours</option>
+          <option value="kyoto">Kyoto — seasonal hours until 1873</option>
+          <option value="chicago">Chicago</option>
+          <option value="tromso">Tromsø — beyond the Arctic Circle</option>
+          <option value="mine">Your own zone (type a latitude and longitude)</option>
+        </select>
+        <p class="hint">Clock zone: <span id="zone-name">Europe/Paris, UTC+1</span></p>
+      </div>
+      <div class="lab-fields">
+        <div class="field"><label for="lat">Latitude</label><input id="lat" type="number" step="0.01" min="-89.9" max="89.9" value="48.8566" inputmode="decimal"></div>
+        <div class="field"><label for="lon">Longitude, east</label><input id="lon" type="number" step="0.01" min="-180" max="180" value="2.3522" inputmode="decimal"></div>
+      </div>
+      <p id="place-err" class="hint error" aria-live="polite"></p>
+      <div class="field"><label for="date">Date there</label><input id="date" type="date" value="2026-12-10"></div>
+      <div class="lab-control clk-scrub">
+        <label for="scrub">Scrub through the day there <output id="scrub-out" for="scrub">13:48</output></label>
+        <input id="scrub" type="range" min="0" max="1439" step="1" value="828">
+      </div>
+      <div class="lab-row">
+        <button id="now" class="btn solid" type="button">Now</button>
+        <button id="play" class="btn" type="button" aria-pressed="false">Run fast</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="clk-grid">
+
+    <article class="clk clk-modern" aria-labelledby="h-modern">
+      <h3 id="h-modern">Modern clock time</h3>
+      <div class="lab-fields">
+        <div class="field"><label for="local24">24-hour, <span id="local-name">Paris</span></label><input id="local24" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="13:48:57"></div>
+        <div class="field"><label for="utc">UTC</label><input id="utc" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="12:48:57"></div>
+      </div>
+      <p class="clk-sub">12-hour: <span id="local12" class="mono">1:48:57 p.m.</span></p>
+      <svg id="mini-modern" class="mini" viewBox="0 0 200 16" role="img" aria-label="Where the moment falls in a 24-hour day"></svg>
+      <p class="clk-note">Equal hours from midnight, set by the zone and its summer time. The 24 is Egyptian, twelve for the day and twelve for the night; the dial of twice twelve won out over early 24-hour dials.</p>
+    </article>
+
+    <article class="clk clk-emt" aria-labelledby="h-emt">
+      <h3 id="h-emt">Earth Metric Time</h3>
+      <svg id="emt-dial" class="emt-dial" viewBox="-100 -100 200 200" aria-label="Earth Metric Time dial, one hand for the whole day"></svg>
+      <div class="field">
+        <label for="emt-in">Time, or a whole stamp</label>
+        <input id="emt-in" type="text" value="534emt" autocomplete="off" spellcheck="false" aria-describedby="emt-err">
+        <p id="emt-err" class="hint error" aria-live="polite"></p>
+      </div>
+      <p class="clk-read"><span id="emt-time">.53400</span></p>
+      <p class="clk-sub">Stamp: <time id="emt-stamp" datetime="2026-12-10T12:48:57.600Z"><code>2026@346.53400</code></time></p>
+      <p class="clk-note">This site’s proposal: the UTC day as a decimal fraction, the same on every clock on Earth. A milliday is 86.4 seconds — exactly the French decimal minute and the Swatch beat.</p>
+    </article>
+
+    <article class="clk clk-fr" aria-labelledby="h-fr">
+      <h3 id="h-fr">French Revolutionary decimal time</h3>
+      <p class="clk-read" id="fr-read">5 h 40 min 53 s</p>
+      <div class="clk-trio" role="group" aria-label="Set decimal time">
+        <div class="field"><label for="fr-h">Hours</label><input id="fr-h" type="number" min="0" max="9" step="1" value="5"></div>
+        <div class="field"><label for="fr-m">Minutes</label><input id="fr-m" type="number" min="0" max="99" step="1" value="40"></div>
+        <div class="field"><label for="fr-s">Seconds</label><input id="fr-s" type="number" min="0" max="99" step="1" value="53"></div>
+      </div>
+      <p id="fr-err" class="hint error" aria-live="polite"></p>
+      <svg id="mini-fr" class="mini" viewBox="0 0 200 16" role="img" aria-label="Where the moment falls in ten decimal hours"></svg>
+      <p class="clk-note">Ten hours of a hundred minutes of a hundred seconds, from mean midnight in <span id="fr-place">Paris</span>. The law of 4 frimaire an II (24 November 1793) made it binding on public acts from 22 September 1794; it was suspended on 7 April 1795 and never repealed.</p>
+    </article>
+
+    <article class="clk clk-beat" aria-labelledby="h-beat">
+      <h3 id="h-beat">Swatch Internet Time</h3>
+      <p class="clk-read"><span id="beat-read">@575</span><span id="beat-centi" class="clk-fine">.66</span></p>
+      <div class="field">
+        <label for="beat-in">Beat</label>
+        <input id="beat-in" type="text" value="@575" autocomplete="off" spellcheck="false" aria-describedby="beat-err">
+        <p id="beat-err" class="hint error" aria-live="polite"></p>
+      </div>
+      <svg id="mini-beat" class="mini" viewBox="0 0 200 16" role="img" aria-label="Where the moment falls in a thousand beats"></svg>
+      <p class="clk-note">A thousand “.beats” a day from midnight in Biel, Switzerland (UTC+1), announced by Swatch in October 1998. Each beat is one milliday, so EMT is Swatch time shifted by 41⅔ beats.</p>
+    </article>
+
+    <article class="clk clk-seas" aria-labelledby="h-seas">
+      <h3 id="h-seas">Seasonal hours</h3>
+      <p class="clk-read words" id="seas-read">8th hour of the day</p>
+      <p class="clk-sub" id="seas-sub">57% of the way through it</p>
+      <div class="lab-control">
+        <label for="seas-slider">Seasonal hour, 0–12 by day, 12–24 by night</label>
+        <input id="seas-slider" type="range" min="0" max="23.99" step="0.01" value="7.57">
+      </div>
+      <svg id="mini-seas" class="mini" viewBox="0 0 200 16" role="img" aria-label="Twelve day hours and twelve night hours, of different lengths"></svg>
+      <p class="clk-sub" id="seas-len">Here, today: a day hour lasts 41 min 44 s, a night hour 78 min 20 s.</p>
+      <p class="clk-note">Daylight cut into twelve and darkness into twelve, whatever the season: the hours of Egypt, Greece and Rome, and of ordinary life until the mechanical clock. Japan kept them until 1873.</p>
+    </article>
+
+    <article class="clk clk-ital" aria-labelledby="h-ital">
+      <h3 id="h-ital">Italian hours</h3>
+      <p class="clk-read" id="ital-read">20:55</p>
+      <p class="clk-sub" id="ital-sub">hours and minutes since sunset: the 21st hour</p>
+      <div class="lab-control">
+        <label for="ital-slider">Hours since sunset</label>
+        <input id="ital-slider" type="range" min="0" max="24" step="0.01" value="20.92">
+      </div>
+      <label class="lab-check"><input id="ital-half" type="checkbox"> Count from half an hour after sunset</label>
+      <svg id="mini-ital" class="mini" viewBox="0 0 200 16" role="img" aria-label="Where the moment falls between two sunsets"></svg>
+      <p class="clk-sub">The Ottoman <i>alla turca</i> clock, set to twelve at sunset: <span id="turca-read" class="mono">8:55</span></p>
+      <p class="clk-note">Twenty-four equal hours from sunset (or the end of dusk, by local custom), so everyone knew how much daylight was left for work. Officially abolished in 1755; the Ottoman sunset clock lasted until 1926.</p>
+    </article>
+
+    <article class="clk clk-bab" aria-labelledby="h-bab">
+      <h3 id="h-bab">“Babylonian” hours</h3>
+      <p class="clk-read" id="bab-read">5:16</p>
+      <p class="clk-sub" id="bab-sub">hours and minutes since sunrise: the 6th hour</p>
+      <div class="lab-control">
+        <label for="bab-slider">Hours since sunrise</label>
+        <input id="bab-slider" type="range" min="0" max="24" step="0.01" value="5.27">
+      </div>
+      <svg id="mini-bab" class="mini" viewBox="0 0 200 16" role="img" aria-label="Where the moment falls between two sunrises"></svg>
+      <p class="clk-note">Twenty-four equal hours from sunrise. The name rests on a mistake of ancient authors: the Babylonians in fact divided the day into twelve “double hours”, and their calendar day began at sunset.</p>
+    </article>
+
+    <article class="clk clk-shi" aria-labelledby="h-shi">
+      <h3 id="h-shi">Chinese double-hours and the <i>ke</i></h3>
+      <p class="clk-read" id="shi-read"><span lang="zh">午</span> wǔ</p>
+      <p class="clk-sub" id="shi-sub">the 7th double-hour, 118 of its 120 minutes gone</p>
+      <div id="shi-buttons" class="clk-shi-buttons" role="group" aria-label="Jump to a double-hour"></div>
+      <label class="lab-check"><input id="song" type="checkbox"> Song dynasty reckoning: the first double-hour starts at midnight, not 23:00</label>
+      <svg id="mini-shi" class="mini" viewBox="0 0 200 16" role="img" aria-label="Twelve double-hours"></svg>
+      <dl class="lab-readout clk-ke">
+        <div><dt>Ke, 100 a day (to AD 1628)</dt><dd id="ke100">54.05 of 100</dd></div>
+        <div><dt>Ke, 96 a day (after 1628)</dt><dd id="ke96">51.89 of 96</dd></div>
+        <div><dt>Hundred-ke into this double-hour</dt><dd id="ke-in-shi">8.22 of 8⅓</dd></div>
+      </dl>
+      <div class="field"><label for="ke-in">Go to ke (of 100)</label><input id="ke-in" type="number" min="0" max="99" step="1" value="54" aria-describedby="ke-err"><p id="ke-err" class="hint error" aria-live="polite"></p></div>
+      <svg id="mini-ke" class="mini" viewBox="0 0 200 16" role="img" aria-label="A hundred ke"></svg>
+      <p class="clk-note">Twelve double-hours named by the earthly branches, and beside them for two thousand years a hundred <i>ke</i> a day — a centiday, 14.4 minutes, 8⅓ to each double-hour. In 1628 the ke was redefined to 96 a day so it would fit. Reckoned here in local mean solar time.</p>
+    </article>
+
+    <article class="clk clk-jd" aria-labelledby="h-jd">
+      <h3 id="h-jd">Julian Date, MJD and Unix time</h3>
+      <div class="field"><label for="jd-in">Julian Date (days since noon, 1 January 4713 BC)</label><input id="jd-in" type="text" inputmode="decimal" value="2461385.03400" aria-describedby="jd-err"></div>
+      <div class="field"><label for="mjd-in">Modified Julian Date (from midnight, 17 November 1858)</label><input id="mjd-in" type="text" inputmode="decimal" value="61384.53400" aria-describedby="jd-err"></div>
+      <div class="field"><label for="unix-in">Unix time (seconds since 1970, leap seconds ignored)</label><input id="unix-in" type="text" inputmode="numeric" value="1796906937" aria-describedby="jd-err"></div>
+      <p id="jd-err" class="hint error" aria-live="polite"></p>
+      <p class="clk-sub">EMT’s one-number form: <code id="mjd-emt">mjd61384.53400</code></p>
+      <svg id="mini-jd" class="mini" viewBox="0 0 200 16" role="img" aria-label="How far through the Julian day, which begins at noon"></svg>
+      <p class="clk-note">Astronomers’ day counts. Julian Day numbers still begin at noon, the astronomers’ day of old; the Smithsonian made the Modified Julian Date in 1957 to get a midnight start back. Unix time counts seconds for computers.</p>
+    </article>
+  </div>
+
+  <aside class="lab-try" aria-labelledby="try-h">
+    <h2 id="try-h">Try this</h2>
+    <ul>
+      <li>Choose <b>Venice</b> and slide the Italian hours to just before 24. The next step is sunset: the count goes back to nought and the day begins again — in the evening.</li>
+      <li>Choose <b>Kyoto</b> and set the date to 21 June, then to 21 December. Watch how long a seasonal day hour is in each.</li>
+      <li>Type <code>500emt</code> into the Earth Metric Time box: noon in Greenwich, 13:00 in Biel, and Swatch beat 541.</li>
+      <li>Choose <b>Tromsø</b> in December. Seasonal, Italian and Babylonian hours all fail: there is no sunrise to count from.</li>
+      <li>Press a double-hour button with and without the Song dynasty box: the same name, an hour apart.</li>
+    </ul>
+  </aside>
+</div>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap lab-explain">
+    <h2 id="how-h">How this works</h2>
+    <p>The page holds a single instant, to the millisecond, and a place. Every card computes its reading from those two and nothing else; setting a card works the arithmetic backwards to a new instant. Earth Metric Time readings come from the site’s own EMT library, which passes the project’s conformance tests. Sunrise and sunset come from the equations of NOAA’s solar calculator, using the standard altitude of −0.833° (refraction and the Sun’s radius); they agree with the US Naval Observatory to the minute.</p>
+    <h3>The arithmetic, clock by clock</h3>
+    <ul>
+      <li><b>Modern time</b>: UTC plus the zone’s offset on that date, summer time included, from your browser’s time-zone database.</li>
+      <li><b>Earth Metric Time</b>: the fraction of the UTC day, written in thousandths (<code>534emt</code>) or as a stamp of week-year, day and fraction (<code>2026@346.534</code>).</li>
+      <li><b>French decimal time</b>: local mean time (UTC plus four minutes per degree of longitude east) as a fraction of the day, times ten for hours, the next two digits minutes, the next two seconds. A decimal second is 0.864 s.</li>
+      <li><b>Swatch beats</b>: the UTC day shifted by one hour, in thousandths.</li>
+      <li><b>Seasonal hours</b>: sunrise to sunset cut in twelve; sunset to the next sunrise cut in twelve.</li>
+      <li><b>Italian and Babylonian hours</b>: ordinary 60-minute hours counted from the last sunset (optionally half an hour after it) or the last sunrise. The <i>alla turca</i> reading is the Italian count on a twelve-hour dial with twelve at sunset.</li>
+      <li><b>Double-hours and ke</b>: local mean time cut in twelve (starting at 23:00, or at midnight in the Song reckoning) and in a hundred, or ninety-six, from midnight.</li>
+      <li><b>Julian Date</b>: Unix days plus 2 440 587.5. <b>MJD</b> is Julian Date minus 2 400 000.5. <b>Unix time</b> is milliseconds since 1970 divided by a thousand, ignoring leap seconds as Unix does.</li>
+    </ul>
+    <p>Two simplifications, stated plainly. Historic sundial-based hours were read from the apparent Sun, and local practice varied; this page uses the computed sunrise and sunset for a flat horizon. And the past used the local mean time of each town, not zones; the place’s longitude stands in for that.</p>
+    <h3>Sources</h3>
+    <ol class="lab-sources">
+      <li>Twenty-four hours, seasonal hours, the twelve-hour dial, Italian hours, “Babylonian” hours and the kaspu: Wikipedia, “Hour”, “Unequal hours” and “12-hour clock”, as summarised in the project’s <i>research/history.md</i> §1 and §3 and <i>research/day-start-history.md</i> §2–3.</li>
+      <li>French decimal time: the decree of 4 frimaire an II, and the law of 18 germinal an III suspending it; M. Shaw, <i>Time and the French Revolution</i> (thesis, York, 2000); H. Vera, “Decimal Time: Misadventures of a Revolutionary Idea”, <i>KronoScope</i> 9 (2009) — <i>research/history.md</i> §10.</li>
+      <li>Swatch Internet Time: swatch.com, “What is this new Universal Time?” (1999, via the Wayback Machine); CNN, 26 February 1999 — <i>research/history.md</i> §13.</li>
+      <li>The ke and the double-hours: M. Sôma, K. Kawabata and K. Tanikawa, “Units of Time in Ancient China and Japan”, <i>PASJ</i> 56 (2004) 887; Wikipedia, “Traditional Chinese timekeeping” — <i>research/history.md</i> §9.</li>
+      <li>Japan’s seasonal hours ending in 1873, the Ottoman sunset clock ending in 1926, and Italian hours: Wikipedia, “Japanese clock”, “Time in Turkey”, “Hour” — <i>research/history.md</i>, “Clock conventions that were successfully replaced”, and <i>research/day-start-history.md</i> §2.</li>
+      <li>Julian Day and Modified Julian Date: Wikipedia, “Julian day”; IAU 1997 Resolution B1 — <i>research/history.md</i> §12 and <i>research/notes/clock-notes.md</i>.</li>
+      <li>Sunrise and sunset: NOAA Global Monitoring Laboratory, solar calculator equations, after J. Meeus, <i>Astronomical Algorithms</i> (1991).</li>
+    </ol>
+    <nav class="lab-pager" aria-label="More experiments">
+      <a class="prev" href="/lab/sundial/"><small>Before</small>The sundial</a>
+      <a class="next" href="/lab/bases/"><small>Next</small>The day in other bases</a>
+    </nav>
+  </div>
+</section>
 
 </main>
 <footer class="site-foot">

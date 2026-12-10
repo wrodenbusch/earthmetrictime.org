@@ -27,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/lab/lab.css">
+<link rel="stylesheet" href="/assets/lab/calendar.css">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="modulepreload" href="/assets/emt.js">
 <link rel="modulepreload" href="/assets/common.js">
@@ -39,7 +40,160 @@
   <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/lab/" aria-current="page">Lab</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
 </header>
 <main id="main">
-<div class="wrap"><header class="lab-head"><p class="lab-crumb"><a href="/lab/">Time lab</a></p><h1>calendar</h1><p class="lede">Being built.</p></header></div>
+<div class="wrap">
+  <header class="lab-head">
+    <p class="lab-crumb"><a href="/lab/">Time lab</a> · Experiment 4</p>
+    <h1>Build a calendar, and watch it drift</h1>
+    <p class="lede">A year of seasons is about 365.2422 days. A calendar can only count whole days. Choose when to add a leap day or a leap week, then watch your calendar slide against the Sun over centuries and millennia.</p>
+  </header>
+  <img class="lab-banner" src="/assets/lab/lab-calendar.webp" alt="Cut-paper calendar leaves circling a paper sun on an elliptical gold thread, watched by a seated silhouette, with an armillary sphere and a telescope in the corners." width="1600" height="900">
+
+  <div class="lab-stage cal-stage">
+    <div class="lab-panel">
+      <h2 class="cal-h">1. Choose a rule</h2>
+      <div class="lab-row" id="presets" role="group" aria-label="Calendars to start from">
+        <span class="muted">With JavaScript, buttons for the Julian, Gregorian, Revised Julian, ISO week-year, Pax and Symmetry454 calendars appear here.</span>
+      </div>
+      <fieldset class="cal-rule" id="rule-box">
+        <legend>Or write your own</legend>
+        <div class="cal-sentence">
+          <span>Add a</span>
+          <label for="mode" class="vh">Leap day or leap week</label>
+          <select id="mode"><option value="day">leap day (365 or 366 days)</option><option value="week">leap week (364 or 371 days)</option></select>
+          <span>in every year divisible by</span>
+          <label for="n" class="vh">Leap every N years, 0 for never</label>
+          <input id="n" type="number" inputmode="numeric" min="0" max="4000" value="4">
+          <span>except years divisible by</span>
+          <label for="m" class="vh">Except every M years, 0 for no exception</label>
+          <input id="m" type="number" inputmode="numeric" min="0" max="4000" value="100">
+          <span>unless also divisible by</span>
+          <label for="k" class="vh">Unless every K years, 0 for no exception to the exception</label>
+          <input id="k" type="number" inputmode="numeric" min="0" max="4000" value="400">
+        </div>
+        <p class="hint" id="rule-fit">Use 0 to leave a clause out.</p>
+        <p class="hint error" id="rule-error" aria-live="polite"></p>
+      </fieldset>
+
+      <h2 class="cal-h">2. What it does</h2>
+      <p class="cal-rule-name" id="rule-name">Gregorian</p>
+      <p class="hint" id="rule-note">Pope Gregory XIII’s bull of 24 February 1582 dropped ten days, and three leap days in every four centuries.</p>
+      <dl class="lab-readout">
+        <div><dt>Average calendar year</dt><dd><span id="mean">365.2425</span> days</dd></div>
+        <div><dt>Against today’s solar year of 365.24219 days</dt><dd id="gap">+27 s a year</dd></div>
+        <div><dt>Off by a whole day</dt><dd id="every">one day every 3,206 years</dd></div>
+      </dl>
+    </div>
+
+    <div class="lab-panel">
+      <h2 class="cal-h">3. Watch the seasons slide</h2>
+      <div class="lab-fields">
+        <div class="lab-control">
+          <label for="start">Start in year <span class="val" id="start-label">AD 1582</span></label>
+          <input id="start" type="number" inputmode="numeric" min="-4000" max="4000" value="1582" aria-describedby="start-hint">
+          <p class="hint" id="start-hint">Astronomers’ numbering: 0 is 1 BC, −44 is 45 BC.</p>
+        </div>
+        <div class="lab-control">
+          <label for="span">Watch for <output id="span-out" for="span">4,000 years</output></label>
+          <input id="span" type="range" min="0" max="12" step="1" value="9">
+        </div>
+      </div>
+      <figure class="lab-figure cal-figure">
+        <svg id="chart" viewBox="0 0 640 360" role="img" aria-label="Chart of the March equinox drifting against the calendar. It is drawn when JavaScript runs; the table below gives the numbers."></svg>
+        <figcaption class="cal-caption"><span class="key-line main" aria-hidden="true"></span> your choice <span class="key-line cmp" aria-hidden="true"></span> the other leap-day calendars (or, for a leap-week rule, the other leap-week calendars and the Gregorian), for comparison. Up: the equinox comes later by the calendar; down, earlier.</figcaption>
+      </figure>
+      <p class="lab-verdict" id="verdict" aria-live="polite">From AD 1582 to AD 5582, under the Gregorian calendar, <strong>the March equinox comes 1.6 days earlier by the calendar</strong>: the calendar runs ahead of the Sun.</p>
+      <dl class="lab-readout"><div><dt>At the end</dt><dd id="drift-end">1.6 days earlier</dd></div></dl>
+      <table class="cal-table">
+        <caption>The equinox against the calendar, at six points</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Equinox</th></tr></thead>
+        <tbody id="drift-table">
+          <tr><th scope="row">AD 1582</th><td>on its date</td></tr>
+          <tr><th scope="row">AD 2382</th><td>0.3 days earlier</td></tr>
+          <tr><th scope="row">AD 3182</th><td>0.5 days earlier</td></tr>
+          <tr><th scope="row">AD 3982</th><td>0.9 days earlier</td></tr>
+          <tr><th scope="row">AD 4782</th><td>1.2 days earlier</td></tr>
+          <tr><th scope="row">AD 5582</th><td>1.6 days earlier</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <noscript><p class="lab-noscript">The calendar builder needs JavaScript. The worked example above is the Gregorian calendar from 1582 over four thousand years; the explanation below gives the numbers for the other calendars.</p></noscript>
+
+  <div class="lab-try">
+    <h2>Try this</h2>
+    <ul>
+      <li>The Julian calendar from AD 325 to 1582. The bull of 1582 says the equinox had “deviated approximately ten days since the Nicene Council”. Does the model agree? <button class="btn small" type="button" hidden data-try='{"preset":"julian","start":325,"span":1257}'>Show me</button></li>
+      <li>No leap years at all, from 45 BC, for 1,500 years: the Egyptian wandering year. <button class="btn small" type="button" hidden data-try='{"preset":"egyptian","start":-44,"span":1500}'>Show me</button></li>
+      <li>Beat the Gregorian: a leap day every 4th year, except every 128th. <button class="btn small" type="button" hidden data-try='{"preset":"custom","n":4,"mm":128,"k":0,"week":false,"start":2000,"span":10000}'>Show me</button> Then see it drift anyway over 10,000 years, as the solar year keeps shortening.</li>
+      <li>Pick the three leap-week calendars, ISO, Pax and Symmetry454, one after another, and compare where the equinox falls in the chart below.</li>
+    </ul>
+  </div>
+</div>
+
+<section aria-labelledby="wobble-h">
+  <div class="wrap">
+    <h2 id="wobble-h">The price of whole weeks</h2>
+    <p class="lede">A leap day keeps the seasons within about a day of their dates. A leap week can only correct seven days at a time, so the seasons swing back and forth inside the year by about a week — but over the centuries they do not drift. That swing is the honest cost of the calendar Earth Metric Time uses.</p>
+    <div class="lab-stage even">
+      <figure class="lab-figure">
+        <svg id="wobble-chart" viewBox="0 0 640 150" role="img" aria-label="Day number of the March equinox in each year from 2000 to 2400. Drawn when JavaScript runs."></svg>
+        <figcaption class="cal-caption">Day number of the March equinox in each year from 2000 to 2400 under <span id="wobble-rule">the Gregorian</span>, counting the first day of the year as day 0.</figcaption>
+      </figure>
+      <div class="lab-panel">
+        <dl class="lab-readout">
+          <div><dt>The equinox falls on</dt><dd id="wobble">day 077 to 079: 3 different days</dd></div>
+          <div><dt>The ISO week-year’s first day strays from 1 January by</dt><dd id="iso-swing" data-spread="6">6 days</dd><p class="note" id="iso-swing-range">from 3 days before to 3 days after 1 January, over 2000–2400</p></div>
+        </dl>
+        <p>Over 2000–2400 the Gregorian calendar keeps the March equinox on three day numbers; the ISO week-year spreads it over nine, because its year can begin anywhere from three days before to three days after 1 January. Pax, which bunches its leap weeks, spreads it wider still. The ISO year starts come from the same code that runs the site’s clock.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="years-h">
+  <div class="wrap">
+    <h2 id="years-h">Which years are leap?</h2>
+    <div class="lab-control cal-year-control">
+      <label for="year">Twenty-five years around <output id="year-out" for="year">AD 2026</output></label>
+      <input id="year" type="range" min="-500" max="4000" step="1" value="2026">
+    </div>
+    <ol class="cal-years" id="years" aria-label="Days in each year in your calendar"></ol>
+    <p class="hint" id="years-diff">Filled years are leap years in your calendar; outlined ones are where it disagrees with the Gregorian.</p>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap lab-explain">
+    <h2 id="how-h">How this works</h2>
+    <p>Each year of your calendar has a whole number of days: 365 or 366 for a leap-day rule, 364 or 371 for a leap-week rule. The seasons return every mean tropical year, about 365.24219 days today. The model adds up, year by year, the calendar’s length minus the tropical year. When the total is positive the calendar has run ahead of the Sun and the equinox arrives earlier by date; when negative, later.</p>
+    <p>The tropical year is not constant: it is shortening by about half a second a century. The model uses Laskar’s polynomial for it, which is why even a rule that is perfect today drifts over ten thousand years. The year from one March equinox to the next differs a little from the mean tropical year, and real equinoxes wander by minutes from year to year; for drifts measured in days over centuries neither matters. The chart of where the equinox falls starts from the March equinox of 2000 (20 March, about 07:35 UTC) and steps forward by mean tropical years.</p>
+    <h3>The calendars</h3>
+    <ul>
+      <li><strong>Julian</strong>: a leap day every fourth year; in force from 1 January 45 BC and in use for more than 1,600 years. Average 365.25 days: a day too long every 128 years.</li>
+      <li><strong>Gregorian</strong>: the bull <em>Inter gravissimas</em> of 24 February 1582 removed ten days from October 1582 so that “the vernal equinox returns on its former date, of which it has already deviated approximately ten days since the Nicene Council”, and dropped three leap days every 400 years. Prussia followed in 1612, Britain in 1752, Japan in 1873; in Russia, Wednesday 31 January 1918 was followed by Thursday 14 February; Greece changed in 1923. Average 365.2425 days.</li>
+      <li><strong>Revised Julian</strong> (Milutin Milanković, 1923): century years are leap only when they leave 200 or 600 on division by 900. Average 365.242222 days; it agrees with the Gregorian until 2800.</li>
+      <li><strong>ISO week-year</strong>, the calendar of Earth Metric Time: 52 weeks, with a 53rd in 71 years of every 400, at gaps of five, six and once seven years. Same average as the Gregorian. Its long years come from the site’s EMT code, never recomputed here.</li>
+      <li><strong>Pax</strong> (James Colligan, 1930): a leap week in years whose last two digits are a multiple of six, or 99, except years divisible by 400. Also 71 in 400 years, but bunched.</li>
+      <li><strong>Symmetry454</strong> (Irv Bromberg, 2004): 52 leap weeks in 293 years, spread as smoothly as possible. Which years get them here is our choice of phase; the average, 365.242321 days, is the rule’s.</li>
+      <li><strong>No leap years</strong>: the Egyptian civil year of exactly 365 days, which lost about a day every four years against the Julian.</li>
+    </ul>
+    <h3>Sources</h3>
+    <ol class="lab-sources">
+      <li>Julian calendar, its start in 45 BC and its 1,600 years: Wikipedia, “Julian calendar”, via the project’s research (<code>research/history.md</code> §5, <code>research/notes/cal-notes.md</code>).</li>
+      <li>Gregory XIII, <em>Inter gravissimas</em>, 24 February 1582, English translation and Latin text, as quoted in <code>research/notes/cal-notes.md</code>.</li>
+      <li>Dates of adoption, including Russia 1918 and Greece 1923: Wikipedia, “Adoption of the Gregorian calendar”, via <code>research/history.md</code> §5 and <code>research/oddities.md</code> 3.8.</li>
+      <li>Revised Julian rule: Wikipedia, “Revised Julian calendar” (saved copy in the project’s research sources).</li>
+      <li>ISO week-year: 71 long years in 400, their gaps and the season windows: the project’s own computation, <code>research/history.md</code> §18; year lengths here from <code>assets/emt.js</code>.</li>
+      <li>Pax calendar rule: Wikipedia, “Pax calendar”; Symmetry454 and its 52/293 rule: Irv Bromberg’s Kalendis pages (archived copies); both via <code>research/notes/cal-notes.md</code> §6.</li>
+      <li>Egyptian civil year of 365 days: Wikipedia, “Egyptian calendar” (saved copy in the research sources).</li>
+      <li>Mean tropical year: J. Laskar, “Secular terms of classical planetary theories using the results of general relativity”, <em>Astronomy and Astrophysics</em> 157 (1986).</li>
+    </ol>
+  </div>
+  <div class="wrap">
+    <nav class="lab-pager" aria-label="More experiments"><a class="prev" href="/lab/bases/"><small>Before</small>The day in other bases</a><a class="next" href="/lab/dateline/"><small>Next</small>Chase the date</a></nav>
+  </div>
+</section>
 
 </main>
 <footer class="site-foot">

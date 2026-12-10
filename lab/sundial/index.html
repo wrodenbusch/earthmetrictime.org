@@ -27,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/lab/lab.css">
+<link rel="stylesheet" href="/assets/lab/sundial.css">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="modulepreload" href="/assets/emt.js">
 <link rel="modulepreload" href="/assets/common.js">
@@ -39,7 +40,140 @@
   <nav class="site-nav" aria-label="Site"><a href="/">Clock</a><a href="/convert/">Convert</a><a href="/your-day/">Your day</a><a href="/calendar/">Calendar</a><a href="/read/">Read</a><a href="/lab/" aria-current="page">Lab</a><a href="/get/">Get it</a><button class="theme-toggle" type="button" hidden>Night</button></nav>
 </header>
 <main id="main">
-<div class="wrap"><header class="lab-head"><p class="lab-crumb"><a href="/lab/">Time lab</a></p><h1>sundial</h1><p class="lede">Being built.</p></header></div>
+<div class="wrap">
+  <header class="lab-head">
+    <p class="lab-crumb"><a href="/lab/">Time lab</a> · Experiment 1</p>
+    <h1>Move the Sun, read the shadow</h1>
+    <p class="lede">Drag the Sun across the sky and watch a garden sundial’s shadow swing round. Then compare what the sundial says with your clock and with Earth Metric Time. They almost never agree, and the reasons are three separate stories.</p>
+  </header>
+  <img class="lab-banner" src="/assets/lab/lab-sundial.webp" alt="A cut-paper garden sundial at dawn, the low amber Sun throwing one long shadow across the dial plate." width="1600" height="900">
+
+  <div class="lab-stage" id="stage">
+    <div class="sticky">
+      <figure class="lab-figure sd-sky-fig">
+        <svg id="sky" class="sd-sky" viewBox="0 0 720 300" preserveAspectRatio="xMidYMid slice" role="group" aria-labelledby="sky-cap">
+          <title>The sky, looking towards the equator</title>
+        </svg>
+        <figcaption id="sky-cap" class="hint">The sky as you face the equator. The curve is the Sun’s path today; drag the Sun along it, or focus it and use the arrow keys.</figcaption>
+      </figure>
+      <figure class="lab-figure sd-dial-fig">
+        <svg id="dial" class="sd-dial" viewBox="-172 -184 344 356" role="img" aria-labelledby="dial-cap">
+          <title>The sundial seen from above</title>
+        </svg>
+        <figcaption id="dial-cap" class="hint">The dial plate from above, pole side up. Hour lines are ruled for the latitude chosen; the shadow falls where today’s Sun puts it.</figcaption>
+      </figure>
+    </div>
+
+    <div class="lab-panel">
+      <div class="lab-control">
+        <span class="label" id="place-label">Place</span>
+        <div class="lab-row sd-places" role="group" aria-labelledby="place-label" id="places">
+          <button class="btn small" type="button" data-place="chicago" aria-pressed="true">Chicago</button>
+          <button class="btn small" type="button" data-place="greenwich" aria-pressed="false">Greenwich</button>
+          <button class="btn small" type="button" data-place="bristol" aria-pressed="false">Bristol</button>
+          <button class="btn small" type="button" data-place="madrid" aria-pressed="false">Madrid</button>
+          <button class="btn small" type="button" data-place="kashgar" aria-pressed="false">Kashgar</button>
+          <button class="btn small" type="button" data-place="reykjavik" aria-pressed="false">Reykjavík</button>
+          <button class="btn small" type="button" data-place="quito" aria-pressed="false">Quito</button>
+          <button class="btn small" type="button" data-place="sydney" aria-pressed="false">Sydney</button>
+          <button class="btn small" type="button" data-place="tromso" aria-pressed="false">Tromsø</button>
+        </div>
+        <p class="hint" id="place-note">Chicago keeps Central time, the clock of the meridian 90° west, though the city stands at 87.6° west.</p>
+      </div>
+
+      <div class="lab-control">
+        <label for="time">Clock time <output id="time-out" for="time">11:43</output></label>
+        <input type="range" id="time" min="0" max="1439" step="1" value="703">
+      </div>
+      <div class="lab-control">
+        <label for="day">Day of the year <output id="day-out" for="day">10 December</output></label>
+        <input type="range" id="day" min="1" max="365" step="1" value="344">
+      </div>
+      <div class="lab-control">
+        <label for="lat">Latitude <output id="lat-out" for="lat">41.9° N</output></label>
+        <input type="range" id="lat" min="-75" max="75" step="0.1" value="41.9">
+      </div>
+      <div class="lab-row">
+        <button class="btn small" type="button" id="go-noon">Jump to solar noon</button>
+        <button class="btn small" type="button" id="go-rise">Sunrise</button>
+        <button class="btn small" type="button" id="go-set">Sunset</button>
+        <button class="btn small" type="button" id="go-now">Now</button>
+      </div>
+      <label class="lab-check"><input type="checkbox" id="analemma"> Show where the Sun stands at this clock time all year</label>
+
+      <p class="lab-verdict" id="verdict">At solar noon in Chicago on 10 December the sundial reads <strong>12:00</strong> while clocks read <strong>11:43</strong>.</p>
+
+      <dl class="lab-readout" id="readout">
+        <div><dt>The sundial reads</dt><dd id="r-sundial">12:00</dd><span class="note">Apparent solar time: where the real Sun is.</span></div>
+        <div><dt>Local mean time</dt><dd id="r-mean">11:52</dd><span class="note">What a perfectly steady Sun would give at this longitude.</span></div>
+        <div><dt>The clock on the wall</dt><dd id="r-clock">11:43 CST</dd></div>
+        <div><dt>UTC</dt><dd id="r-utc">17:43</dd></div>
+        <div><dt>Earth Metric Time</dt><dd><span id="r-emt"><code>738emt</code></span> · <time id="r-stamp"><code>2026@346.738</code></time></dd><span class="note">The same everywhere on Earth at this instant.</span></div>
+        <div><dt>Sunrise and sunset</dt><dd id="r-rise">07:07 – 16:19</dd><span class="note" id="r-daylen">9 h 12 min of daylight.</span></div>
+        <div><dt>Sun’s height and bearing</dt><dd id="r-alt">25.2° · due south</dd></div>
+      </dl>
+
+      <h2 class="sd-h">Why the sundial and the clock disagree</h2>
+      <p class="hint">The clock minus the sundial, split into its three causes. The three always add up to the total.</p>
+      <div class="sd-why" id="why">
+        <div class="sd-why-row"><span class="sd-why-name">Where you stand in your time zone</span><span class="sd-why-bar" aria-hidden="true"><span class="bar" id="b-lon"></span></span><span class="sd-why-val" id="v-lon">−9 min 29 s</span></div>
+        <div class="sd-why-row"><span class="sd-why-name">Daylight saving time</span><span class="sd-why-bar" aria-hidden="true"><span class="bar" id="b-dst"></span></span><span class="sd-why-val" id="v-dst">+0 min</span></div>
+        <div class="sd-why-row"><span class="sd-why-name">The equation of time</span><span class="sd-why-bar" aria-hidden="true"><span class="bar" id="b-eot"></span></span><span class="sd-why-val" id="v-eot">−7 min 06 s</span></div>
+        <div class="sd-why-row total"><span class="sd-why-name">Clock minus sundial</span><span class="sd-why-bar" aria-hidden="true"><span class="bar" id="b-tot"></span></span><span class="sd-why-val" id="v-tot">−16 min 35 s</span></div>
+      </div>
+      <p class="hint" id="emt-line">Earth Metric Time ignores all three: it counts the day at Greenwich, so <code>.500</code> is 12:00 UTC, the moment the average Sun crosses longitude 0. Here, today’s solar noon comes at <code>738emt</code>.</p>
+
+      <figure class="lab-figure sd-eot-fig">
+        <svg id="eot" class="sd-eot" viewBox="0 0 360 160" role="img" aria-labelledby="eot-cap">
+          <title>The equation of time through the year</title>
+        </svg>
+        <figcaption id="eot-cap" class="hint">The equation of time: how far the real Sun runs ahead of the average Sun (above the line) or behind it (below), day by day through the year. Click the curve to pick a day.</figcaption>
+      </figure>
+
+      <div class="lab-try">
+        <h3>Try this</h3>
+        <ul>
+          <li>Choose <b>Madrid</b>, drag the day to July, and press <i>Jump to solar noon</i>. The clocks read past two in the afternoon.</li>
+          <li>Keep one clock time and compare <b>3 November</b> with <b>11 February</b>. The two shadows are about half an hour apart: the equation of time at its two extremes.</li>
+          <li>Go to <b>Tromsø</b> in December, then in June. One day has no sunrise; the other has no sunset, and the shadow goes all the way round.</li>
+          <li>Pick <b>Quito</b> and watch the hour lines crowd together: a flat dial almost stops working on the equator.</li>
+          <li>Pick <b>Sydney</b>: the gnomon points south, and the shadow turns the other way.</li>
+          <li>Tick <i>Show where the Sun stands at this clock time all year</i>: the figure of eight is the equation of time drawn in the sky.</li>
+        </ul>
+      </div>
+      <noscript><p class="lab-noscript">The drawings and controls need JavaScript. The readings above are a worked example: Chicago, 10 December 2026, at the moment of solar noon.</p></noscript>
+    </div>
+  </div>
+</div>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap lab-explain">
+    <h2 id="how-h">How this works</h2>
+    <p>A sundial’s gnomon is a triangle whose sloping edge, the <i>style</i>, points at the celestial pole: it rises from the plate at an angle equal to the latitude, towards true north in the northern hemisphere and true south in the southern. Because the style is parallel to the Earth’s axis, the direction of its shadow depends only on the Sun’s hour angle, not on the season. On a flat (horizontal) dial the hour line for <i>h</i> hours from noon makes an angle θ with the noon line, where tan θ = sin(latitude) × tan(15° × <i>h</i>). That formula rules the plate here. The shadow is computed separately, by projecting the gnomon along the actual direction of the Sun, and it lands on the hour lines by geometry rather than by design.</p>
+    <p>A sundial shows <b>apparent solar time</b>. Your clock differs from it for three reasons, each shown as a bar above:</p>
+    <ul>
+      <li><b>Longitude within the zone.</b> A zone keeps the time of one meridian. Every degree you stand east or west of it moves the Sun by four minutes. Before railways every town kept its own local mean time; Bristol’s Corn Exchange clock still has two minute hands, eleven minutes apart, one for Bristol and one for London.</li>
+      <li><b>Daylight saving.</b> An hour added to the clock for the summer, with no change in the sky.</li>
+      <li><b>The equation of time.</b> The Earth’s tilted axis and its elliptical orbit make the real Sun run up to about sixteen minutes ahead of the average Sun in early November and about fourteen minutes behind it in mid-February.</li>
+    </ul>
+    <p>The total is exact: clock − sundial = 4 min × (zone meridian − longitude) + daylight saving − equation of time. Earth Metric Time takes none of these into account. It is a decimal fraction of the UTC day, the same number everywhere, so <code>.500</code> is always 12:00 UTC, mean noon at Greenwich. The page computes it with the site’s Earth Metric Time code, the same code that passes the project’s conformance vectors.</p>
+    <p>The Sun’s position, the equation of time, sunrise and sunset come from the equations of the US National Oceanic and Atmospheric Administration’s solar calculator, which follow Jean Meeus. Sunrise and sunset are taken at the standard altitude of −0.833°, allowing for refraction and the Sun’s radius; the Sun’s height shown is geometric, without refraction. Daylight saving and zone offsets come from your browser’s time-zone database. <b>Almanac check:</b> for Chicago on 10 December 2026 these equations give sunrise 07:07, solar noon 11:43 and sunset 16:19 CST, and for New York on 21 June 2026 05:25, 12:58 and 20:31 EDT. The US Naval Observatory’s almanac gives the same times to the minute.</p>
+    <h3>About the places</h3>
+    <p>Madrid sits west of Greenwich but keeps Central European time: Spain moved to Berlin’s time in 1940 as a temporary wartime measure and never moved back. In Kashgar, in western China, the official time is Beijing’s, and many residents keep an unofficial local clock two hours behind. Tromsø lies inside the Arctic Circle, where the Sun does not rise in midwinter or set in midsummer. On the equator, at Quito, a flat dial’s hour lines all but collapse onto one another, which is why sundials near the equator are built with a tilted plate.</p>
+    <h3>Sources</h3>
+    <ol class="lab-sources">
+      <li>NOAA Global Monitoring Laboratory, solar calculator and its spreadsheet equations (after Jean Meeus, <i>Astronomical Algorithms</i>, 1991).</li>
+      <li>US Naval Observatory, Astronomical Applications Department, “Sun and Moon data for one day”, consulted for the almanac check above.</li>
+      <li>Earth Metric Time research, <i>history.md</i> §6 “Time zones”: local mean time before the railways, railway time, Allen’s zones of 1883.</li>
+      <li>Earth Metric Time research, <i>oddities.md</i> §4.2 (Bristol’s two minute hands), §5.7 (Spain on Berlin’s time since 1940) and §2.8 (Kashgar’s two clocks), each marked verified there.</li>
+      <li>Time-zone rules: the IANA time-zone database, as built into your browser.</li>
+    </ol>
+    <nav class="lab-pager" aria-label="More experiments">
+      <a class="prev" href="/lab/"><small>Back</small>The time lab</a>
+      <a class="next" href="/lab/clocks/"><small>Next</small>One moment, many clocks</a>
+    </nav>
+  </div>
+</section>
 
 </main>
 <footer class="site-foot">
