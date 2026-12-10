@@ -47,7 +47,7 @@ const TOOLS = [
   { slug: 'read', nav: 'Read', file: 'read.html',
     title: 'Read', desc: 'The case for Earth Metric Time, its history, the objections to it, and true stories about the oddities of time.' },
   { slug: 'lab', nav: 'Lab', file: '../lab/index.html', script: 'lab/index.js', css: 'lab/lab.css',
-    title: 'Time lab', desc: 'Hands-on experiments with time: move the Sun over a sundial, turn one clock and watch history’s clocks follow, count the day in other bases, build a calendar, fly across the date line.' },
+    title: 'Time lab', desc: 'Hands-on experiments with time: move the Sun over a sundial, turn one clock and watch history’s clocks follow, count the day in other bases, build a calendar, fly across the date line, find your birthday in every calendar, and more.' },
   { slug: 'get', nav: 'Get it', file: 'get.html',
     title: 'Get it', desc: 'The Earth Metric Time specification, reference implementation and test vectors, and the libraries, apps and system tools in progress.' },
 ];

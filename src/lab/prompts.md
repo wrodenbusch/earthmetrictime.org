@@ -56,3 +56,39 @@ All four images were made on 2026-12-10 with the Codex CLI image generation tool
 
 > The Earth as a layered cut-paper globe seen from directly above the North Pole, half in amber lamplight and half in indigo night, with a tiny paper aeroplane on a gold thread circling it. back-lit layered cut paper with visible paper fibre, paper theatre lit from behind by a single lamp; palette night indigo (#1B2440) dominant, lamp amber (#F2A93B), bone paper (#F3EAD7), one fine thread-gold (#D9B24C) line; instruments in fine engraved line. Absolutely no text, letters, numerals, digits or symbols anywhere in the image; dials and beads are blank. Not gothic, not sepia, no skeletal figures; any people only as featureless silhouettes.
 
+## lab-birthday.webp
+
+- Date: 2026-12-10
+- Tool: Codex CLI image generation (`codex exec --skip-git-repo-check -C /tmp/emt-imggen "<prefix> + prompt"`)
+- Size: 1600x900 WebP
+- Prompt:
+
+> A single cut-paper candle on a small cake, lit amber, surrounded by many paper calendar wheels of different sizes, some with lunar crescents and some with suns cut into them, linked on a gold thread against night indigo. back-lit layered cut paper with visible paper fibre, paper theatre lit from behind by a single lamp; palette night indigo (#1B2440) dominant, lamp amber (#F2A93B), bone paper (#F3EAD7), one fine thread-gold (#D9B24C) line; instruments in fine engraved line. Absolutely no text, letters, numerals, digits or symbols anywhere in the image; dials and calendars are blank. Not gothic, not sepia, no skeletal figures; any people only as featureless silhouettes.
+
+## lab-zones.webp
+
+- Date: 2026-12-10
+- Tool: Codex CLI image generation (`codex exec --skip-git-repo-check -C /tmp/emt-imggen "<prefix> + prompt"`)
+- Size: 1600x900 WebP
+- Prompt:
+
+> A cut-paper landscape of three towns from west to east across one panorama. The western town is still in pre-dawn indigo and the eastern one is in amber morning, with a gold thread running between their church or tower clocks; the clock faces have tick marks only. back-lit layered cut paper with visible paper fibre, paper theatre lit from behind by a single lamp; palette night indigo (#1B2440) dominant, lamp amber (#F2A93B), bone paper (#F3EAD7), one fine thread-gold (#D9B24C) line; instruments in fine engraved line. Absolutely no text, letters, numerals, digits or symbols anywhere in the image; dials and calendars are blank. Not gothic, not sepia, no skeletal figures; any people only as featureless silhouettes.
+
+## lab-scale.webp
+
+- Date: 2026-12-10
+- Tool: Codex CLI image generation (`codex exec --skip-git-repo-check -C /tmp/emt-imggen "<prefix> + prompt"`)
+- Size: 1600x900 WebP
+- Prompt:
+
+> A long cut-paper spiral ribbon receding into deep indigo space. Near the viewer it holds a tiny glowing atom-like spark, then an hourglass, a sun, a moon, the Earth, and far away a faint spiral galaxy, all strung on one gold thread. back-lit layered cut paper with visible paper fibre, paper theatre lit from behind by a single lamp; palette night indigo (#1B2440) dominant, lamp amber (#F2A93B), bone paper (#F3EAD7), one fine thread-gold (#D9B24C) line; instruments in fine engraved line. Absolutely no text, letters, numerals, digits or symbols anywhere in the image; dials and calendars are blank. Not gothic, not sepia, no skeletal figures; any people only as featureless silhouettes.
+
+## lab-routine.webp
+
+- Date: 2026-12-10
+- Tool: Codex CLI image generation (`codex exec --skip-git-repo-check -C /tmp/emt-imggen "<prefix> + prompt"`)
+- Size: 1600x900 WebP
+- Prompt:
+
+> Three featureless silhouetted figures in three windows of different houses: one at a breakfast table at dawn, one at a desk in daylight, one by a lamp at night, joined by a single gold thread that loops through a ring-shaped dial above them. back-lit layered cut paper with visible paper fibre, paper theatre lit from behind by a single lamp; palette night indigo (#1B2440) dominant, lamp amber (#F2A93B), bone paper (#F3EAD7), one fine thread-gold (#D9B24C) line; instruments in fine engraved line. Absolutely no text, letters, numerals, digits or symbols anywhere in the image; dials and calendars are blank. Not gothic, not sepia, no skeletal figures; any people only as featureless silhouettes.
+
