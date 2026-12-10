@@ -135,8 +135,10 @@ for (const row of v.roundtrip || []) {
     } else failures.push(`roundtrip: vector key with no check: ${k}`);
   }
 }
+for (const c of v.duration_ok || []) eq('duration_ok', c.input, emt.parseDuration(c.input).toString(), c.ns);
+for (const x of v.duration_bad || []) throws('duration_bad', JSON.stringify(x), () => emt.parseDuration(x));
 const KNOWN = ['spec_version', 'notes', 'instants', 'parse_ok', 'parse_bad', 'parse_url_ok', 'time_ok', 'time_bad',
-  'years', 'plus_years', 'durations', 'roundtrip'];
+  'years', 'plus_years', 'durations', 'roundtrip', 'duration_ok', 'duration_bad'];
 for (const k of Object.keys(v)) if (!KNOWN.includes(k)) failures.push(`vector section with no check: ${k}`);
 
 // SPEC §4.1: nothing here may classify a stamp as an e-mail address, URL or host.
@@ -154,7 +156,7 @@ console.log(`spec_version ${v.spec_version}; sections: ` +
   Object.entries(counts).map(([k, n]) => `${k} ${n}`).join(', '));
 console.log(`rows: instants ${v.instants.length}, parse_ok ${v.parse_ok.length}, parse_bad ${v.parse_bad.length}, ` +
   `parse_url_ok ${v.parse_url_ok.length}, time_ok ${v.time_ok.length}, time_bad ${v.time_bad.length}, ` +
-  `years ${v.years.length}, plus_years ${v.plus_years.length}, durations ${v.durations.length}, roundtrip ${(v.roundtrip || []).length}`);
+  `years ${v.years.length}, plus_years ${v.plus_years.length}, durations ${v.durations.length}, roundtrip ${(v.roundtrip || []).length}, duration_ok ${(v.duration_ok || []).length}, duration_bad ${(v.duration_bad || []).length}`);
 if (failures.length) {
   console.error(`FAIL: ${failures.length} of ${checks} checks failed`);
   for (const f of failures.slice(0, 40)) console.error('  ' + f);

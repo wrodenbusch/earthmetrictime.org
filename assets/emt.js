@@ -293,6 +293,22 @@ export function formatDuration(ns, unit = 'd', precision = 3) {
     (unit === 'µd' ? 'ud' : unit);
 }
 
+const DUR = /^(-?)([0-9]+)(?:\.([0-9]{1,18}))?(d|md|ud|µd)$/;
+
+/**
+ * '0.0625d', '62.5md', '10ud', '-1.5d' -> signed nanoseconds, truncated toward zero.
+ * No whitespace; canonical integer part (no leading zeros except a single 0).
+ */
+export function parseDuration(s) {
+  const m = strict(s) ? DUR.exec(s) : null;
+  if (!m) throw new EmtError(`not an Earth Metric Time duration: ${JSON.stringify(s)}`);
+  const [, sign, n, fr, unit] = m;
+  const f = fr || '';
+  if (n.length > 1 && n[0] === '0') throw new EmtError('non-canonical duration');
+  const ns = BigInt(n + f) * NS_PER_DAY / (UNITS[unit] * 10n ** BigInt(f.length));
+  return sign ? -ns : ns;
+}
+
 // ---------- speech ----------
 
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',

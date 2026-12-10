@@ -80,6 +80,7 @@ function render(source) {
   set('o-local', local || '—');
   $('o-spoken').textContent = emt.speakTime(emt.formatClock(ns, 3).slice(1)).replace('E M T', 'E-M-T');
 
+  renderGap();
   const url = `${location.origin}/convert/?t=${emt.formatUrl(ns, 5)}`;
   $('share-url').textContent = url;
   if (!following) history.replaceState(null, '', `?t=${emt.formatUrl(ns, 5)}`);
@@ -87,6 +88,26 @@ function render(source) {
   $('now').disabled = following;
   $('following').hidden = !following;
 }
+
+// The gap between the moment shown and another stamp, as an EMT duration (truncated toward zero).
+const otherIn = $('other');
+function renderGap() {
+  const text = otherIn.value.trim();
+  let other = null;
+  if (text) { try { other = emt.parseUrl(text); } catch { other = null; } }
+  $('gap').hidden = other === null;
+  if (text && other === null) otherIn.setAttribute('aria-invalid', 'true'); else otherIn.removeAttribute('aria-invalid');
+  if (other === null) return;
+  const gap = ns - other;
+  $('o-gap-d').textContent = emt.formatDuration(gap, 'd', 5);
+  $('o-gap-md').textContent = emt.formatDuration(gap, 'md', 2);
+  let secs = (gap < 0n ? -gap : gap) / 1_000_000_000n;
+  const days = secs / 86_400n; secs %= 86_400n;
+  const parts = [[days, 'day'], [secs / 3600n, 'hour'], [(secs % 3600n) / 60n, 'minute'], [secs % 60n, 'second']]
+    .filter(([n]) => n > 0n).map(([n, u]) => `${n} ${u}${n === 1n ? '' : 's'}`);
+  $('o-gap-old').textContent = parts.length ? `${parts.join(', ')} ${gap < 0n ? 'earlier' : 'later'}` : 'the same moment, to the second';
+}
+otherIn.addEventListener('input', renderGap);
 
 localIn.addEventListener('input', () => {
   const v = fromLocalValue(localIn.value, zoneSel.value);
