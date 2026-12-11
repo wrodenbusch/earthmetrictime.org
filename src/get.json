@@ -1,12 +1,12 @@
 {
- "commit": "1bdfde9",
+ "commit": "afe0b48",
  "items": [
   {
    "group": "libs",
    "path": "libs/c",
    "name": "C",
    "status": "tested",
-   "line": "Implements specification **draft 6** (`vectors.json` `spec_version` `1.0-draft6`), including the 1-based week and quarter labels, dates in words (written and strictly read) and recurrences.",
+   "line": "Implements specification **draft 7** (`vectors.json` `spec_version` `1.0-draft7`): the 1-based week and quarter labels, dates in words (written and strictly read) and recurrences of draft 6, and from draft 7 the deciday and centiday (`dd`, `cd`), the five unit constants, durations in words (\"2 centi\", \"2 centidays\") and …",
    "qualifier": "",
    "adapts": "time_t, struct timespec, struct timeval, struct tm"
   },
@@ -69,7 +69,7 @@
    "path": "libs/go",
    "name": "Go",
    "status": "tested",
-   "line": "Last run 2026-12-10 on Linux x86-64 in the official Docker images `golang:1.25` (go1.25.14) and `golang:1.23` with `GOTOOLCHAIN=go1.22.12`, with `EMT_REQUIRE_VECTORS=1` so that a missing vectors file fails rather than skips. Earlier drafts were run on go1.23.12.",
+   "line": "Last run 2026-12-11 on Linux x86-64 in the official Docker images `golang:1.25` (go1.25.14) and `golang:1.23` with `GOTOOLCHAIN=go1.22.12`, with `EMT_REQUIRE_VECTORS=1` so that a missing vectors file fails rather than skips. Earlier drafts were run on go1.23.12.",
    "qualifier": "on Linux only",
    "adapts": "time.Time, time.Duration, encoding.TextMarshaler, encoding/json"
   },
@@ -105,7 +105,7 @@
    "path": "libs/julia",
    "name": "Julia",
    "status": "tested",
-   "line": "The Julia package passes every section of the shared test vectors (SPEC draft 6, including dates in words, strict reading of them, and quarterly and yearly recurrences) on Julia 1.9, 1.10 and 1.13 on Linux x86-64: 530 test assertions, all passing.",
+   "line": "The Julia package passes every section of the shared test vectors (SPEC draft 7, including decidays and centidays, durations in words, moons, dates in words and recurrences) on Julia 1.9, 1.10 and 1.13 on Linux x86-64: 695 test assertions, all passing.",
    "qualifier": "on Linux only",
    "adapts": "Dates.DateTime, Dates.Date, TimesDates.TimeDate"
   },
@@ -114,7 +114,7 @@
    "path": "libs/kotlin",
    "name": "Kotlin",
    "status": "tested",
-   "line": "Implements spec draft 6 and passes all of `vectors/vectors.json` (`1.0-draft6`, every section including dates in words and recurrences) on the JVM and on JavaScript: 46 tests on the JVM and 9 on Node.js, 0 failures, built in Docker (`gradle:9.9.3-jdk21`, Kotlin 2.5.0) on 2026-12-10.",
+   "line": "Implements spec draft 7 and passes all of `vectors/vectors.json` (`1.0-draft7`, every section including dates in words, recurrences, the deciday and centiday units, durations in words and moons) on the JVM and on JavaScript: 52 tests on the JVM and 13 on Node.js, 0 failures, built in Docker (`gradle:9.9.3-jdk21`, Kotlin 2.5.0) …",
    "qualifier": "",
    "adapts": "kotlin.time.Instant, kotlin.time.Duration, java.time.Instant, java.time.ZonedDateTime"
   },
@@ -159,7 +159,7 @@
    "path": "libs/r",
    "name": "R",
    "status": "tested",
-   "line": "The R package `earthmetrictime` implements SPEC draft 6 and passes all 382,301 checks from the shared test vectors (spec 1.0-draft6, including dates in words, labels and recurrences).",
+   "line": "The R package `earthmetrictime` implements SPEC draft 7 and passes all 387,071 checks from the shared test vectors (spec 1.0-draft7, including decidays and centidays, durations in words, moons, dates in words and recurrences).",
    "qualifier": "",
    "adapts": "POSIXct, Date, character"
   },
@@ -195,7 +195,7 @@
    "path": "libs/spreadsheets",
    "name": "Spreadsheets (Excel, LibreOffice, Google Sheets)",
    "status": "tested",
-   "line": "Summary: the formulas, including the draft 6 additions (1-based week, weekday and quarter labels, dates in words, and recurrences), are **tested in LibreOffice Calc 26.8.3.1** (Debian package, headless, in docker) against the shared vectors of specification 1.0 draft 6.",
+   "line": "Summary: the formulas, including 1-based week, weekday and quarter labels, moons, dates in words, recurrences, and durations in deci-, centi-, milli- and microdays with their written-out words, are **tested in LibreOffice Calc 26.8.3.1** (Debian package, headless, in docker) against the shared vectors of specification 1.0 draft …",
    "qualifier": "",
    "adapts": ""
   },
@@ -204,7 +204,7 @@
    "path": "libs/sql",
    "name": "SQL (PostgreSQL, MySQL, MariaDB, SQL Server, SQLite)",
    "status": "tested",
-   "line": "All tests run in throwaway containers from official images: each has a unique name, publishes no port and is removed afterwards. Last run 2026-12-10/11.",
+   "line": "All tests run in throwaway containers from official images: each has a unique name, publishes no port and is removed afterwards. Last run 2026-12-11.",
    "qualifier": "",
    "adapts": ""
   },
@@ -255,7 +255,7 @@
    "path": "os/cli",
    "name": "The `emt` command-line tool",
    "status": "tested",
-   "line": "Implements specification **draft 6**: on top of draft 5, the 1-based week and quarter labels (`emt cal`, `explain`, `fields`/`json`, `is`), dates in words (`--words`, `-f words-*`, read back as input) and `emt next` for \"third Monday of the quarter\".",
+   "line": "Implements specification **draft 7**: on top of draft 6 (1-based week and quarter labels, dates in words, `emt next`), `emt add` accepts `dd`/`cd` and durations in words (\"2 centi\"), `emt diff` writes `dd`/`cd` and words (`-w`, `--formal`), and moons appear in `-f words-moon`, `fields`/`json`, `emt is moon=` and `explain`.",
    "qualifier": ""
   },
   {
