@@ -19,7 +19,7 @@ import { LAB } from './src/lab/pages.mjs';
 import { SCIENCE } from './src/science/pages.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const SITE = 'https://earthmetrictime.com';
+const SITE = 'https://earthmetrictime.org';
 const REPO = 'https://github.com/wrodenbusch/metric-time';
 const CODE = join(ROOT, '..', 'metric-time'); // a checkout of the code repository, if present
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -390,11 +390,11 @@ for (const [p, html] of out) {
 const pagePaths = [...out.keys()].filter((p) => p !== '404.html').map((p) => '/' + p.replace(/index\.html$/, ''));
 
 // ---------- Go vanity import paths (left out of the sitemap and the offline cache) ----------
-// `go get earthmetrictime.com/go/emt` asks /go/emt?go-get=1 for a go-import meta tag. The fourth
+// `go get earthmetrictime.org/go/emt` asks /go/emt?go-get=1 for a go-import meta tag. The fourth
 // field, the module's subdirectory of the repository, is understood by Go 1.25 and later
 // (https://go.dev/ref/mod#vcs-find). The adapters are separate modules in subdirectories of
 // libs/go; their pages carry the same root path, which Go verifies against /go/emt.
-const GO_ROOT = 'earthmetrictime.com/go/emt';
+const GO_ROOT = 'earthmetrictime.org/go/emt';
 const GO_TREE = `${REPO}/tree/main/libs/go`;
 // Each adapter is its own module with its own release tags (libs/go/emtpgx/vX.Y.Z), so its page names
 // itself as the root with its own subdirectory; sharing the core's root makes Go 1.25 look in the wrong

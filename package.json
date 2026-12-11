@@ -2,7 +2,7 @@
   "name": "earthmetrictime-site",
   "private": true,
   "type": "module",
-  "description": "The public website for Earth Metric Time (https://earthmetrictime.com)",
+  "description": "The public website for Earth Metric Time (https://earthmetrictime.org)",
   "scripts": {
     "build": "node build.mjs",
     "test": "node test/vectors.test.mjs && node test/site.test.mjs",

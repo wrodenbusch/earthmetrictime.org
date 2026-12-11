@@ -1,4 +1,4 @@
-# earthmetrictime.com
+# earthmetrictime.org
 
 The public website for Earth Metric Time: one decimal clock and one calendar for the whole Earth.
 It is a static site served by GitHub Pages from the root of `main`. The generated HTML is committed,

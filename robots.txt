@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://earthmetrictime.com/sitemap.xml
+Sitemap: https://earthmetrictime.org/sitemap.xml

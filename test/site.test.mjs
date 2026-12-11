@@ -55,7 +55,7 @@ for (const f of walk(join(ROOT, 'assets')).filter((f) => /\.(js|css)$/.test(f)))
   check(!/(?:fetch|import)\s*\(\s*['"]https?:/.test(src) && !/url\(\s*['"]?https?:/.test(src) && !/from\s+['"]https?:/.test(src), `${f}: loads from another origin`);
   check(!/mailto:/i.test(src), `${f}: contains mailto:`);
 }
-check(readFileSync(join(ROOT, 'CNAME'), 'utf8').trim() === 'earthmetrictime.com', 'CNAME changed');
+check(readFileSync(join(ROOT, 'CNAME'), 'utf8').trim() === 'earthmetrictime.org', 'CNAME changed');
 
 if (failures.length) {
   console.error(`FAIL: ${failures.length} of ${checks} site checks failed`);
