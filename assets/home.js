@@ -1,5 +1,5 @@
 // The front page: the face, the stamp, what the day number tells you, and the dial.
-import { emt, onTick, setStamp, setTime, localZone, tzOffsetMin, fmtOffset, fmtClockMinutes } from './common.js';
+import { emt, onTick, setStamp, setTime, localZone, tzOffsetMin } from './common.js';
 import { createDial, solarDeclination } from './dial.js';
 
 const $ = (id) => document.getElementById(id);
@@ -9,8 +9,6 @@ const stamp = $('stamp');
 const zone = localZone();
 const dial = createDial($('dial'));
 
-const localTime = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' });
-const localDate = new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
 const CITIES = [
   ['Honolulu', 'Pacific/Honolulu'], ['Chicago', 'America/Chicago'], ['São Paulo', 'America/Sao_Paulo'],
   ['Lagos', 'Africa/Lagos'], ['Delhi', 'Asia/Kolkata'], ['Tokyo', 'Asia/Tokyo'], ['Auckland', 'Pacific/Auckland'],
@@ -57,17 +55,11 @@ onTick((ns) => {
     $('d-left').textContent = `${emt.yearLength(f.weekYear) - 1 - f.day}`;
   }
 
-  // The visitor's own clock, to calibrate against.
-  $('local-time').textContent = localTime.format(date);
+  // Once a minute: the visitor's offset (for the dial's "you" mark) and the city clocks.
   const minute = Math.floor(date.getTime() / 60000);
   if (minute !== lastMinute) {
     lastMinute = minute;
     const off = tzOffsetMin(zone, date);
-    $('local-date').textContent = localDate.format(date);
-    $('local-zone').textContent = `${zone.replace(/_/g, ' ')}, ${fmtOffset(off)}`;
-    $('flip-local').textContent = fmtClockMinutes(off);
-    const noon = emt.formatTime(BigInt(((720 - off) % 1440 + 1440) % 1440) * 60_000_000_000n, 3);
-    setTime($('noon-emt'), noon, noon.slice(0, 3));
     cityRows.forEach((li, i) => { if (cityFmt[i]) li.children[1].textContent = cityFmt[i].format(date); });
     dial.update({ youLon: off / 4 });
   }

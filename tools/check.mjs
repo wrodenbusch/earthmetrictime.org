@@ -26,7 +26,7 @@ const after = emt.formatClock(emt.fromUnixMs(Date.now()), 3);
 ok('home face shows the current milliday', face.replace(/\s/g, '').startsWith(before) || face.replace(/\s/g, '').startsWith(after), face);
 ok('home face is labelled as spoken', /E M T$/.test(await p.locator('#face').getAttribute('aria-label')));
 ok('home stamp is a <time> with a datetime, not a link', await p.locator('time#stamp[datetime] code').count() === 1 && await p.locator('a time, a code').count() === 0);
-ok('home shows the visitor’s zone and date change', (await p.locator('#flip-local').innerText()).includes('6:00') && (await p.locator('#local-zone').innerText()).includes('Chicago'));
+ok('home intro says everyone shares one time', (await p.locator('.calibrate').innerText()).includes('everyone on Earth shares a single sense of time'));
 ok('seven city clocks', await p.locator('#same li').count() === 7);
 ok('dial drew a year ring with a leap week', await p.locator('#dial .yd').count() === 371 && await p.locator('#dial .yd.today').count() === 1);
 { // 1-based labels and the date in words (SPEC §3a)
