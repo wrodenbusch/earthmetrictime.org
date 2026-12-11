@@ -27,6 +27,13 @@ function table(first, weeks, start) {
     th.scope = 'row';
     const wkNo = Math.floor((first + w * 7) / 7) + 1; // weeks are labels, counted from 1 (SPEC §3a)
     th.textContent = first + w * 7 >= 364 ? 'leap' : String(wkNo);
+    if (first + w * 7 < 364 && (first + w * 7) % 28 === 0) { // a moon begins: an optional second count (SPEC §3a)
+      const mn = document.createElement('span');
+      mn.className = 'mn';
+      mn.textContent = `moon ${(first + w * 7) / 28 + 1}`;
+      th.append(mn);
+      tr.className = 'moon-start';
+    }
     th.title = first + w * 7 >= 364 ? 'The leap week' : `Week ${wkNo}`;
     tr.appendChild(th);
     for (let i = 0; i < 7; i++) {
@@ -38,7 +45,8 @@ function table(first, weeks, start) {
       td.className = [isToday ? 'today' : past ? 'past' : '', g.d === 1n ? 'm1' : ''].join(' ').trim();
       const a = document.createElement('a');
       a.href = `/convert/?t=${emt.fmtYear(weekYear)}%40${pad3(day)}`; // %40, never a bare @ (SPEC §4)
-      const label = `Day ${day}, ${emt.words(weekYear, day, 'display').replace(/ · /g, ', ')}, ${g.d} ${MONTHS_LONG[Number(g.m) - 1]} ${g.y}${isToday ? ', today' : ''}`;
+      const L = emt.labels(weekYear, day);
+      const label = `Day ${day}, ${emt.words(weekYear, day, 'display').replace(/ · /g, ', ')}${L.leapWeek ? '' : `, moon ${L.moon} day ${L.dayOfMoon}`}, ${g.d} ${MONTHS_LONG[Number(g.m) - 1]} ${g.y}${isToday ? ', today' : ''}`;
       a.setAttribute('aria-label', label);
       a.title = label;
       if (isToday) a.setAttribute('aria-current', 'date');
@@ -58,7 +66,8 @@ function render() {
   $('cal-facts').textContent =
     `${long ? 'A long year: 371 days, 53 weeks — four quarters and a leap week.' : 'A short year: 364 days, 52 weeks, four equal quarters.'} ` +
     `Day 000 is Monday ${g0.d} ${MONTHS_LONG[Number(g0.m) - 1]} ${g0.y} in the old calendar; day ${length - 1} is Sunday ${g1.d} ${MONTHS_LONG[Number(g1.m) - 1]} ${g1.y}.` +
-    (weekYear === today.weekYear ? ` Today is day ${pad3(today.day)} (${emt.words(today.weekYear, today.day, 'quarter')}), with ${length - 1 - today.day} to go.` : '');
+    (weekYear === today.weekYear ? ` Today is day ${pad3(today.day)} (${emt.words(today.weekYear, today.day, 'quarter')}), with ${length - 1 - today.day} to go.` : '') +
+    ' The year also divides into thirteen moons of four weeks, marked beside the week numbers; the leap week is in none.';
   const box = $('quarters');
   box.replaceChildren();
   for (let q = 0; q < 4; q++) {

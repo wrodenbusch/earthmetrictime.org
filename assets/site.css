@@ -359,6 +359,8 @@ figcaption { font-size: 0.94rem; color: var(--muted); margin-top: 0.6rem; line-h
 .cal th { font-weight: 400; color: var(--muted); font-size: 0.7rem; padding: 0.35rem 0; text-align: center; }
 .cal th.wk { text-align: left; width: 2.1rem; }
 .leap .cal tbody th.wk { font-size: 0.72rem; letter-spacing: 0.04em; }
+.cal th.wk .mn { display: block; font-size: 0.58rem; line-height: 1.1; color: var(--muted); white-space: nowrap; letter-spacing: 0.02em; }
+.in-words .moon-label { font-style: normal; }
 .cal td { padding: 0; text-align: center; }
 .cal td a { display: block; text-decoration: none; padding: 0.3rem 0 0.28rem; line-height: 1.15; border-radius: 3px; }
 .cal td a:hover { background: var(--paper-2); color: var(--accent); }

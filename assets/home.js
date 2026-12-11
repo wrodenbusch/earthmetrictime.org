@@ -35,6 +35,8 @@ onTick((ns) => {
     $('d-quarter').textContent = L.leapWeek ? 'outside the four quarters' : `Q${L.quarterNumber}`;
     $('d-sum').textContent = `${f.week} whole weeks and ${f.weekday} day${f.weekday === 1 ? '' : 's'} into the year`;
     $('d-words').textContent = emt.words(f.weekYear, f.day, 'quarter');
+    // Moons (SPEC §3a, draft 7): an optional second count of thirteen four-week months.
+    $('d-moon').textContent = L.leapWeek ? '; the leap week is in no moon' : `; ${emt.words(f.weekYear, f.day, 'moon').replace(/, -?\d+$/, '')}`;
     $('d-left').textContent = `${emt.yearLength(f.weekYear) - 1 - f.day}`;
   }
 
