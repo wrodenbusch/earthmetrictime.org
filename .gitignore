@@ -2,3 +2,4 @@ node_modules/
 .screenshots/
 .time-originals/
 node_modules
+.day-originals/

@@ -31,6 +31,8 @@
 <link rel="modulepreload" href="/assets/common.js">
 <link rel="modulepreload" href="/assets/dial.js">
 <link rel="modulepreload" href="/assets/earth.js">
+<link rel="modulepreload" href="/assets/yourday.js">
+<link rel="modulepreload" href="/assets/lab/sun.js">
 <script type="module" src="/assets/home.js"></script>
 </head>
 <body>
@@ -58,11 +60,21 @@
   </div>
 </div>
 
-<section aria-labelledby="same-h">
+<section aria-labelledby="yd-h" class="yd">
   <div class="wrap">
-    <h2 id="same-h">Seven clocks, one number</h2>
-    <p class="lede narrow-text">Local clocks describe where the Sun is for you. The worldwide clock describes when. A call at <code>600emt</code> is at <code>600emt</code> for everyone invited.</p>
-    <ul class="same" id="same" aria-label="Local clock times in seven cities, all at the same Earth Metric Time"></ul>
+    <h2 id="yd-h">Your day on the worldwide clock</h2>
+    <p class="lede narrow-text">Pick a place. Here is one ordinary day there, from local midnight to midnight: when the Sun rises and sets, meals, school and work, and the Earth Metric Time each one falls at. Drag a picture along the day, or change a time, to make it yours.</p>
+    <div class="yd-controls">
+      <label>Place <select id="yd-place"></select></label>
+      <label>Day <select id="yd-preset"></select></label>
+      <button class="btn small" type="button" id="yd-geo">Use my location</button>
+      <span class="muted yd-geo-note" id="yd-geo-note" aria-live="polite"></span>
+    </div>
+    <p class="yd-facts" id="yd-facts">Showing <b id="yd-where">–</b> <span class="muted">(<span id="yd-zone">–</span>)</span>. <span id="yd-sun"></span> The Earth Metric Time date changes here at <b id="yd-flip">–</b> local time.</p>
+    <div class="yd-scroll"><svg id="yd-svg" class="yd-svg" viewBox="0 0 1000 290" role="img" aria-describedby="yd-facts"></svg></div>
+    <p class="yd-key" aria-hidden="true"><span class="k day"></span>day <span class="k civil"></span>twilight <span class="k night"></span>night <span class="k flip"></span>where the EMT date changes · upper scale: your clock · lower scale: Earth Metric Time</p>
+    <ol class="yd-list" id="yd-list" aria-label="The day's moments, with local time and Earth Metric Time"></ol>
+    <noscript><p class="callout">This section needs JavaScript: it works out sunrise and sunset for your place and lays an ordinary day over the worldwide clock.</p></noscript>
   </div>
 </section>
 
