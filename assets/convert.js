@@ -106,7 +106,7 @@ function render(source) {
   set('o-unix', emt.floorDiv(ns, 1_000_000_000n).toString());
   set('o-derived', emt.words(f.weekYear, f.day, 'display') + (f.leapWeek ? ', in no quarter' : '') +
     ` · day ${f.day} of a ${f.longYear ? '371' : '364'}-day year`);
-  for (const style of ['quarter', 'season', 'year', 'week', 'day']) set(`o-w-${style}`, emt.words(f.weekYear, f.day, style));
+  for (const style of ['quarter', 'season', 'year', 'week', 'moon', 'day']) set(`o-w-${style}`, emt.words(f.weekYear, f.day, style));
   let local = '';
   if (okDate) {
     try { local = longDate(zone).format(d); } catch { local = ''; }
@@ -125,6 +125,15 @@ function render(source) {
   $('following').hidden = !following;
 }
 
+/** A duration in words (SPEC §3b) in its largest whole unit, with as few decimals as say it exactly (at most 3). */
+function plainWords(d, style = 'short') {
+  for (let p = 0; p < 3; p++) {
+    const s = emt.durationWords(d, 'auto', style, p);
+    if (emt.parseDurationWords(s) === d) return s;
+  }
+  return emt.durationWords(d, 'auto', style, 3);
+}
+
 // The second field: another stamp gives the gap between the two moments as a duration
 // (truncated toward zero); a duration such as 62.5md is added to the moment shown.
 const otherIn = $('other');
@@ -134,7 +143,9 @@ function renderGap() {
   let other = null, dur = null;
   if (text) {
     try { other = emt.parseUrl(text); } catch {
-      try { dur = emt.parseDuration(text); } catch { /* neither yet */ }
+      try { dur = emt.parseDuration(text); } catch {
+        try { dur = emt.parseDurationWords(text.replace(/\s+/g, ' ')); } catch { /* neither yet */ }
+      }
     }
   }
   $('gap').hidden = other === null;
@@ -148,13 +159,16 @@ function renderGap() {
     let local = '';
     try { local = longDate(zoneSel.value).format(d); } catch { local = ''; }
     $('o-sum-local').textContent = local || '—';
-    $('sum-label').textContent = dur < 0n ? `${emt.formatDuration(-dur, 'd', 5)} earlier` : `${emt.formatDuration(dur, 'd', 5)} later`;
+    $('sum-label').textContent = `${plainWords(dur < 0n ? -dur : dur)} ${dur < 0n ? 'earlier' : 'later'}`;
     return;
   }
   if (other === null) return;
   const gap = ns - other;
   $('o-gap-d').textContent = emt.formatDuration(gap, 'd', 5);
   $('o-gap-md').textContent = emt.formatDuration(gap, 'md', 2);
+  $('o-gap-cd').textContent = emt.formatDuration(gap, 'cd', 3);
+  const mag = gap < 0n ? -gap : gap;
+  $('o-gap-words').textContent = `${plainWords(mag)} (${plainWords(mag, 'formal')}) ${gap < 0n ? 'earlier' : 'later'}`;
   let secs = (gap < 0n ? -gap : gap) / 1_000_000_000n;
   const days = secs / 86_400n; secs %= 86_400n;
   const parts = [[days, 'day'], [secs / 3600n, 'hour'], [(secs % 3600n) / 60n, 'minute'], [secs % 60n, 'second']]

@@ -37,6 +37,7 @@
         <div><dt>By season name</dt><dd class="words" id="o-w-season"></dd><button class="btn small" type="button" data-copy="o-w-season" aria-label="Copy the date in words, by season">Copy</button></div>
         <div><dt>By the year</dt><dd class="words" id="o-w-year"></dd><button class="btn small" type="button" data-copy="o-w-year" aria-label="Copy the date in words, by the year">Copy</button></div>
         <div><dt>By week</dt><dd class="words" id="o-w-week"></dd><button class="btn small" type="button" data-copy="o-w-week" aria-label="Copy the date in words, by week">Copy</button></div>
+        <div><dt>By moon</dt><dd class="words" id="o-w-moon"></dd><button class="btn small" type="button" data-copy="o-w-moon" aria-label="Copy the date in words, by moon">Copy</button></div>
         <div><dt>By day number</dt><dd class="words" id="o-w-day"></dd><button class="btn small" type="button" data-copy="o-w-day" aria-label="Copy the date in words, by day number">Copy</button></div>
         <div><dt>Where @ is not allowed</dt><dd><code id="o-restricted"></code></dd><button class="btn small" type="button" data-copy="o-restricted" aria-label="Copy restricted form">Copy</button></div>
         <div><dt>ISO 8601, UTC</dt><dd><code id="o-iso"></code></dd><button class="btn small" type="button" data-copy="o-iso" aria-label="Copy ISO 8601 time">Copy</button></div>
@@ -46,8 +47,8 @@
       <div class="between">
         <div class="field">
           <label for="other">Compare with a stamp, or add a duration</label>
-          <input id="other" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="2026@000 or 62.5md" aria-describedby="other-hint" data-1p-ignore data-lpignore="true">
-          <p class="hint" id="other-hint">Another stamp gives the gap between the two. A duration in days, millidays or microdays (<code>1.5d</code>, <code>62.5md</code>, <code>-10ud</code>) is added to the moment shown. Days are plain numbers, so both are ordinary arithmetic.</p>
+          <input id="other" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="2026@000, 2cd or 2 centi" aria-describedby="other-hint" data-1p-ignore data-lpignore="true">
+          <p class="hint" id="other-hint">Another stamp gives the gap between the two. A duration in days, decidays, centidays, millidays or microdays (<code>1.5d</code>, <code>3dd</code>, <code>2cd</code>, <code>62.5md</code>, <code>-10ud</code>), or in words (“2 centi”, “1 deciday”), is added to the moment shown. Days are plain numbers, so both are ordinary arithmetic.</p>
         </div>
         <dl class="results" id="sum" hidden>
           <div><dt id="sum-label">Later</dt><dd><code id="o-sum"></code></dd><button class="btn small" type="button" data-copy="o-sum" aria-label="Copy the resulting stamp">Copy</button></div>
@@ -55,6 +56,8 @@
         </dl>
         <dl class="results" id="gap" hidden>
           <div><dt>Gap, in days</dt><dd><code id="o-gap-d"></code></dd><button class="btn small" type="button" data-copy="o-gap-d" aria-label="Copy the gap in days">Copy</button></div>
+          <div><dt>Gap, in words</dt><dd class="words" id="o-gap-words"></dd><button class="btn small" type="button" data-copy="o-gap-words" aria-label="Copy the gap in words">Copy</button></div>
+          <div><dt>Gap, in centidays</dt><dd><code id="o-gap-cd"></code></dd><button class="btn small" type="button" data-copy="o-gap-cd" aria-label="Copy the gap in centidays">Copy</button></div>
           <div><dt>Gap, in millidays</dt><dd><code id="o-gap-md"></code></dd><button class="btn small" type="button" data-copy="o-gap-md" aria-label="Copy the gap in millidays">Copy</button></div>
           <div><dt>In old units</dt><dd class="words" id="o-gap-old"></dd><span></span></div>
         </dl>
