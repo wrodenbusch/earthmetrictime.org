@@ -56,6 +56,7 @@ ok('dial drew a year ring with a leap week', await p.locator('#dial .yd').count(
   const n = emt.fromUnixNs(emt.fromUnixMs(Date.now())), L = emt.labels(n.weekYear, n.day);
   ok('home: week and quarter counted from 1', (await p.locator('#d-week').innerText()) === (L.leapWeek ? 'the leap week' : `week ${L.isoWeek}`) && (await p.locator('#d-quarter').innerText()) === (L.leapWeek ? 'outside the four quarters' : `Q${L.quarterNumber}`), await p.locator('.derived').innerText());
   ok('home: today in words', (await p.locator('#d-words').innerText()) === emt.words(n.weekYear, n.day, 'quarter'), await p.locator('#d-words').innerText());
+  ok('home: the moon as a secondary label', (await p.locator('#d-moon').innerText()) === (L.leapWeek ? '; the leap week is in no moon' : `; moon ${L.moon}, day ${L.dayOfMoon}`), await p.locator('#d-moon').innerText());
 }
 const t0 = await p.locator('#face').innerText();
 await p.waitForTimeout(1900);
@@ -76,10 +77,10 @@ ok('time alone shown, with its spoken form for screen readers', await p.locator(
 ok('spoken form', (await p.locator('#o-spoken').innerText()) === 'five thirty-four E-M-T');
 ok('converter: display line counts weeks and quarters from 1', (await p.locator('#o-derived').innerText()).startsWith('Thursday · week 50 · Q4'), await p.locator('#o-derived').innerText());
 {
-  const want = { quarter: 'the 11th Thursday of Q4 2026', season: 'the 11th Thursday of Fall 2026', year: 'the 50th Thursday of 2026', week: 'Thursday of week 50, 2026', day: '2026 day 346' };
+  const want = { quarter: 'the 11th Thursday of Q4 2026', season: 'the 11th Thursday of Fall 2026', year: 'the 50th Thursday of 2026', week: 'Thursday of week 50, 2026', moon: 'moon 13, day 11, 2026', day: '2026 day 346' };
   const got = {};
   for (const k of Object.keys(want)) got[k] = await p.locator(`#o-w-${k}`).innerText();
-  ok('converter: the date in five written styles', Object.keys(want).every((k) => got[k] === want[k]), JSON.stringify(got));
+  ok('converter: the date in six written styles, moons included', Object.keys(want).every((k) => got[k] === want[k]), JSON.stringify(got));
 }
 ok('say it: “the third Monday of Q2 2027” is 2027@105', (await p.locator('#say-stamp code').innerText()) === '2027@105' && (await p.locator('#say-exact').innerText()).startsWith('the 3rd Monday of Q2 2027'), await p.locator('#say-stamp').innerText());
 await p.locator('#say').fill('the last Friday of Q4 2026');
@@ -119,12 +120,21 @@ await p.locator('[data-copy="o-stamp3"]').click();
 ok('copy button copies', await p.evaluate(() => navigator.clipboard.readText()) === '2026@346.250');
 await p.locator('#other').fill('2026@346');
 ok('gap between two stamps is a duration', await p.locator('#o-gap-d').innerText() === '0.25000d' && await p.locator('#o-gap-md').innerText() === '250.00md' && (await p.locator('#o-gap-old').innerText()) === '6 hours later', await p.locator('#o-gap-d').innerText());
+ok('gap in words and centidays (SPEC §3b)', (await p.locator('#o-gap-words').innerText()) === '2.5 deci (2.5 decidays) later' && (await p.locator('#o-gap-cd').innerText()) === '25.000cd', await p.locator('#o-gap-words').innerText());
 await p.locator('#other').fill('2027@000');
 ok('negative gap', await p.locator('#o-gap-d').innerText() === '-24.75000d' && /earlier$/.test(await p.locator('#o-gap-old').innerText()), await p.locator('#o-gap-d').innerText());
 await p.locator('#other').fill('62.5md');
 ok('adding a duration to a moment', await p.locator('#o-sum').innerText() === '2026@346.31250' && await p.locator('#gap').isHidden(), await p.locator('#o-sum').innerText());
+await p.locator('#other').fill('2cd');
+ok('centidays accepted: 2cd added, said “2 centi later”', await p.locator('#o-sum').innerText() === '2026@346.27000' && (await p.locator('#sum-label').innerText()) === '2 centi later', await p.locator('#sum-label').innerText());
+await p.locator('#other').fill('-3dd');
+ok('decidays accepted: -3dd', await p.locator('#o-sum').innerText() === '2026@345.95000' && (await p.locator('#sum-label').innerText()) === '3 deci earlier', await p.locator('#o-sum').innerText());
+await p.locator('#other').fill('1 deciday');
+ok('a duration in words is accepted', await p.locator('#o-sum').innerText() === '2026@346.35000' && (await p.locator('#sum-label').innerText()) === '1 deci later', await p.locator('#o-sum').innerText());
+await p.locator('#other').fill('2 centis');
+ok('a misspelt duration in words is refused', await p.locator('#other').getAttribute('aria-invalid') === 'true' && await p.locator('#sum').isHidden());
 await p.locator('#other').fill('-1.5d');
-ok('adding a negative duration', await p.locator('#o-sum').innerText() === '2026@344.75000' && (await p.locator('#sum-label').innerText()) === '1.50000d earlier', await p.locator('#o-sum').innerText());
+ok('adding a negative duration', await p.locator('#o-sum').innerText() === '2026@344.75000' && (await p.locator('#sum-label').innerText()) === '1.5 days earlier', await p.locator('#o-sum').innerText());
 await p.locator('#go-sum').click();
 ok('"Go there" moves the converter to the result', await p.locator('#emt').inputValue() === '2026@344.75000');
 await p.locator('#other').fill('1 d');
@@ -151,10 +161,13 @@ ok('2026: four quarters of 91 days and a leap week', await p.locator('#quarters 
 const today = emt.fromUnixNs(emt.fromUnixMs(Date.now()));
 if (today.weekYear === 2026) ok('today is marked', (await p.locator('td.today a').innerText()).startsWith(String(today.day).padStart(3, '0')));
 {
-  const wk = await p.locator('#quarters .cal tbody th.wk').allInnerTexts();
+  const wk = (await p.locator('#quarters .cal tbody th.wk').allInnerTexts()).map((t) => t.split('\n')[0]); // a moon label may follow
   ok('calendar: weeks labelled 1 to 52, quarters Q1 to Q4, the leap week “leap”', wk.length === 52 && wk[0] === '1' && wk[51] === '52' &&
     (await p.locator('#quarters h3 span:first-child').allInnerTexts()).join() === 'Q1,Q2,Q3,Q4' && (await p.locator('#leap .cal tbody th.wk').innerText()) === 'leap', wk.slice(0, 3).join());
-  ok('calendar: a day’s label carries week and quarter from 1', /^Day 346, Thursday, week 50, Q4, 10 December 2026/.test(await p.locator('a[href="/convert/?t=2026%40346"]').getAttribute('aria-label')));
+  const moons = await p.locator('#quarters .cal th.wk .mn').allInnerTexts();
+  ok('calendar: thirteen moons marked beside weeks 1, 5 … 49, none in the leap week', moons.length === 13 && moons[0] === 'moon 1' && moons[12] === 'moon 13' &&
+    (await p.locator('tr.moon-start th.wk').nth(12).innerText()).startsWith('49') && await p.locator('#leap .mn').count() === 0, moons.join());
+  ok('calendar: a day’s label carries week and quarter from 1', /^Day 346, Thursday, week 50, Q4, moon 13 day 11, 10 December 2026/.test(await p.locator('a[href="/convert/?t=2026%40346"]').getAttribute('aria-label')));
 }
 ok('day cells link with %40', (await p.locator('#quarters .cal td a').first().getAttribute('href')) === '/convert/?t=2026%40000');
 await p.locator('#next').click();
