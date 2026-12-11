@@ -1,5 +1,5 @@
 {
- "commit": "34e758f",
+ "commit": "1bdfde9",
  "items": [
   {
    "group": "libs",
@@ -15,7 +15,7 @@
    "path": "libs/clojure",
    "name": "Clojure",
    "status": "tested",
-   "line": "Version 0.1.0, spec 1.0-draft6. 24 tests (15 053 assertions) pass on JDK 8, 11 and 21 with Clojure 1.11.4. They also pass with Clojure 1.12.0 on JDK 21. The tests read every section of the shared `vectors/vectors.json`. The built jar was used from a separate project. Not published anywhere.",
+   "line": "Version 0.1.0, spec 1.0-draft7. 29 tests (18 578 assertions) pass on JDK 8, 11 and 21 with Clojure 1.11.4. They also pass with Clojure 1.12.0 on JDK 21. The tests read every section of the shared `vectors/vectors.json`. The built jar was used from a separate project. Not published anywhere.",
    "qualifier": "",
    "adapts": ""
   },
@@ -24,7 +24,7 @@
    "path": "libs/cpp",
    "name": "C++",
    "status": "tested",
-   "line": "The C++ library implements specification draft 6 and passes every section of the shared vectors, including the draft-6 dates in words and recurrences, under C++17 and C++20 with g++ 13.3 on Linux x86-64 (about 8.3 million checks per standard, 0 failures) and under g++ 14.2 on 32-bit Debian i386; 597,117 cross-checked answers …",
+   "line": "The C++ library implements specification draft 7 and passes every section of the shared vectors, including the draft-7 units of duration, durations in words and moons, under C++17 and C++20 with g++ 13.3 on Linux x86-64 (about 9.5 million checks per standard, 0 failures) and under g++ 14.2 on 32-bit Debian i386; 598,006 …",
    "qualifier": "on Linux only",
    "adapts": "std::chrono::system_clock::time_point, std::chrono::sys_time<D>, std::time_t, std::timespec"
   },
@@ -33,7 +33,7 @@
    "path": "libs/dart",
    "name": "Dart",
    "status": "tested",
-   "line": "The Dart package implements SPEC 1.0 draft 6 in full, including the 1-based week and quarter labels, dates in words and quarterly recurrences, and passes every row of every section of the shared test vectors on the Dart VM (SDK 3.14.3 and 3.5.4) and compiled to JavaScript under Node 22; `dart pub publish --dry-run` reports 0 …",
+   "line": "The Dart package implements SPEC 1.0 draft 7 in full, including the 1-based week and quarter labels, dates in words, quarterly recurrences, moons, decidays and centidays, and durations in words, and passes every row of every section of the shared test vectors on the Dart VM (SDK 3.14.3 and 3.5.4) and compiled to JavaScript …",
    "qualifier": "",
    "adapts": "DateTime, Duration, dart:convert"
   },
@@ -42,8 +42,8 @@
    "path": "libs/dotnet",
    "name": ".NET (C#)",
    "status": "tested",
-   "line": "EarthMetricTime 0.1.0 for .NET implements SPEC 1.0 draft 6 and passes every section of the shared test vectors, including dates in words and recurrences: 53 of 53 tests pass against both the `net8.0` and the `netstandard2.0` build, on Linux x64 in the `mcr.microsoft.com/dotnet/sdk:8.0` container (SDK 8.0.428, runtime 8.0.34), …",
-   "qualifier": "on Linux only",
+   "line": "EarthMetricTime 0.1.0 for .NET implements SPEC 1.0 draft 7 and passes every section of the shared test vectors, including decidays and centidays, durations in words, moons, dates in words and recurrences: 61 of 61 tests pass against both the `net8.0` and the `netstandard2.0` build (the latter run on the .NET 8 runtime), on …",
+   "qualifier": "",
    "adapts": "DateTimeOffset, DateTime, DateOnly, TimeSpan"
   },
   {
@@ -51,7 +51,7 @@
    "path": "libs/elixir",
    "name": "Elixir",
    "status": "tested",
-   "line": "Everything below was run on Linux x86-64 in official `elixir` Docker images, on 2026-12-10 unless marked otherwise.",
+   "line": "Everything below was run on Linux x86-64 in official `elixir` Docker images. The draft-7 run was on 2026-12-11; rows marked as earlier runs were not repeated.",
    "qualifier": "on Linux only",
    "adapts": "DateTime, NaiveDateTime, Date, Inspect"
   },
@@ -60,8 +60,8 @@
    "path": "libs/flutter",
    "name": "Flutter",
    "status": "tested",
-   "line": "Everything below was run with Flutter 3.44.0 (Dart 3.12.0) in the community `ghcr.io/cirruslabs/flutter:stable` image on Linux x86-64, **headless, with `flutter test`**, against the core package in `../dart` through `pubspec_overrides.yaml`.",
-   "qualifier": "on Linux only",
+   "line": "The Flutter widgets, built on the SPEC draft 7 core, show the 1-based labels — weeks and quarters counted from 1 (`Thursday · week 50 · Q4`) and the date in words (`the 11th Thursday of Q4 2026`) — and pass all 17 widget, golden and vector tests headless with Flutter 3.44.0; nothing has been seen on a device or in a browser, …",
+   "qualifier": "",
    "adapts": ""
   },
   {
@@ -78,7 +78,7 @@
    "path": "libs/haskell",
    "name": "Haskell",
    "status": "tested",
-   "line": "Hackage package `earthmetrictime` 0.1.0.0, **not yet published**, implementing SPEC draft 6.",
+   "line": "Hackage package `earthmetrictime` 0.1.0.0, **not yet published**, implementing SPEC draft 7.",
    "qualifier": "",
    "adapts": "Data.Time.Clock.UTCTime, Data.Time.Calendar.Day, NominalDiffTime, Show"
   },
@@ -87,7 +87,7 @@
    "path": "libs/java",
    "name": "Java",
    "status": "tested",
-   "line": "Version 0.1.0, spec 1.0-draft6. Everything here was compiled and tested on Linux x86-64 in the official Maven Docker images: 46 tests pass on JDK 17 and JDK 21, and 42 on JDK 8 (the Jackson 3 module needs Java 17). The tests read every section of the shared `vectors/vectors.json`.",
+   "line": "Version 0.1.0, spec 1.0-draft7. Everything here was compiled and tested on Linux x86-64 in the official Maven Docker images: 53 tests pass on JDK 17 and JDK 21, and 49 on JDK 8 (the Jackson 3 module needs Java 17). The tests read every section of the shared `vectors/vectors.json`.",
    "qualifier": "on Linux only",
    "adapts": "java.time.Instant, OffsetDateTime, ZonedDateTime, LocalDate"
   },
@@ -96,8 +96,8 @@
    "path": "libs/js",
    "name": "JavaScript and TypeScript",
    "status": "tested",
-   "line": "Implements specification 1.0 draft 6, including §3a (1-based week and quarter labels, dates in words, strict reading of them, and quarterly recurrences), and passes every section of `vectors/vectors.json`: 79 tests, 0 failures on Node 22 and on Bun 1.3, run on Linux x86-64 on 2026-12-10.",
-   "qualifier": "on Linux only",
+   "line": "Implements specification 1.0 draft 7: 1-based week and quarter labels, dates in words and their strict reading, quarterly recurrences, four-week moons, the deciday and centiday units with constants for all five units, and durations in words (\"2 centi\", \"2 centidays\").",
+   "qualifier": "",
    "adapts": "Date, Temporal.Instant, DateTime"
   },
   {
@@ -123,7 +123,7 @@
    "path": "libs/lua",
    "name": "Lua",
    "status": "tested",
-   "line": "`emt.lua` 0.1.0 implements SPEC draft 6 in full, including dates in words and recurrences, and passes every section of the shared vectors with 0 failures and 0 skipped rows on Lua 5.1, 5.2, 5.3, 5.4 and LuaJIT 2.1 (535,129 checks on each); whole numbers are integers on 5.3/5.4.",
+   "line": "`emt.lua` 0.1.0 implements SPEC draft 7 in full, including decimal duration units (deci, centi, milli, micro), durations and dates in words, moons and recurrences, and passes every section of the shared vectors with 0 failures and 0 skipped rows on Lua 5.1, 5.2, 5.3, 5.4 and LuaJIT 2.1 (539,594 checks on each); whole numbers …",
    "qualifier": "",
    "adapts": "os.time(), os.date"
   },
@@ -132,7 +132,7 @@
    "path": "libs/perl",
    "name": "Perl",
    "status": "tested",
-   "line": "Time::EarthMetric 0.1 passes every section of the specification 1.0 draft 6 test vectors on perl 5.38 and 5.26, including dates in words, strict reading of them and quarterly recurrences; the CPAN tarball built with `make dist` passes its own 188 tests with no repository files present.",
+   "line": "Time::EarthMetric 0.1 passes every section of the specification 1.0 draft 7 test vectors on perl 5.38 and 5.26, including decidays and centidays, durations in words (\"2 centi\"), moons, dates in words and quarterly recurrences; the CPAN tarball built with `make dist` passes its own 202 tests with no repository files present.",
    "qualifier": "",
    "adapts": "DateTime, Time::Piece"
   },
@@ -141,7 +141,7 @@
    "path": "libs/php",
    "name": "PHP",
    "status": "tested",
-   "line": "Tested on Linux x86-64 in Docker on 2026-12-10 against spec 1.0 draft 6 (the suite asserts `spec_version` `1.0-draft6`): 64 tests and 881 263 assertions pass on PHP 8.1, 8.2, 8.3, 8.4 and 8.5, with every row of every section of `vectors/vectors.json` checked, including the draft-6 dates in words and recurrences.",
+   "line": "Tested on Linux x86-64 in Docker on 2026-12-11 against spec 1.0 draft 7 (the suite asserts `spec_version` `1.0-draft7`): 72 tests and 886 367 assertions pass on PHP 8.1, 8.2, 8.3, 8.4 and 8.5, with every row of every section of `vectors/vectors.json` checked, including draft 7's deciday and centiday units, durations in words …",
    "qualifier": "on Linux only",
    "adapts": "DateTimeImmutable"
   },
@@ -150,7 +150,7 @@
    "path": "libs/python",
    "name": "Python",
    "status": "tested",
-   "line": "Everything below was run on the build machine (Linux x86-64) on 2026-12-10 against specification draft 6 (`SPEC_VERSION = \"1.0-draft6\"`).",
+   "line": "Everything below was run on the build machine (Linux x86-64) on 2026-12-11 against specification draft 7 (`SPEC_VERSION = \"1.0-draft7\"`).",
    "qualifier": "on Linux only",
    "adapts": "datetime.datetime, datetime.date, datetime.timedelta, time.time_ns()"
   },
@@ -168,7 +168,7 @@
    "path": "libs/ruby",
    "name": "Ruby",
    "status": "tested",
-   "line": "Verified on 2026-12-10 in official Docker images on Linux x86_64, against vectors `1.0-draft6`: every vector section passes in full on Ruby 3.3 (80 tests, 0 failures, 0 skips) and Ruby 2.7, including draft 6's dates in words, their strict reading and weekday recurrences.",
+   "line": "Verified on 2026-12-11 in official Docker images on Linux x86_64, against vectors `1.0-draft7`: every vector section passes in full on Ruby 3.3 (89 tests, 0 failures, 0 skips) and Ruby 2.7, including draft 7's deciday and centiday units, durations in words (\"2 centi\") and moons, and draft 6's dates in words and weekday …",
    "qualifier": "on Linux only",
    "adapts": "Time, Date, DateTime, ActiveSupport::TimeWithZone"
   },
@@ -177,7 +177,7 @@
    "path": "libs/rust",
    "name": "Rust",
    "status": "tested",
-   "line": "The crate implements SPEC draft 6 and passes every one of the 19 sections of the shared vectors (spec_version `1.0-draft6`) in full, including the new 1-based week and quarter labels, dates in words, their strict reading, and quarterly recurrences; it also agrees with `reference/emt_ref.py` on 1,025,252 random requests for the …",
+   "line": "The crate implements SPEC draft 7 and passes every one of the 26 sections of the shared vectors (spec_version `1.0-draft7`) in full, including the new deciday and centiday units (`dd`, `cd`), durations in words (\"2 centi\", \"2 centidays\"), and four-week moons (\"moon 13, day 11, 2026\"), as well as draft 6's 1-based labels, dates …",
    "qualifier": "",
    "adapts": "core::time::Duration, std::time::SystemTime, chrono::DateTime<Tz>, time::OffsetDateTime"
   },
@@ -186,7 +186,7 @@
    "path": "libs/scala",
    "name": "Scala",
    "status": "tested",
-   "line": "Version 0.1.0, spec 1.0-draft6. Built and tested with Scala 3.3.6 on JDK 17 and JDK 21: 19 tests pass, reading every section of the shared `vectors/vectors.json`. Release packaging was dry-run with GPG signing skipped. Not published anywhere.",
+   "line": "Version 0.1.0, spec 1.0-draft7. Built and tested with Scala 3.3.6 on JDK 17 and JDK 21: 24 tests pass, reading every section of the shared `vectors/vectors.json`. Release packaging was dry-run with GPG signing skipped. Not published anywhere.",
    "qualifier": "",
    "adapts": ""
   },
@@ -213,7 +213,7 @@
    "path": "libs/swift",
    "name": "Swift",
    "status": "tested",
-   "line": "**Passes the full specification draft 6 test suite on Linux (Swift 6.1.3 and 6.0.3) and on macOS 15 (Xcode 16.4, Swift 6.1.2); not yet published.**",
+   "line": "**Passes the full specification draft 7 test suite on Linux (Swift 6.1.3 and 6.0.3); not yet published.**",
    "qualifier": "on Linux only",
    "adapts": "Foundation.Date, FormatStyle, ParseableFormatStyle, Swift.Duration"
   },
@@ -247,7 +247,7 @@
    "path": "apps/browser-extension",
    "name": "Browser extension (Chrome and Firefox)",
    "status": "tested",
-   "line": "Everything below was run on the build machine (Linux x86-64, Node 22.21.1) on 2026-12-10, last against the draft 6 library build (1-based week and quarter labels, dates in words). **Nothing was published to any store, and no store account was touched.**",
+   "line": "Everything below was run on the build machine (Linux x86-64, Node 22.21.1) on 2026-12-10, last against the draft 7 library build (2026-12-11: 9 passed, 0 failed, 0 skipped). **Nothing was published to any store, and no store account was touched.**",
    "qualifier": "on Linux only"
   },
   {
