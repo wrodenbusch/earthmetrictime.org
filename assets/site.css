@@ -192,11 +192,46 @@ section h2 + .lede { max-width: 38rem; margin-bottom: 2rem; }
 .in-words b { font-weight: 500; color: var(--ink); font-style: italic; }
 .calibrate { border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: 1.02rem; max-width: 30rem; }
 .calibrate strong { color: var(--ink); font-weight: 400; }
-.same { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0; border-top: 1px solid var(--line); }
-.same li { padding: 0.9rem 0.8rem 0.9rem 0; border-bottom: 1px solid var(--hair); }
-.same .city { display: block; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.same .their { display: block; font-size: 1.05rem; color: var(--muted); }
-.same .ours { display: block; font-family: var(--mono); font-size: 1.35rem; color: var(--ink); }
+/* Home: your day on the worldwide clock */
+.yd-controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; margin: 1.2rem 0 0.6rem; }
+.yd-controls label { display: inline-flex; gap: 0.5rem; align-items: center; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.yd-controls select { font: inherit; text-transform: none; letter-spacing: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 0.3rem 0.4rem; font-size: 1rem; max-width: 16rem; }
+.yd-geo-note { font-size: 0.85rem; }
+.yd-facts { max-width: var(--measure); }
+.yd-facts b { font-weight: 500; }
+.yd-scroll { overflow-x: auto; margin: 0.4rem 0 0; -webkit-overflow-scrolling: touch; }
+.yd-svg { display: block; width: 100%; min-width: 680px; height: auto; touch-action: pan-y; user-select: none; }
+.yd-sky .day { fill: #f3c76b; }
+.yd-sky .civil { fill: #c9895a; }
+.yd-sky .naut { fill: #4b4f7a; }
+.yd-sky .night { fill: #1d2140; }
+.yd-frame { fill: none; stroke: var(--line); }
+.yd-local line, .yd-emt line { stroke: var(--muted); stroke-width: 1; }
+.yd-local text { font: 11px var(--serif); fill: var(--muted); }
+.yd-emt text { font: 11px var(--mono); fill: var(--ink); }
+.yd-flipline { stroke: var(--accent); stroke-width: 2; }
+.yd-fliplabel { font: 11px var(--serif); fill: var(--accent); }
+.yd-now { stroke: var(--paper); stroke-width: 2; stroke-dasharray: 3 3; }
+.yd-nowlabel { font: 10px var(--serif); fill: var(--paper); paint-order: stroke; stroke: rgba(0,0,0,0.35); stroke-width: 2px; }
+.yd-stem { stroke: var(--ink); stroke-width: 1; opacity: 0.45; }
+.yd-ev.sun .yd-stem { stroke: var(--accent); opacity: 0.8; }
+.yd-ring { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.2; }
+.yd-ev.sun .yd-ring { stroke: var(--accent); stroke-width: 2; }
+.yd-ev.user { cursor: grab; }
+.yd-ev.user:active { cursor: grabbing; }
+.yd-key { font-size: 0.8rem; color: var(--muted); margin: 0.5rem 0 1rem; }
+.yd-key .k { display: inline-block; width: 0.9em; height: 0.9em; vertical-align: -0.1em; margin: 0 0.25em 0 0.6em; border: 1px solid var(--line); }
+.yd-key .k:first-child { margin-left: 0; }
+.yd-key .k.day { background: #f3c76b; } .yd-key .k.civil { background: #c9895a; } .yd-key .k.night { background: #1d2140; }
+.yd-key .k.flip { background: var(--accent); width: 3px; }
+.yd-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 0.2rem 1.2rem; border-top: 1px solid var(--line); }
+.yd-card { display: grid; grid-template-columns: 3.2rem 1fr; grid-template-rows: auto auto auto; column-gap: 0.7rem; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--hair); }
+.yd-card img { grid-row: 1 / span 3; width: 3.2rem; height: 3.2rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: #1d2140; }
+.yd-card.sun img { border: 2px solid var(--accent); }
+.yd-card .yd-name { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.yd-card .yd-local { color: var(--muted); font-size: 1rem; }
+.yd-card .yd-local input { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 0.05rem 0.25rem; max-width: 9.5rem; }
+.yd-card .yd-emt code { font-family: var(--mono); font-size: 1.3rem; color: var(--ink); }
 .anatomy { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; font-family: var(--mono); margin: 1.5rem 0 2.5rem; }
 .anatomy .part { display: contents; }
 .anatomy .glyphs { grid-row: 1; font-size: clamp(2.1rem, 11vw, 4.6rem); line-height: 1.1; padding: 0 0.04em; }

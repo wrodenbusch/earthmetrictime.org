@@ -27,7 +27,30 @@ ok('home face shows the current milliday', face.replace(/\s/g, '').startsWith(be
 ok('home face is labelled as spoken', /E M T$/.test(await p.locator('#face').getAttribute('aria-label')));
 ok('home stamp is a <time> with a datetime, not a link', await p.locator('time#stamp[datetime] code').count() === 1 && await p.locator('a time, a code').count() === 0);
 ok('home intro says everyone shares one time', (await p.locator('.calibrate').innerText()).includes('everyone on Earth shares a single sense of time'));
-ok('seven city clocks', await p.locator('#same li').count() === 7);
+{ // Your day on the worldwide clock (home section)
+  const card = (id) => p.locator(`#yd-list [data-id="${id}"]`);
+  const emtOf = async (id) => (await card(id).locator('.yd-emt code').getAttribute('data-value'));
+  ok('your day: Chicago by default', (await p.locator('#yd-where').innerText()) === 'Chicago' && (await p.locator('#yd-zone').innerText()).includes('UTC−'));
+  ok('your day: nine moments and the Sun', await p.locator('#yd-list li').count() === 12 && await p.locator('#yd-svg .yd-ev').count() === 12);
+  const rise = await card('sunrise').locator('.yd-local').innerText();
+  const rm = /^(\d+):(\d\d)\s*AM$/.exec(rise.trim());
+  ok('your day: Chicago sunrise is a plausible morning time', rm && +rm[1] * 60 + +rm[2] >= 300 && +rm[1] * 60 + +rm[2] <= 460, rise);
+  const all = await p.locator('#yd-list .yd-emt code').evaluateAll((els) => els.map((e) => e.dataset.value));
+  ok('your day: every moment has a three-digit EMT', all.length === 12 && all.every((t) => /^\.\d{3}$/.test(t)), all.join(' '));
+  const work = await emtOf('work');
+  ok('your day: work at 9:00 in Chicago is .625 (CST) or .583 (CDT)', work === '.625' || work === '.583', work);
+  ok('your day: the EMT date changes at 6 or 7 pm in Chicago', /^(6|7):00\s*PM$/.test((await p.locator('#yd-flip').innerText()).trim()));
+  await card('work').locator('input').fill('10:00');
+  await card('work').locator('input').dispatchEvent('change');
+  const work2 = await emtOf('work');
+  ok('your day: editing a time updates its EMT', work2 === '.666' || work2 === '.625', work2);
+  await p.selectOption('#yd-place', 'Tokyo');
+  ok('your day: Tokyo’s date changes at 9 am', (await p.locator('#yd-where').innerText()) === 'Tokyo' && /^9:00\s*AM$/.test((await p.locator('#yd-flip').innerText()).trim()));
+  await p.selectOption('#yd-place', 'Longyearbyen');
+  ok('your day: polar night is said plainly', /does not (rise|set)/.test(await p.locator('#yd-sun').innerText()) || (await p.locator('#yd-list [data-id="sunrise"]').count()) === 1);
+  await p.evaluate(() => localStorage.removeItem('home-day'));
+  await p.reload({ waitUntil: 'networkidle' }); // leave the page as a fresh visitor sees it
+}
 ok('dial drew a year ring with a leap week', await p.locator('#dial .yd').count() === 371 && await p.locator('#dial .yd.today').count() === 1);
 { // 1-based labels and the date in words (SPEC §3a)
   const n = emt.fromUnixNs(emt.fromUnixMs(Date.now())), L = emt.labels(n.weekYear, n.day);

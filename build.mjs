@@ -36,7 +36,7 @@ if (process.argv.includes('--sync')) {
 }
 
 const TOOLS = [
-  { slug: '', nav: 'Clock', file: 'home.html', script: 'home.js', preload: ['dial.js', 'earth.js'],
+  { slug: '', nav: 'Clock', file: 'home.html', script: 'home.js', preload: ['dial.js', 'earth.js', 'yourday.js', 'lab/sun.js'],
     title: 'Earth Metric Time — one clock and one calendar for the whole Earth',
     desc: 'A proposal: one decimal clock and one calendar for the whole Earth. See the time everyone on the planet shares, right now.' },
   { slug: 'convert', nav: 'Convert', file: 'convert.html', script: 'convert.js',
