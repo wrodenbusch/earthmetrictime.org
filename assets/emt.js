@@ -9,6 +9,7 @@
 export const NS_PER_DAY = 86_400_000_000_000n;
 export const MJD_UNIX_EPOCH = 40_587n; // MJD of 1970-01-01
 export const MAX_FRACTION_DIGITS = 18;
+export const SPEC_VERSION = '1.0-draft7'; // the vectors this core is tested against
 
 export class EmtError extends RangeError {}
 
@@ -279,12 +280,22 @@ export function parseTime(s) {
 
 // ---------- durations ----------
 
-const UNITS = { d: 1n, md: 1000n, ud: 1_000_000n, 'µd': 1_000_000n };
+// Named units (SPEC §3b), in nanoseconds.
+export const DAY = NS_PER_DAY;                // d
+export const DECIDAY = NS_PER_DAY / 10n;      // dd   2 h 24 min
+export const CENTIDAY = NS_PER_DAY / 100n;    // cd   14 min 24 s
+export const MILLIDAY = NS_PER_DAY / 1000n;   // md   86.4 s
+export const MICRODAY = NS_PER_DAY / 1_000_000n; // ud 0.0864 s
+/** [name, symbol, ns], largest first. */
+export const DURATION_UNITS = [['DAY', 'd', DAY], ['DECIDAY', 'dd', DECIDAY], ['CENTIDAY', 'cd', CENTIDAY],
+  ['MILLIDAY', 'md', MILLIDAY], ['MICRODAY', 'ud', MICRODAY]];
+
+const UNITS = { d: 1n, dd: 10n, cd: 100n, md: 1000n, ud: 1_000_000n, 'µd': 1_000_000n };
 
 /** Decimal days ('0.062d'), millidays ('62.500md') or microdays ('ud'). Truncated toward zero. */
 export function formatDuration(ns, unit = 'd', precision = 3) {
   ns = big(ns);
-  if (!(unit in UNITS)) throw new EmtError('unit must be d, md or ud');
+  if (!(unit in UNITS)) throw new EmtError('unit must be d, dd, cd, md or ud');
   checkPrecision(precision);
   const p = 10n ** BigInt(precision);
   const units = (ns < 0n ? -ns : ns) * UNITS[unit] * p / NS_PER_DAY;
@@ -293,7 +304,7 @@ export function formatDuration(ns, unit = 'd', precision = 3) {
     (unit === 'µd' ? 'ud' : unit);
 }
 
-const DUR = /^(-?)([0-9]+)(?:\.([0-9]{1,18}))?(d|md|ud|µd)$/;
+const DUR = /^(-?)([0-9]+)(?:\.([0-9]{1,18}))?(d|dd|cd|md|ud|µd)$/;
 
 /**
  * '0.0625d', '62.5md', '10ud', '-1.5d' -> signed nanoseconds: the smallest magnitude that formats
@@ -308,6 +319,60 @@ export function parseDuration(s) {
   if (n.length > 1 && n[0] === '0') throw new EmtError('non-canonical duration');
   const ns = earliest(BigInt(n + f), UNITS[unit] * 10n ** BigInt(f.length)); // same rule as instants, on the magnitude
   return sign ? -ns : ns;
+}
+
+// ---------- durations in words (SPEC §3b) ----------
+
+const DW_FORMAL = { d: ['day', 'days'], dd: ['deciday', 'decidays'], cd: ['centiday', 'centidays'],
+  md: ['milliday', 'millidays'], ud: ['microday', 'microdays'] };
+const DW_SHORT = { d: ['day', 'days'], dd: ['deci', 'deci'], cd: ['centi', 'centi'],
+  md: ['milli', 'milli'], ud: ['micro', 'micro'] };
+
+/** The largest unit of which the duration holds at least one whole; microdays below that. */
+function autoUnit(ns) {
+  const a = ns < 0n ? -ns : ns;
+  for (const [, sym, size] of DURATION_UNITS) if (a >= size) return sym;
+  return 'ud';
+}
+
+/**
+ * '2 centi' (style 'short') or '2 centidays' ('formal'). The number is formatDuration's number
+ * (truncated toward zero); the name is singular only when that number is exactly '1' or '-1'.
+ * unit 'auto' picks the largest unit with a whole count of at least 1 (30 minutes -> '2 centi').
+ */
+export function durationWords(ns, unit = 'auto', style = 'short', precision = 0) {
+  ns = big(ns);
+  if (unit === 'auto') unit = autoUnit(ns);
+  if (unit === 'µd') unit = 'ud';
+  const table = { short: DW_SHORT, formal: DW_FORMAL }[style];
+  if (!table) throw new EmtError('style must be short or formal');
+  if (!table[unit]) throw new EmtError('unit must be auto, d, dd, cd, md or ud');
+  const num = formatDuration(ns, unit, precision).slice(0, -unit.length);
+  const names = table[unit];
+  return `${num} ${num.replace(/^-/, '') === '1' ? names[0] : names[1]}`;
+}
+
+const DW_RX = /^(-?[0-9]+(?:\.[0-9]{1,18})?) ([a-z]+)$/;
+const DW_WORDS = {};
+for (const sym of Object.keys(DW_FORMAL)) {
+  for (const t of [DW_FORMAL, DW_SHORT]) {
+    if (!(t[sym][0] in DW_WORDS)) DW_WORDS[t[sym][0]] = [sym, 'one'];
+    DW_WORDS[t[sym][1]] = [sym, t[sym][1] !== t[sym][0] ? 'many' : 'any'];
+  }
+}
+
+/**
+ * Strict inverse of durationWords: '2 centi', '1 deciday', '0.5 days' -> signed ns (the same
+ * earliest-instant rule as parseDuration). Singular name only with the number exactly '1' or '-1'.
+ */
+export function parseDurationWords(s) {
+  const m = strict(s) ? DW_RX.exec(s) : null;
+  if (!m || !Object.hasOwn(DW_WORDS, m[2])) throw new EmtError(`not an Earth Metric Time duration in words: ${JSON.stringify(s)}`);
+  const [sym, number] = DW_WORDS[m[2]];
+  const one = m[1].replace(/^-/, '') === '1';
+  if (number === 'one' && !one) throw new EmtError('singular unit name needs the number 1');
+  if (number === 'many' && one) throw new EmtError('plural unit name with the number 1');
+  return parseDuration(m[1] + sym);
 }
 
 // ---------- speech ----------
@@ -363,20 +428,24 @@ export function labels(weekYear, day) {
     isoWeekday: (day % 7) + 1,
     quarterNumber: leap ? null : Math.floor(day / 91) + 1,
     weekOfQuarter: leap ? null : Math.floor((day % 91) / 7) + 1,
+    // draft 7: optional four-week moons (1–13), day of moon 1–28; none in the leap week
+    moon: leap ? null : Math.floor(day / 28) + 1,
+    dayOfMoon: leap ? null : (day % 28) + 1,
     weekdayName: WEEKDAYS[day % 7],
     leapWeek: leap,
   };
 }
 
-export const WORD_STYLES = ['day', 'quarter', 'season', 'year', 'week', 'display'];
+export const WORD_STYLES = ['day', 'quarter', 'season', 'year', 'week', 'display', 'moon'];
 
-/** English written-out form. style: day | quarter | season | year | week | display. */
+/** English written-out form. style: day | quarter | season | year | week | display | moon. */
 export function words(weekYear, day, style = 'quarter') {
   const L = labels(weekYear, day);
   const wd = L.weekdayName, y = fmtYear(weekYear);
   if (style === 'day') return `${y} day ${pad3(day)}`;
   if (style === 'display') return L.leapWeek ? `${wd} · leap week` : `${wd} · week ${L.isoWeek} · Q${L.quarterNumber}`;
-  if (L.leapWeek && (style === 'quarter' || style === 'season')) return `leap ${wd} ${y}`;
+  if (L.leapWeek && (style === 'quarter' || style === 'season' || style === 'moon')) return `leap ${wd} ${y}`;
+  if (style === 'moon') return `moon ${L.moon}, day ${L.dayOfMoon}, ${y}`;
   if (style === 'quarter') return `the ${ordinal(L.weekOfQuarter)} ${wd} of Q${L.quarterNumber} ${y}`;
   if (style === 'season') return `the ${ordinal(L.weekOfQuarter)} ${wd} of ${SEASONS[L.quarterNumber - 1]} ${y}`;
   if (style === 'year') return `the ${ordinal(L.isoWeek)} ${wd} of ${y}`;
@@ -394,6 +463,7 @@ const W_PATTERNS = [
   ['year', new RegExp(`^the ${W_ORD} ${W_WD} of ${W_YEAR}$`)],
   ['week', new RegExp(`^${W_WD} of week ([1-9][0-9]?), ${W_YEAR}$`)],
   ['leap', new RegExp(`^leap ${W_WD} ${W_YEAR}$`)],
+  ['moon', new RegExp(`^moon ([1-9][0-9]?), day ([1-9][0-9]?), ${W_YEAR}$`)],
 ];
 
 function wordsYear(s) {
@@ -418,7 +488,11 @@ export function parseWords(s) {
     const g = m.slice(1);
     let y, d;
     if (kind === 'day') { y = wordsYear(g[0]); d = Number(g[1]); }
-    else if (kind === 'leap') { y = wordsYear(g[1]); d = 364 + WEEKDAYS.indexOf(g[0]); }
+    else if (kind === 'moon') {
+      const mo = Number(g[0]), dm = Number(g[1]);
+      if (!(mo >= 1 && mo <= 13 && dm >= 1 && dm <= 28)) throw new EmtError('a year has 13 moons of 28 days');
+      y = wordsYear(g[2]); d = (mo - 1) * 28 + dm - 1;
+    } else if (kind === 'leap') { y = wordsYear(g[1]); d = 364 + WEEKDAYS.indexOf(g[0]); }
     else if (kind === 'week') { y = wordsYear(g[2]); d = (Number(g[1]) - 1) * 7 + WEEKDAYS.indexOf(g[0]); }
     else {
       const n = Number(g[0]);

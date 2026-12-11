@@ -152,7 +152,8 @@ for (const row of v.duration_roundtrip || []) {
 }
 const KNOWN = ['spec_version', 'notes', 'instants', 'parse_ok', 'parse_bad', 'parse_url_ok', 'time_ok', 'time_bad',
   'years', 'plus_years', 'durations', 'roundtrip', 'duration_ok', 'duration_bad', 'duration_roundtrip', 'spoken',
-  'words', 'words_bad', 'recur_quarter', 'recur_year', 'next_quarterly'];
+  'words', 'words_bad', 'recur_quarter', 'recur_year', 'next_quarterly',
+  'units', 'duration_units', 'duration_words', 'duration_words_ok', 'duration_words_bad', 'moons', 'moons_bad'];
 for (const k of Object.keys(v)) if (!KNOWN.includes(k)) failures.push(`vector section with no check: ${k}`);
 
 // SPEC §4.1: nothing here may classify a stamp as an e-mail address, URL or host.
@@ -207,12 +208,60 @@ for (const [label, fn] of [['quarter n=0', () => emt.nthWeekdayOfQuarter(2026, 1
   ['weekday 8', () => emt.nthWeekdayOfQuarter(2026, 1, 1, 8)], ['53rd week of a short year', () => emt.nthWeekdayOfYear(2025, 53, 1)],
   ['labels day 364 of a short year', () => emt.labels(2025, 364)]]) throws('recurrence_bad', label, fn);
 
+// Draft 7 (SPEC §3b, §3a moons): unit constants, dd/cd, durations in words, moons.
+eq('spec_version', 'core and vectors agree', emt.SPEC_VERSION, v.spec_version);
+for (const u of v.units || []) {
+  eq('units', `${u.name} constant`, emt[u.name], BigInt(u.ns));
+  const row = emt.DURATION_UNITS.find(([name]) => name === u.name);
+  eq('units', `${u.name} symbol`, row && row[1], u.symbol);
+  eq('units', `${u.name} in the table`, row && row[2], BigInt(u.ns));
+  eq('units', `1${u.symbol} parses to ${u.name}`, emt.parseDuration(`1${u.symbol}`), BigInt(u.ns));
+}
+for (const row of v.duration_units || []) {
+  const ns = BigInt(row.ns);
+  for (const [k, want] of Object.entries(row)) {
+    let m;
+    if (k === 'ns') continue;
+    if ((m = /^(dd|cd)(\d+)$/.exec(k))) eq('duration_units', `${row.ns} ${k}`, emt.formatDuration(ns, m[1], +m[2]), want);
+    else if ((m = /^parsed_(dd|cd)(\d+)$/.exec(k))) {
+      const back = emt.parseDuration(row[`${m[1]}${m[2]}`]);
+      eq('duration_units', `${row.ns} ${k}`, back.toString(), want);
+      eq('duration_units', `${row.ns} ${k} reformat`, emt.formatDuration(back, m[1], +m[2]), row[`${m[1]}${m[2]}`]);
+    } else failures.push(`duration_units: vector key with no check: ${k}`);
+  }
+}
+for (const row of v.duration_words || []) {
+  const ns = BigInt(row.ns);
+  for (const [k, want] of Object.entries(row)) {
+    let m;
+    if (k === 'ns') continue;
+    if ((m = /^auto_(short|formal)$/.exec(k))) eq('duration_words', `${row.ns} ${k}`, emt.durationWords(ns, 'auto', m[1]), want);
+    else if ((m = /^(short|formal)_(d|dd|cd|md|ud)(\d+)$/.exec(k))) eq('duration_words', `${row.ns} ${k}`, emt.durationWords(ns, m[2], m[1], +m[3]), want);
+    else { failures.push(`duration_words: vector key with no check: ${k}`); continue; }
+    // Reading the words back lands within one unit of the last digit, at or toward zero.
+    const back = emt.parseDurationWords(want);
+    eq('duration_words', `${row.ns} ${k} reads back`, emt.parseDurationWords(emt.durationWords(back, ...(m[0].startsWith('auto') ? ['auto', m[1]] : [m[2], m[1], +m[3]]))), back);
+  }
+}
+for (const c of v.duration_words_ok || []) eq('duration_words_ok', c.input, emt.parseDurationWords(c.input).toString(), c.ns);
+for (const x of v.duration_words_bad || []) throws('duration_words_bad', JSON.stringify(x), () => emt.parseDurationWords(x));
+for (const row of v.moons || []) {
+  const id = `${row.week_year}@${row.day}`;
+  const L = emt.labels(row.week_year, row.day);
+  eq('moons', `${id} moon`, L.moon, row.moon);
+  eq('moons', `${id} day_of_moon`, L.dayOfMoon, row.day_of_moon);
+  eq('moons', `${id} words`, emt.words(row.week_year, row.day, 'moon'), row.words);
+  const back = emt.parseWords(row.words);
+  eq('moons', `${id} parsed`, `${back.weekYear}@${back.day}`, id);
+}
+for (const x of v.moons_bad || []) throws('moons_bad', JSON.stringify(x), () => emt.parseWords(x));
+
 console.log(`vectors: ${path}`);
 console.log(`spec_version ${v.spec_version}; sections: ` +
   Object.entries(counts).map(([k, n]) => `${k} ${n}`).join(', '));
 console.log(`rows: instants ${v.instants.length}, parse_ok ${v.parse_ok.length}, parse_bad ${v.parse_bad.length}, ` +
   `parse_url_ok ${v.parse_url_ok.length}, time_ok ${v.time_ok.length}, time_bad ${v.time_bad.length}, ` +
-  `years ${v.years.length}, plus_years ${v.plus_years.length}, durations ${v.durations.length}, roundtrip ${(v.roundtrip || []).length}, duration_ok ${(v.duration_ok || []).length}, duration_bad ${(v.duration_bad || []).length}, duration_roundtrip ${(v.duration_roundtrip || []).length}, spoken ${(v.spoken || []).length}, words ${(v.words || []).length}, words_bad ${(v.words_bad || []).length}, recur_quarter ${(v.recur_quarter || []).length}, recur_year ${(v.recur_year || []).length}, next_quarterly ${(v.next_quarterly || []).length}`);
+  `years ${v.years.length}, plus_years ${v.plus_years.length}, durations ${v.durations.length}, roundtrip ${(v.roundtrip || []).length}, duration_ok ${(v.duration_ok || []).length}, duration_bad ${(v.duration_bad || []).length}, duration_roundtrip ${(v.duration_roundtrip || []).length}, spoken ${(v.spoken || []).length}, words ${(v.words || []).length}, words_bad ${(v.words_bad || []).length}, recur_quarter ${(v.recur_quarter || []).length}, recur_year ${(v.recur_year || []).length}, next_quarterly ${(v.next_quarterly || []).length}, units ${(v.units || []).length}, duration_units ${(v.duration_units || []).length}, duration_words ${(v.duration_words || []).length}, duration_words_ok ${(v.duration_words_ok || []).length}, duration_words_bad ${(v.duration_words_bad || []).length}, moons ${(v.moons || []).length}, moons_bad ${(v.moons_bad || []).length}`);
 if (failures.length) {
   console.error(`FAIL: ${failures.length} of ${checks} checks failed`);
   for (const f of failures.slice(0, 40)) console.error('  ' + f);
